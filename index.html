@@ -478,6 +478,14 @@ function fees(r) {
   if (r.phi_khac != null) p.push({k:'khac', l:'Khác', v:r.phi_khac});
   return {parts:p, sum:p.reduce((a, b) => a + b.v, 0)};
 }
+// Tiêu đề: dùng cột tieu_de, chưa có thì tự ghép từ mô tả
+function titleOf(r) {
+  if (r.tieu_de) return r.tieu_de;
+  const t = tagsOf(r), m = String(r.dia_chi || '').match(/P\. ([^,(]+)|xã ([^,(]+)/);
+  const khu = m ? (m[1] || m[2]).trim() : String(r.dia_chi || '').split(',')[0];
+  const hook = t.full ? 'Full nội thất, xách vali vào ở' : t.gac ? 'Phòng có gác, trống sẵn' : /trống/i.test(r.mo_ta || '') ? 'Phòng trống sẵn, dọn vào liền' : 'Phòng mới lên';
+  return `${hook} – ${khu}, ${vnd(r.gia || 0)}`;
+}
 const totalOf = r => (r.gia || 0) + fees(r).sum;
 const isNew = r => Date.now() - new Date(r.ngay_dang).getTime() < 3 * 864e5;
 function tagsOf(r) {
@@ -488,7 +496,7 @@ function tagsOf(r) {
 // ---------- Danh mục & dải gợi ý ----------
 const CATS = [
   {id:'all', n:'Tất cả phòng', i:'home', c:'#1f6b43'},
-  {id:'cheap', n:'Dưới 3 triệu', i:'wallet', c:'#e8692e'},
+  {id:'cheap', n:'Dưới 4 triệu', i:'wallet', c:'#e8692e'},
   {id:'gac', n:'Có gác', i:'stairs', c:'#2f8fd6'},
   {id:'full', n:'Full nội thất', i:'sofa', c:'#9b6bff'},
   {id:'hai', n:'Ở được 2 người', i:'users', c:'#18a07a'},
@@ -497,7 +505,7 @@ const CATS = [
   {id:'fav', n:'Đã lưu', i:'heart', c:'#d23a22'},
 ];
 const TILES = [
-  {s:'CUỐI THÁNG', b:'Dưới 3 triệu vẫn có phòng', e:'Xem phòng ≤ 3tr', go:'cheap', i:'wallet', bg:'linear-gradient(150deg,#2b8a57,#145a35)'},
+  {s:'CUỐI THÁNG', b:'Dưới 4 triệu vẫn có phòng', e:'Xem phòng ≤ 4tr', go:'cheap', i:'wallet', bg:'linear-gradient(150deg,#2b8a57,#145a35)'},
   {s:'SINH VIÊN RMIT', b:'Đi học dưới 15 phút', e:'Phòng gần RMIT', go:'rmit', i:'cap', bg:'linear-gradient(150deg,#fff8e6,#f4e3b8)', lt:1},
   {s:'Ở GHÉP', b:'Chia đôi tiền phòng', e:'Tìm bạn ở ghép', go:'ghep', i:'users', bg:'linear-gradient(150deg,#f08a4b,#d4512a)'},
   {s:'ĐI LÀM KCX', b:'Gần Khu chế xuất', e:'Phòng gần KCX', go:'kcx', i:'pin', bg:'linear-gradient(150deg,#ffd45c,#f3b21b)', lt:1},
@@ -539,11 +547,11 @@ function roomRows() {
   if (ROUTE === 'da-luu') rows = rows.filter(r => FAVS.has(r.ma));
   else {
     if (BUDGET) rows = rows.filter(r => (useT ? r.total : r.gia) <= BUDGET);
-    if (CAT === 'cheap') rows = rows.filter(r => r.total <= 3e6);
+    if (CAT === 'cheap') rows = rows.filter(r => (r.gia || 0) <= 4e6);
     if (CAT === 'gac' || CAT === 'full' || CAT === 'hai') rows = rows.filter(r => r.t[CAT]);
     if (CAT === 'new') rows = rows.filter(isNew);
   }
-  if (q) rows = rows.filter(r => fold(r.dia_chi + ' ' + (r.mo_ta || '')).includes(q));
+  if (q) rows = rows.filter(r => fold(r.dia_chi + ' ' + titleOf(r) + ' ' + (r.mo_ta || '')).includes(q));
   rows.sort(SORT === 'cheap' ? (a, b) => a.total - b.total : SORT === 'new' ? (a, b) => String(b.ngay_dang).localeCompare(String(a.ngay_dang))
     : (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) || a.total - b.total);
   return {rows, pl};
@@ -570,7 +578,7 @@ function roomCard(r, pl, i) {
     <button class="fav" type="button" data-fav="${esc(r.ma)}" aria-pressed="${FAVS.has(r.ma)}" aria-label="Lưu phòng ${esc(r.ma)}"><svg class="ico"><use href="#i-heart"/></svg></button>
     ${pics.length > 1 ? `<span class="cnt">${pics.length} ảnh</span>` : ''}</div>
    <div class="bd">
-    <div class="tt">${esc(r.mo_ta || 'Phòng trọ ' + r.ma)}</div>
+    <div class="tt">${esc(titleOf(r))}</div>
     <div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng · ${r.f.parts.length ? 'tổng ~' + esc(vnd(r.total)) : 'phí liên hệ hỏi'}</small></div>
     <div class="loc"><svg class="ico"><use href="#i-pin"/></svg>${esc(area(r.dia_chi))} · ${esc(ago(r.ngay_dang))}</div>
     ${r.min != null ? `<span class="dist">~${r.min} phút tới ${esc(pl.n)}</span>` : ''}
@@ -582,7 +590,7 @@ function openRoom(ma) {
   const f = fees(r), tot = totalOf(r), pics = r.anh && r.anh.length ? r.anh : [roomArt(140, 0)];
   const seg = [{k:'gia', l:'Tiền phòng', v:r.gia || 0}, ...f.parts];
   const map = r.lat != null ? `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.dia_chi + ', TP Hồ Chí Minh')}`;
-  $('dRoomT').textContent = 'Phòng ' + r.ma;
+  $('dRoomT').textContent = titleOf(r);
   $('dRoomB').innerHTML = `<div class="gal">${pics.map((u, i) => `<img src="${esc(u)}" alt="Ảnh ${i + 1} phòng ${esc(r.ma)}">`).join('')}</div>
    <div class="db">
     <div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div>
