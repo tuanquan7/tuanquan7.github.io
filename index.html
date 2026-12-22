@@ -507,7 +507,7 @@ footer b{letter-spacing:.05em}
  <a href="#da-luu" data-r="da-luu"><svg class="ico"><use href="#i-heart"/></svg>Đã lưu</a>
  <a href="#" class="zalo" data-msg="Chào Tuấn, mình cần tìm phòng"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
 </nav>
-<footer><div class="wrap"><span>Phòng trọ và ở ghép khu Quận 7 · Cập nhật hằng ngày qua Zalo</span><b>DEVELOPED BY TUANQUAN7</b></div></footer>
+<footer><div class="wrap"><span>Phòng trọ và ở ghép khu Quận 7 · Cập nhật hằng ngày qua Zalo<br><small style="opacity:.75">Web chỉ đếm lượt xem ẩn danh, không lưu thông tin cá nhân của người xem.</small></span><span id="dem" hidden></span><b>DEVELOPED BY TUANQUAN7</b></div></footer>
 <div class="toast" id="toast" role="status" popover="manual"></div>
 
 <script>
@@ -573,6 +573,24 @@ const store = {
   set(k, v) { try { localStorage.setItem('tq7_' + k, JSON.stringify(v)); } catch {} },
 };
 const DEMO = !CONFIG.API_URL;
+// ---------- Bộ đếm ẩn danh: chỉ đếm lượt xem và nút bấm, không lưu tên, số điện thoại ----------
+const DEM = (() => {
+  const lau = navigator.webdriver || DEMO || store.get('admin', 0); // máy của admin không tính
+  if (lau) return () => {};
+  const ma = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), x => (x % 36).toString(36)).join('');
+  let k = store.get('k', ''); if (!k) store.set('k', k = ma());
+  let p = '', moi = 0; try { p = sessionStorage.getItem('tq7_p') || ''; if (!p) { sessionStorage.setItem('tq7_p', p = ma()); moi = 1; } } catch { p = ma(); moi = 1; }
+  const u = navigator.userAgent, qs = new URLSearchParams(location.search), rf = (() => { try { return new URL(document.referrer).hostname.replace(/^(www|m|l|lm|vt)\./, ''); } catch { return ''; } })();
+  let n = qs.get('n') || qs.get('utm_source') || (/Zalo/i.test(u) ? 'zalo' : /musical_ly|BytedanceWebview|trill|TikTok/i.test(u) ? 'tiktok' : /FBAN|FBAV|FB_IAB/.test(u) ? 'facebook' : /Instagram/.test(u) ? 'instagram'
+    : /google\./.test(rf) ? 'google' : /tiktok/.test(rf) ? 'tiktok' : /facebook|fb\./.test(rf) ? 'facebook' : /zalo/.test(rf) ? 'zalo' : /coccoc/.test(rf) ? 'coccoc' : rf && rf !== location.hostname ? rf : '');
+  try { n = n || sessionStorage.getItem('tq7_n') || ''; sessionStorage.setItem('tq7_n', n); } catch {}
+  let v = [];
+  const gui = () => { if (!v.length && !moi) return; const b = JSON.stringify({action:'dem', k, p, n, moi, tb: innerWidth < 861 ? 'dt' : 'mt', v: v.splice(0, 40)}); moi = 0;
+    if (!navigator.sendBeacon?.(CONFIG.API_URL, b)) fetch(CONFIG.API_URL, {method:'POST', body:b, keepalive:true}).catch(() => {}); };
+  setTimeout(gui, 4000); setInterval(() => { if (document.visibilityState === 'visible') gui(); }, 20000);
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') gui(); }); addEventListener('pagehide', gui);
+  return e => { if (v[v.length - 1] !== e) v.push(e); };
+})();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function toast(t) { const el = $('toast'); el.textContent = t; try { if (el.matches(':popover-open')) el.hidePopover(); el.showPopover(); } catch {} el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
@@ -623,6 +641,7 @@ const SAMPLE_PEOPLE = [
 let ROOMS = [], PEOPLE = [], ROUTE = 'phong', SORT = 'near', GSORT = 'hop';
 let MODE = ''; try { MODE = sessionStorage.getItem('tq7_mode') || ''; } catch {} // '' | mot | ghep
 let STATE = 'load'; // load | ok | err
+let LINK = (location.hash.match(/^#(P\d+)$/i) || [])[1]?.toUpperCase() || ''; // vào thẳng 1 phòng: …/#P012
 let LOC = new Set(); // các bộ lọc đang bật, phòng phải khớp tất cả
 let BUDGET = 0, BMIN = 0; // giá tối đa, tối thiểu; 0 = không giới hạn
 let ME = store.get('me', null);
@@ -763,6 +782,7 @@ function roomRows() {
   if (q) rows = rows.filter(r => fold(r.dia_chi + ' ' + titleOf(r) + ' ' + (r.mo_ta || '')).includes(q));
   rows.sort(SORT === 'cheap' ? (a, b) => useT ? a.total - b.total : a.gia - b.gia : SORT === 'new' ? (a, b) => String(b.ngay_dang).localeCompare(String(a.ngay_dang))
     : (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) || a.total - b.total);
+  if (ROUTE === 'phong' && SORT === 'near') rows.sort((a, b) => (b.ghim ? 1 : 0) - (a.ghim ? 1 : 0)); // phòng admin ghim lên đầu
   // tìm người ở ghép: phòng đã có người và còn chỗ lên đầu, phòng đủ người xuống cuối
   if (ROUTE === 'phong' && (MODE === 'ghep' || LOC.has('opcho'))) { const h = r => { const o = opOf(r); return o.full ? 2 : o.g.length ? 0 : 1; }; rows.sort((a, b) => h(a) - h(b)); }
   return {rows, pl};
@@ -806,6 +826,7 @@ function keoGia(den, v) { // den: đang kéo nút bên phải
   document.querySelectorAll('#qk [data-b]').forEach(x => x.setAttribute('aria-pressed', !BMIN && BUDGET === x.dataset.b * 1e6));
   nhanGia();
   $('count').textContent = $('count').textContent.replace(/\d+$/, roomRows().rows.length);
+  clearTimeout(keoGia.d); keoGia.d = setTimeout(() => { if (BMIN || BUDGET) DEM('gia:' + (BMIN ? BMIN / 1e6 : 0) + '-' + (BUDGET ? BUDGET / 1e6 : 'max')); }, 1500);
   clearTimeout(keoGia.t); keoGia.t = setTimeout(() => { roomsView(); $('list').classList.add('keo'); }, 140);
 }
 
@@ -838,6 +859,7 @@ function nutMap() {
   $('list').hidden = MAPON && !$('mapBtn').hidden;
 }
 function batMap(on, ma) {
+  if (on) DEM('map');
   MAPON = on; MCHON = ma || ''; MKHUNG = ''; $('mapC').hidden = true;
   roomsView(); (!on ? document.querySelector('main') : $('gia').hidden ? $('mapW') : $('gia')).scrollIntoView();
 }
@@ -929,7 +951,7 @@ function roomCard(r, pl, i) {
   const pics = r.anh && r.anh.length ? r.anh : [roomArt(140, 0)];
   return `<article class="card" style="--i:${Math.min(i, 10)}" id="room-${esc(r.ma)}" data-room="${esc(r.ma)}" tabindex="0" aria-label="Phòng ${esc(r.ma)}, ${esc(vnd(r.gia || 0))} mỗi tháng">
    <div class="ph"><img loading="lazy" src="${esc(cardImg(pics[0], 640))}" alt="">
-    <div class="tags">${opBadge(r)}${isNew(r) ? '<b class="n">Mới</b>' : ''}</div>
+    <div class="tags">${opBadge(r)}${r.ghim ? '<b class="n">Nổi bật</b>' : isNew(r) ? '<b class="n">Mới</b>' : ''}</div>
     <button class="fav" type="button" data-fav="${esc(r.ma)}" aria-pressed="${FAVS.has(r.ma)}" aria-label="Lưu phòng ${esc(r.ma)}"><svg class="ico"><use href="#i-heart"/></svg></button>
     ${pics.length > 1 ? `<span class="cnt">${pics.length} ảnh</span>` : ''}</div>
    <div class="bd">
@@ -969,7 +991,7 @@ function openRoom(ma) {
    </div>
    <div class="sb${MODE === 'ghep' ? ' rev' : ''}"><a class="btn pri zalo" href="#" data-msg="Chào Tuấn, mình hỏi phòng ${esc(r.ma)}">Nhắn Zalo<small>giữ phòng, hẹn xem</small></a>
     <button type="button" class="btn opb" data-op="${esc(r.ma)}" ${op.full ? 'disabled' : ''}>${op.full ? 'Đủ người ở ghép' : `Ở ghép phòng này<small>${op.g.length ? `đang có ${op.g.length}/${op.cap} người` : `chỉ ~${esc(vnd(perOf(r, op.cap)))}/người`}</small>`}</button></div>`;
-  if (!$('dRoom').open) $('dRoom').showModal();
+  if (!$('dRoom').open) { $('dRoom').showModal(); DEM('xem:' + r.ma); }
   if (many) {
     const g = $('gal'), n = pics.length;
     const at = () => Math.round(g.scrollLeft / g.clientWidth);
@@ -1096,7 +1118,7 @@ async function submitForm(e) {
     const {zalo, dong_y, web, action, ...pub} = b;
     ME = {...pub, ma:res.ma, token:res.token, hut:b.hut ? 'co' : 'khong', thu_cung:b.thu_cung ? 'co' : 'khong'};
     store.set('me', ME);
-    $('dlg').close();
+    $('dlg').close(); DEM('hoso');
     toast(DEMO ? `Đã tạo hồ sơ ${res.ma} (chế độ mẫu)` : `Đã đăng hồ sơ ${res.ma}! Giờ bạn thấy % hợp nhau rồi.`);
     if ($('gGioi').value === 'any' && ME.muon_o !== 'any') $('gGioi').value = ME.muon_o;
     if (ROUTE !== 'o-ghep') location.hash = 'o-ghep'; else render();
@@ -1135,6 +1157,7 @@ function setMode(m, tuKhaoSat) {
   MODE = m; try { sessionStorage.setItem('tq7_mode', m); } catch {}
   if (m === 'mot') LOC.delete('opcho');
   if (ROUTE !== 'phong') location.hash = 'phong'; else { drawChrome(); render(); }
+  if (tuKhaoSat) DEM('che:' + m);
   if (tuKhaoSat) document.querySelector('main').scrollIntoView();
 }
 function setBudget(n, scroll) {
@@ -1155,7 +1178,7 @@ function go(target) {
 // Bấm danh mục: bật/tắt từng mục, chọn được nhiều mục cùng lúc
 function batLoc(k) {
   if (k === 'fav' || k === 'ghep') return go(k);
-  if (k === 'all') LOC.clear(); else if (!LOC.delete(k)) LOC.add(k);
+  if (k === 'all') LOC.clear(); else if (!LOC.delete(k)) { LOC.add(k); DEM('loc:' + k); }
   if (LOC.has('cheap') && (BMIN || BUDGET)) { BMIN = BUDGET = 0; $('money').value = $('qsMoney').value = ''; }
   if (ROUTE !== 'phong') location.hash = 'phong'; else { syncCats(); roomsView(); }
   $('cats').scrollIntoView();
@@ -1168,11 +1191,14 @@ function openZalo(msg, e) {
   const a = e.target.closest('a');
   if (!CONFIG.ZALO) { e.preventDefault(); toast('Chưa cài số Zalo trong CONFIG'); return; }
   a.href = 'https://zalo.me/' + encodeURIComponent(CONFIG.ZALO); a.target = '_blank'; a.rel = 'noopener';
+  DEM('zalo' + (/P\d+/.test(msg) ? ':' + msg.match(/P\d+/)[0] : ''));
   navigator.clipboard?.writeText(msg).then(() => toast(`Đã chép "${msg}", dán vào Zalo nhé`), () => {});
 }
 
 // ---------- Gắn sự kiện ----------
 $('place').innerHTML = placeOpts(p => p.id === 'all' ? 'Làm, học ở: bất kỳ' : 'Gần ' + p.n, p => p.id === 'khac'); $('place').value = 'rmit';
+$('place').addEventListener('change', () => DEM('noi:' + $('place').value));
+$('q').addEventListener('change', () => { const t = fold($('q').value).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); if (t.length > 1 && !/\d{7}/.test(t.replace(/ /g, ''))) DEM('tim:' + t.slice(0, 30)); });
 $('gNoi').innerHTML = placeOpts(p => p.id === 'all' ? 'Làm, học ở: mọi nơi' : p.n);
 $('pNoi').innerHTML = placeOpts(p => p.id === 'all' ? 'Chọn…' : p.n);
 $('pNs').innerHTML = [1.5, 2, 2.5, 3, 3.5, 4, 5].map(v => `<option value="${v * 1e6}" ${v === 2.5 ? 'selected' : ''}>${String(v).replace('.', ',')} triệu</option>`).join('');
@@ -1208,7 +1234,7 @@ document.body.addEventListener('click', e => {
   if (!t) return;
   if (t.dataset.op) openOP(t.dataset.op);
   else if (t.dataset.clr) { if (t.dataset.clr === 'b') setBudget(0); }
-  else if (t.dataset.fav) { e.stopPropagation(); const m = t.dataset.fav; FAVS.has(m) ? FAVS.delete(m) : FAVS.add(m); store.set('favs', [...FAVS]); t.setAttribute('aria-pressed', FAVS.has(m)); if (ROUTE === 'da-luu') roomsView(); toast(FAVS.has(m) ? 'Đã lưu phòng ' + m : 'Đã bỏ lưu ' + m); }
+  else if (t.dataset.fav) { e.stopPropagation(); const m = t.dataset.fav; FAVS.has(m) ? FAVS.delete(m) : FAVS.add(m); store.set('favs', [...FAVS]); if (FAVS.has(m)) DEM('luu:' + m); t.setAttribute('aria-pressed', FAVS.has(m)); if (ROUTE === 'da-luu') roomsView(); toast(FAVS.has(m) ? 'Đã lưu phòng ' + m : 'Đã bỏ lưu ' + m); }
   else if (t.dataset.cap) sendCap(t);
   else if (t.dataset.open) openForm();
   else if (t.hasAttribute('data-close')) t.closest('dialog').close();
@@ -1244,6 +1270,7 @@ $('opForm').addEventListener('submit', async e => {
     const res = DEMO ? {ok:true, so:o.g.length + 1, suc_chua:o.cap, can:o.can} : await (await fetch(CONFIG.API_URL, {method:'POST', body:JSON.stringify(b)})).json();
     if (!res.ok) { $('opErr').textContent = res.err || 'Chưa gửi được, thử lại nhé'; return; }
     if (!res.dup) r.ghep = [...(r.ghep || []), {ten:b.ten, gioi:b.gioi, tuoi:b.tuoi, nghe:b.nghe}];
+    if (!res.dup) DEM('ghep:' + b.ma);
     const cap = res.suc_chua || o.cap, du = res.so >= (res.can || 2);
     $('opT').textContent = 'Ở ghép phòng ' + b.ma;
     $('opOkT').textContent = res.dup ? 'Bạn đã đăng ký phòng này rồi' : res.so >= cap ? `Đủ ${res.so}/${cap} người rồi!` : `Đã đăng ký xong, ${res.so}/${cap} người`;
@@ -1283,7 +1310,9 @@ function nhanPhong(a) {
   ROOMS = a.rooms || []; STATE = 'ok';
   $('src').dataset.t = 'Cập nhật ' + new Date(a.updated).toLocaleString('vi-VN');
   try { localStorage.setItem('tq7_orb', JSON.stringify(ROOMS.filter(r => r.anh && r.anh[0]).slice(0, 8).map(r => cardImg(r.anh[0], 300)))); } catch {}
+  if (a.dem != null) $('dem').textContent = Number(a.dem).toLocaleString('vi-VN') + ' lượt ghé web'; $('dem').hidden = a.dem == null;
   drawFloats(); route();
+  if (LINK && ROOMS.some(r => r.ma === LINK)) { const m = LINK; LINK = ''; openRoom(m); }
 }
 async function load() {
   if (DEMO) { ROOMS = SAMPLE_ROOMS; PEOPLE = SAMPLE_PEOPLE; STATE = 'ok'; drawFloats(); return route(); }
@@ -1300,7 +1329,7 @@ async function load() {
   if (STATE !== 'ok') { STATE = 'err'; route(); }
 }
 // Khảo sát khi mới vào web, mỗi lần mở web hỏi 1 lần
-const hoi = () => { if (!MODE && ROUTE === 'phong' && !document.querySelector('dialog[open]')) setTimeout(() => $('dAsk').showModal(), 300); };
+const hoi = () => { if (!LINK && !MODE && ROUTE === 'phong' && !document.querySelector('dialog[open]')) setTimeout(() => $('dAsk').showModal(), 300); };
 window.VAO ? hoi() : addEventListener('tq7:in', hoi);
 $('dAsk').addEventListener('close', () => { if (!MODE) { MODE = 'mot'; try { sessionStorage.setItem('tq7_mode', 'mot'); } catch {} render(); } });
 load();
