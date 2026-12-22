@@ -14,8 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffef8,#0d1711);--bg2:light-dark(#f1f6ec,#132119);--card:light-dark(#fff,#16261c);--ink:light-dark(#13261a,#ebf3e8);--mute:light-dark(#5c6e61,#9db2a2);--line:light-dark(#e3ebdf,#24392b);--g:light-dark(#1f6b43,#5fc48a);--gd:light-dark(#163f29,#cdeeb0);--gdi:light-dark(#fff,#10261a);--lime:light-dark(#d5efb5,#24442f);--limeInk:light-dark(#1f5c3a,#cdeeb0);--sun:#f6c343;--price:light-dark(#d23a22,#ff8a6e);--sh:0 10px 30px light-dark(rgba(22,63,41,.12),rgba(0,0,0,.4))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:light-dark(#fffef8,#0d1711);--bg2:light-dark(#f1f6ec,#132119);--card:light-dark(#fff,#16261c);--ink:light-dark(#13261a,#ebf3e8);--mute:light-dark(#5c6e61,#9db2a2);--line:light-dark(#e3ebdf,#24392b);--g:light-dark(#1f6b43,#5fc48a);--gd:light-dark(#163f29,#cdeeb0);--gdi:light-dark(#fff,#10261a);--lime:light-dark(#d5efb5,#24442f);--limeInk:light-dark(#1f5c3a,#cdeeb0);--sun:#f6c343;--price:light-dark(#d23a22,#ff8a6e);--sh:0 10px 30px light-dark(rgba(22,63,41,.12),rgba(0,0,0,.4))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -43,7 +42,6 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
- <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.5v13L9 17l6 3 5.5-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -120,7 +118,6 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
  </nav>
  <button class="cta" type="button" data-open="1"><svg class="ico"><use href="#i-plus"/></svg>Đăng hồ sơ ở ghép</button>
  <a class="round dl" href="#da-luu" data-r="da-luu" aria-label="Phòng đã lưu"><svg class="ico"><use href="#i-heart"/></svg></a>
- <button class="round" id="themeBtn" type="button" aria-label="Đổi giao diện sáng tối"><svg class="ico"><use href="#i-moon"/></svg></button>
 </div></header>
 
 <style>
@@ -237,7 +234,7 @@ main.wrap{padding:18px 16px 120px;scroll-margin-top:76px}
 .gr input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--sun);outline-offset:2px}.gr input:focus-visible::-moz-range-thumb{outline:3px solid var(--sun);outline-offset:2px}
 .mapw{position:relative;isolation:isolate;height:70vh;min-height:380px;overflow:hidden;background:var(--bg2);border-top:1px solid var(--line)}
 body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap footer{display:none}
-#map .leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--mute)}#map .leaflet-control-attribution a{color:inherit}.leaflet-gl-layer canvas{outline:none}#map{position:absolute;inset:0 0 0 384px;z-index:0;background:var(--bg2);font:inherit}#map.toi.anh .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.85) saturate(.6)}
+#map .leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--mute)}#map .leaflet-control-attribution a{color:inherit}.leaflet-gl-layer canvas{outline:none}#map{position:absolute;inset:0 0 0 384px;z-index:0;background:var(--bg2);font:inherit}
 #map .leaflet-control-zoom a{width:40px;height:40px;line-height:40px}
 .pg{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:44px;min-height:36px;cursor:pointer}
 .pg b{padding:4px 9px;border-radius:999px;background:#1f6b43;color:#fff;font:700 13px/1.35 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.35)}
@@ -877,12 +874,9 @@ const taiTep = (tep, ma) => TAI[tep] ||= new Promise((ok, loi) => {
   const css = tep.endsWith('.css'), e = Object.assign(document.createElement(css ? 'link' : 'script'), css ? {rel:'stylesheet', href:CDN + tep} : {src:CDN + tep}, {crossOrigin:'', integrity:'sha384-' + ma, onload:ok, onerror:() => { delete TAI[tep]; e.remove(); loi(new Error(tep)); }}); document.head.append(e); });
 const taiLeaflet = () => Promise.all([taiTep('leaflet@1.9.4/dist/leaflet.css', 'sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H'), taiTep('leaflet@1.9.4/dist/leaflet.js', 'cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH')]);
 // Nền bản đồ nét, màu gần giống Google Maps. Dữ liệu miễn phí của OpenFreeMap; không tải được thì dùng nền OpenStreetMap
-const MAUN = {
-  sang:{dat:'#f6f6f4', nha:'#e9eaee', nuoc:'#93d9ee', cay:'#cdf0d8', khu:'#eef0f4', nho:'#dbe1e9', vua:'#c6d1de', to:'#aabdd1', ct:'#8ba6c4', ray:'#c9ced6', chu:'#55677a', ten:'#33414f', cn:'#2c7f9f', vien:'#ffffff', yte:'#c5455a', hoc:'#6a6f8f', mua:'#3f72c4'},
-  toi:{dat:'#1f2835', nha:'#283343', nuoc:'#0f3a52', cay:'#1d3d36', khu:'#253040', nho:'#37455a', vua:'#435470', to:'#526786', ct:'#64799c', ray:'#3a4659', chu:'#a9b8ca', ten:'#dbe4ee', cn:'#6fb7d3', vien:'#1a2230', yte:'#f08c9b', hoc:'#b3b7d8', mua:'#8fb4f3'},
-};
-function kieuNen(toi) {
-  const c = MAUN[toi ? 'toi' : 'sang'], ten = ['coalesce', ['get', 'name:vi'], ['get', 'name']], loai = (...k) => ['match', ['get', 'class'], k, true, false], rong = (...z) => ['interpolate', ['exponential', 1.5], ['zoom'], ...z];
+const MAUN = {dat:'#f6f6f4', nha:'#e9eaee', nuoc:'#93d9ee', cay:'#cdf0d8', khu:'#eef0f4', nho:'#dbe1e9', vua:'#c6d1de', to:'#aabdd1', ct:'#8ba6c4', ray:'#c9ced6', chu:'#55677a', ten:'#33414f', cn:'#2c7f9f', vien:'#ffffff', yte:'#c5455a', hoc:'#6a6f8f', mua:'#3f72c4'};
+function kieuNen() {
+  const c = MAUN, ten = ['coalesce', ['get', 'name:vi'], ['get', 'name']], loai = (...k) => ['match', ['get', 'class'], k, true, false], rong = (...z) => ['interpolate', ['exponential', 1.5], ['zoom'], ...z];
   const mat = (id, lop, mau, loc, o) => ({id, type:'fill', source:'o', 'source-layer':lop, ...(loc && {filter:loc}), paint:{'fill-color':mau}, ...o});
   const duong = (id, mau, k, z, o) => ({id, type:'line', source:'o', 'source-layer':'transportation', filter:loai(...k), layout:{'line-cap':'round', 'line-join':'round'}, paint:{'line-color':mau, 'line-width':rong(...z)}, ...o});
   const chu = (id, lop, loc, mau, co, o, l) => ({id, type:'symbol', source:'o', 'source-layer':lop, ...(loc && {filter:loc}), layout:{'text-field':ten, 'text-font':['Noto Sans Regular'], 'text-size':co, 'text-max-width':8, ...l}, paint:{'text-color':mau, 'text-halo-color':c.vien, 'text-halo-width':1.6}, ...o});
@@ -907,7 +901,6 @@ function kieuNen(toi) {
     chu('tp', 'place', loai('city', 'town'), c.ten, rong(8, 14, 14, 20), {maxzoom:14}, {'text-font':['Noto Sans Bold']}),
   ]};
 }
-const troiToi = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
 let NEN = null, NLOI = ''; // lớp nền nét, trống khi đang dùng nền ảnh; NLOI ghi lý do khi cả hai nền đều không tải được
 const LYDO = [];
 const loiNen = t => { LYDO.push(t); console.error('nen', t); };
@@ -926,12 +919,11 @@ async function veNen() {
     await Promise.all([taiTep('maplibre-gl@5.24.2/dist/maplibre-gl.js', 'X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF'), taiTep('maplibre-gl@5.24.2/dist/maplibre-gl.css', 'uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK')]);
     await taiTep('@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js', 'tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS');
     if (xong) return;
-    NEN = L.maplibreGL({style:kieuNen(NEN_TOI = troiToi()), attributionControl:{customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}}).addTo(MAP);
+    NEN = L.maplibreGL({style:kieuNen(), attributionControl:{customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}}).addTo(MAP);
     const g = NEN.getMaplibreMap(); g.on('data', e => { if (e.tile && e.tile.state === 'loaded') { xong = true; clearTimeout(hen); } });
     g.on('error', e => { if (!g.getSource('o')?.vectorLayerIds) lui('N' + (e.error?.status || 1)); });
   } catch (e) { console.error(e); lui('N2'); }
 }
-let NEN_TOI = false;
 const giaNgan = g => { const t = Math.floor(g / 1e6), l = Math.round(g % 1e6 / 1e5); return l === 10 ? t + 1 + 'tr' : t + 'tr' + (l || ''); };
 // Dời chấm lệch chừng 60–120m theo mã phòng: chỉ cho biết khu vực, và hai phòng cùng tòa không đè lên nhau
 function viTri(r) {
@@ -939,7 +931,6 @@ function viTri(r) {
   const a = h % 360 * Math.PI / 180, m = 60 + (h >>> 9) % 60;
   return [r.lat + m / 111000 * Math.sin(a), r.lng + m / 109000 * Math.cos(a)];
 }
-const laToi = () => { const t = troiToi(); $('map').classList.toggle('toi', t); if (NEN && t !== NEN_TOI) NEN.getMaplibreMap().setStyle(kieuNen(NEN_TOI = t)); };
 function caoMap() { // bản đồ vừa khít phần màn hình còn lại
   if (ROUTE !== 'ban-do') return;
   $('mapW').style.height = innerHeight - $('mapW').getBoundingClientRect().top - scrollY - (HEP.matches ? document.querySelector('.tabbar').offsetHeight : 0) + 'px'; MAP?.invalidateSize();
@@ -962,7 +953,7 @@ async function veMap(rows, pl) {
     MAP.setView([10.735, 106.72], 13); veNen();
     MAP.on('zoomend', xepGhim).on('moveend', () => { if (Date.now() > MDI) dsKhung(); }).on('click', () => chonGhim(''));
   }
-  laToi(); caoMap(); MPL = pl; if (KG.size) rows = rows.filter(r => KG.has(mauGia(r.gia || 0)));
+  caoMap(); MPL = pl; if (KG.size) rows = rows.filter(r => KG.has(mauGia(r.gia || 0)));
   GHIM = rows.filter(r => r.lat != null && r.lng != null).map(r => ({r, p:L.latLng(viTri(r))}));
   veNoi(pl);
   const thieu = rows.length - GHIM.length;
@@ -1477,14 +1468,6 @@ $('opForm').addEventListener('submit', async e => {
 
 // Ảnh bay chuyển động nhẹ theo cuộn
 if (!reduce) addEventListener('scroll', () => { const y = scrollY; document.querySelectorAll('.fl').forEach(f => f.style.transform = `translateY(${y * f.dataset.depth * -1}px)`); }, {passive:true});
-
-// Giao diện sáng tối
-const root = document.documentElement;
-const th = store.get('theme', null); if (th) root.dataset.theme = th;
-$('themeBtn').addEventListener('click', () => {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme); laToi();
-});
 
 // Khung chạy thử gửi dữ liệu vào (chỉ dùng khi chưa nối API)
 addEventListener('message', e => {
