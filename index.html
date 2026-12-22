@@ -226,13 +226,11 @@ main{padding:22px 0 120px;scroll-margin-top:76px}
 .dist.per{background:color-mix(in srgb,#ee5d8a 18%,var(--card));color:light-dark(#a8234f,#ffb3ca)}
 .sk{pointer-events:none}.sk .ph,.sk i{background:linear-gradient(100deg,var(--bg2) 40%,var(--line) 50%,var(--bg2) 60%) 0 0/220% 100%;animation:sk 1.2s linear infinite}
 .sk i{display:block;height:14px;border-radius:7px}.sk i+i{width:60%}@keyframes sk{to{background-position:-220% 0}}
-.gia{margin:0 0 18px;padding:14px 18px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.gia{margin:0 0 18px;display:grid;gap:2px}
 .gia .gt{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;min-height:36px}
 .gia .gt span{font-size:14px;color:var(--mute)}.gia .gt b{font-size:19px;font-weight:800;color:var(--price)}
 .gia .gt button{margin-left:auto;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--bg2);font-weight:600;font-size:14px;cursor:pointer}
 .gk{position:relative;padding:0 14px;touch-action:pan-y;cursor:pointer}
-.gh{display:flex;align-items:flex-end;height:40px}.gh i:first-child,.gh i:last-child{flex:.5}
-.gh i{flex:1;margin:0 1.5px;border-radius:4px 4px 0 0;background:var(--line);height:var(--h);transition:background .15s}.gh i.on{background:var(--g)}
 .gr{position:relative;height:32px}
 .gr::before,.gr u{content:"";position:absolute;top:13px;height:6px;border-radius:6px;background:var(--line);left:0;right:0}.gr u{background:var(--g)}
 .gr input{position:absolute;left:-14px;width:calc(100% + 28px);top:0;height:32px;margin:0;appearance:none;-webkit-appearance:none;background:none;pointer-events:none;outline:none}
@@ -240,7 +238,7 @@ main{padding:22px 0 120px;scroll-margin-top:76px}
 .gr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;margin-top:2px;border-radius:50%;background:#fff;border:6px solid #1f6b43;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab}
 .gr input::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #1f6b43;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab}
 .gr input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--sun);outline-offset:2px}.gr input:focus-visible::-moz-range-thumb{outline:3px solid var(--sun);outline-offset:2px}
-.gm{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute);padding:0 2px}
+@media(min-width:861px){.gia{grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:20px}.gia .gk{order:-1}.gia .gt button{margin-left:4px}}
 .grid.keo .card{animation:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 @media(max-width:600px){.grid.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
@@ -282,9 +280,7 @@ main{padding:22px 0 120px;scroll-margin-top:76px}
  <div class="meta"><h2 id="count">Đang tải phòng…</h2><div class="seg" id="modeSeg" role="group" aria-label="Bạn đang tìm"><button type="button" data-mode="mot">Ở một mình</button><button type="button" data-mode="ghep">Tìm người ở ghép</button></div><span class="note" id="src"></span></div>
  <div class="gia" id="gia" role="group" aria-label="Khoảng giá" hidden>
   <div class="gt"><span id="giaT">Giá thuê</span><b id="giaL" aria-live="polite"></b><button type="button" data-clr="b" id="giaX">Bỏ chọn giá</button></div>
-  <div class="gk" id="giaK"><div class="gh" id="giaH" aria-hidden="true"></div>
-   <div class="gr"><u id="giaU"></u><input type="range" id="giaTu" step="500000" aria-label="Giá từ"><input type="range" id="giaDen" step="500000" aria-label="Giá đến"></div></div>
-  <div class="gm" aria-hidden="true"><span id="giaA"></span><span id="giaB"></span></div>
+  <div class="gk" id="giaK"><div class="gr"><u id="giaU"></u><input type="range" id="giaTu" step="500000" aria-label="Giá từ"><input type="range" id="giaDen" step="500000" aria-label="Giá đến"></div></div>
  </div>
  <p class="opnote" id="opNote" hidden></p>
  <div class="actf" id="actf"></div>
@@ -752,14 +748,9 @@ function veGia() {
   const useT = $('total').checked, g = ROOMS.map(r => useT ? totalOf(r) : r.gia || 0).filter(Boolean).sort((a, b) => a - b);
   const lo = Math.floor(g[0] / BUOC) * BUOC, hi = Math.max(lo + 2 * BUOC, Math.ceil(g[Math.floor((g.length - 1) * .97)] / BUOC) * BUOC);
   GB = [lo, hi];
-  const n = (hi - lo) / BUOC, dem = Array(n + 1).fill(0);
-  g.forEach(v => dem[Math.min(n, Math.round((v - lo) / BUOC))]++);
-  const cao = Math.max(...dem);
-  $('giaH').innerHTML = dem.map(d => `<i style="--h:${d ? Math.max(10, d / cao * 100) : 3}%"></i>`).join('');
   [$('giaTu'), $('giaDen')].forEach(e => { e.min = lo; e.max = hi; });
   $('giaTu').value = BMIN || lo; $('giaDen').value = BUDGET || hi;
   $('giaT').textContent = useT ? 'Giá đã tính điện nước' : 'Giá thuê';
-  $('giaA').textContent = vnd(lo); $('giaB').textContent = vnd(hi) + (g[g.length - 1] > hi ? ' trở lên' : '');
   nhanGia();
 }
 function nhanGia() {
@@ -768,7 +759,6 @@ function nhanGia() {
   $('giaX').style.visibility = BMIN || BUDGET ? '' : 'hidden';
   $('giaU').style.left = pt(a) + '%'; $('giaU').style.right = 100 - pt(b) + '%';
   $('giaTu').setAttribute('aria-valuetext', vnd(a)); $('giaDen').setAttribute('aria-valuetext', vnd(b));
-  [...$('giaH').children].forEach((e, i) => { const v = lo + i * BUOC; e.classList.toggle('on', v >= a && v <= b); });
 }
 function keoGia(den, v) { // den: đang kéo nút bên phải
   const [lo, hi] = GB, a = $('giaTu'), b = $('giaDen');
