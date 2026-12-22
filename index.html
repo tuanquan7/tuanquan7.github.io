@@ -417,7 +417,7 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
   <input type="hidden" id="opMa">
   <div class="two">
    <div><label class="lab" for="opTen">Tên *</label><input class="ctl" id="opTen" maxlength="30" placeholder="vd: Mai"></div>
-   <div><label class="lab" for="opTuoi">Tuổi *</label><input class="ctl" id="opTuoi" type="number" inputmode="numeric" min="16" max="60" placeholder="vd: 22"></div>
+   <div><label class="lab" for="opTuoi">Tuổi *</label><input class="ctl" id="opTuoi" type="number" inputmode="numeric" min="18" max="60" placeholder="vd: 22"></div>
   </div>
   <div><span class="lab">Giới tính *</span><div class="chk"><label><input type="radio" name="opGioi" id="opNu" value="nu"><span>Nữ</span></label><label><input type="radio" name="opGioi" id="opNam" value="nam"><span>Nam</span></label></div></div>
   <div><label class="lab" for="opNghe">Nghề *</label><input class="ctl" id="opNghe" maxlength="30" placeholder="vd: sinh viên RMIT, nhân viên văn phòng"></div>
@@ -438,7 +438,7 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
   <fieldset><legend>Về bạn</legend>
    <div class="two">
     <div><label class="lab" for="pTen">Biệt danh *</label><input class="ctl" id="pTen" maxlength="30" placeholder="vd: Mai"></div>
-    <div><label class="lab" for="pTuoi">Tuổi *</label><input class="ctl" id="pTuoi" type="number" min="16" max="60" inputmode="numeric"></div>
+    <div><label class="lab" for="pTuoi">Tuổi *</label><input class="ctl" id="pTuoi" type="number" min="18" max="60" inputmode="numeric"></div>
    </div>
    <div><span class="lab">Giới tính *</span><div class="chk"><label><input type="radio" name="pGioi" id="pGioiNu" value="nu"><span>Nữ</span></label><label><input type="radio" name="pGioi" id="pGioiNam" value="nam"><span>Nam</span></label></div></div>
    <div class="two">
@@ -867,7 +867,7 @@ async function veMap(rows, pl) {
   const khung = pl.id + '|' + ROUTE;
   if (MCHON && GHIM.some(x => x.r.ma === MCHON) && MKHUNG !== khung) { MAP.setView(GHIM.find(x => x.r.ma === MCHON).m.getLatLng(), 16); MKHUNG = khung; }
   else if (MKHUNG !== khung && co.length) { // chỉ canh khung khi mới mở hoặc đổi chỗ làm, kéo giá thì giữ nguyên
-    const gan = [...co].sort((a, b) => (a.d ?? 0) - (b.d ?? 0)).slice(0, pl.lat ? 25 : co.length).map(viTri); if (pl.lat) gan.push([pl.lat, pl.lng]);
+    const gan = [...co].sort((a, b) => (a.d ?? 0) - (b.d ?? 0)).slice(0, pl.lat ? 15 : co.length).map(viTri); if (pl.lat) gan.push([pl.lat, pl.lng]);
     MAP.fitBounds(L.latLngBounds(gan), {padding:[44, 44], maxZoom:15, animate:false}); MKHUNG = khung;
   }
   if (!GHIM.some(x => x.r.ma === MCHON)) MCHON = '';
@@ -1080,11 +1080,11 @@ async function submitForm(e) {
     dan_ban:$('pBan').checked ? 'hay' : 'it', co_phong:$('pPhong').checked ? 'co' : 'chua', loi:$('pLoi').value.trim(),
     zalo:soZalo($('pZalo').value), dong_y:$('pDongY').checked, anh:photo,
   };
-  const miss = !photo ? 'Thêm ảnh đại diện nhé' : !b.ten ? 'Điền biệt danh' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'Tuổi từ 16 đến 60' : !b.gioi ? 'Chọn giới tính'
+  const miss = !photo ? 'Thêm ảnh đại diện nhé' : !b.ten ? 'Điền biệt danh' : !(b.tuoi >= 18 && b.tuoi <= 60) ? 'Cần đủ 18 tuổi trở lên' : !b.gioi ? 'Chọn giới tính'
     : b.noi === 'all' ? 'Chọn nơi làm, học' : !/^0\d{9}$/.test(b.zalo) ? 'Số Zalo cần 10 số, bắt đầu bằng 0' : !b.dong_y ? 'Tick đồng ý để hồ sơ được hiện' : '';
   if (miss) {
     $('pErr').textContent = 'Chưa gửi: ' + miss.charAt(0).toLowerCase() + miss.slice(1);
-    return saiO(!photo ? 'pAnh' : !b.ten ? 'pTen' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'pTuoi' : !b.gioi ? 'pGioiNu' : b.noi === 'all' ? 'pNoi' : !/^0\d{9}$/.test(b.zalo) ? 'pZalo' : 'pDongY');
+    return saiO(!photo ? 'pAnh' : !b.ten ? 'pTen' : !(b.tuoi >= 18 && b.tuoi <= 60) ? 'pTuoi' : !b.gioi ? 'pGioiNu' : b.noi === 'all' ? 'pNoi' : !/^0\d{9}$/.test(b.zalo) ? 'pZalo' : 'pDongY');
   }
   saiO(); $('pErr').textContent = '';
   $('pSend').disabled = true; $('pSend').textContent = 'Đang gửi…';
@@ -1231,11 +1231,11 @@ $('opForm').addEventListener('submit', async e => {
   const g = document.querySelector('input[name=opGioi]:checked');
   const b = {action:'ophong', ma:$('opMa').value, web:$('opWeb').value, ten:$('opTen').value.trim(), tuoi:+$('opTuoi').value, gioi:g?.value,
     nghe:$('opNghe').value.trim(), zalo:soZalo($('opZalo').value), dong_y:$('opDongY').checked};
-  const miss = !b.ten ? 'Điền tên' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'Tuổi từ 16 đến 60' : !b.gioi ? 'Chọn giới tính' : !b.nghe ? 'Điền nghề'
+  const miss = !b.ten ? 'Điền tên' : !(b.tuoi >= 18 && b.tuoi <= 60) ? 'Cần đủ 18 tuổi trở lên' : !b.gioi ? 'Chọn giới tính' : !b.nghe ? 'Điền nghề'
     : !/^0\d{9}$/.test(b.zalo) ? 'Số Zalo cần 10 số, bắt đầu bằng 0' : !b.dong_y ? 'Tick đồng ý để giữ chỗ' : '';
   if (miss) {
     $('opErr').textContent = 'Chưa gửi: ' + miss.charAt(0).toLowerCase() + miss.slice(1);
-    return saiO(!b.ten ? 'opTen' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'opTuoi' : !b.gioi ? ($('opNu').disabled ? 'opNam' : 'opNu') : !b.nghe ? 'opNghe' : !/^0\d{9}$/.test(b.zalo) ? 'opZalo' : 'opDongY');
+    return saiO(!b.ten ? 'opTen' : !(b.tuoi >= 18 && b.tuoi <= 60) ? 'opTuoi' : !b.gioi ? ($('opNu').disabled ? 'opNam' : 'opNu') : !b.nghe ? 'opNghe' : !/^0\d{9}$/.test(b.zalo) ? 'opZalo' : 'opDongY');
   }
   saiO(); $('opErr').textContent = '';
   $('opSend').disabled = true; $('opSend').textContent = 'Đang gửi…';
