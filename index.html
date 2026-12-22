@@ -44,6 +44,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.5v13L9 17l6 3 5.5-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
@@ -227,12 +229,13 @@ main{padding:22px 0 120px;scroll-margin-top:76px}
 .dist.per{background:color-mix(in srgb,#ee5d8a 18%,var(--card));color:light-dark(#a8234f,#ffb3ca)}
 .sk{pointer-events:none}.sk .ph,.sk i{background:linear-gradient(100deg,var(--bg2) 40%,var(--line) 50%,var(--bg2) 60%) 0 0/220% 100%;animation:sk 1.2s linear infinite}
 .sk i{display:block;height:14px;border-radius:7px}.sk i+i{width:60%}@keyframes sk{to{background-position:-220% 0}}
-.gia{margin:0 0 18px;display:grid;gap:2px}
+.gia{margin:0 0 16px;display:grid;gap:2px}
 .gia .gt{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;min-height:36px}
 .gia .gt span{font-size:14px;color:var(--mute)}.gia .gt b{font-size:19px;font-weight:800;color:var(--price)}
 .gia .gt button{margin-left:auto;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--bg2);font-weight:600;font-size:14px;cursor:pointer}
 .gk{position:relative;padding:0 14px;touch-action:pan-y;cursor:pointer}
 .gr{position:relative;height:32px}
+.gn{position:relative;height:20px}.gn b{position:absolute;top:0;transform:translateX(-50%);font-size:14px;line-height:20px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gr::before,.gr u{content:"";position:absolute;top:13px;height:6px;border-radius:6px;background:var(--line);left:0;right:0}.gr u{background:var(--g)}
 .gr input{position:absolute;left:-14px;width:calc(100% + 28px);top:0;height:32px;margin:0;appearance:none;-webkit-appearance:none;background:none;pointer-events:none;outline:none}
 .gr input::-webkit-slider-runnable-track{height:32px;background:none}.gr input::-moz-range-track{background:none}
@@ -240,6 +243,25 @@ main{padding:22px 0 120px;scroll-margin-top:76px}
 .gr input::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #1f6b43;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab}
 .gr input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--sun);outline-offset:2px}.gr input:focus-visible::-moz-range-thumb{outline:3px solid var(--sun);outline-offset:2px}
 @media(min-width:861px){.gia{grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:20px}.gia .gk{order:-1}.gia .gt button{margin-left:4px}}
+.mb{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--gd);color:var(--gdi);font-weight:700;font-size:15px;cursor:pointer;margin-left:auto;align-self:center}
+.mb[hidden]+#modeSeg{margin-left:auto}#mapBtn:not([hidden])+#modeSeg{margin-left:0}
+@media(max-width:700px){.meta h2{width:100%}.mb,.mb[aria-pressed]{margin-left:0;padding:0 13px}#mapBtn:not([hidden])+#modeSeg{margin-left:auto}#modeSeg button{padding:0 10px}.meta{gap:8px}}
+@media(max-width:400px){#modeSeg button{padding:0 9px;font-size:13px}.mb,.mb[aria-pressed]{font-size:14px}}
+@media(max-width:860px){.mapw.mapw{height:calc(100vh - 345px);height:calc(100dvh - 345px)}}
+.gia{scroll-margin-top:72px}
+.mapw .ds{position:absolute;z-index:2;left:12px;top:12px;margin:0;box-shadow:var(--sh)}
+.mapw{position:relative;isolation:isolate;height:calc(100vh - 235px);height:calc(100dvh - 235px);min-height:360px;max-height:760px;scroll-margin-top:62px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+#map .leaflet-control-attribution{font-size:11px}#map{position:absolute;inset:0;z-index:0;background:var(--bg2);font:inherit}#map.toi .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.85) saturate(.6)}
+#map .leaflet-control-zoom a{width:40px;height:40px;line-height:40px}
+.pg{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:44px;min-height:36px;cursor:pointer}
+.pg b{padding:4px 9px;border-radius:999px;background:#1f6b43;color:#fff;font:700 13px/1.35 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.35)}
+.pg.nho{min-width:28px;min-height:28px}.pg.nho b{width:14px;height:14px;padding:0;font-size:0}
+.pg.g b{background:#c93468}.pg.chon b,.pg.nho.chon b{width:auto;height:auto;padding:5px 11px;font-size:15px;background:var(--sun);color:#3a2a00}
+.pl::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#f5c443;border-bottom:0}.pl{position:absolute;transform:translate(-50%,calc(-100% - 8px));display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;background:#132b1d;color:#fff;font:700 13px/1.3 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;border:2px solid #f5c443;pointer-events:none}.pl .ico{width:16px;height:16px}
+.mt{position:absolute;z-index:2;left:12px;top:64px;max-width:calc(100% - 90px);padding:8px 14px;border-radius:14px;background:var(--card);font-size:14px;font-weight:600;box-shadow:var(--sh)}
+.mc{position:absolute;z-index:3;left:12px;bottom:12px;width:min(400px,calc(100% - 24px));display:grid;grid-template-columns:112px 1fr;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.35);animation:up .25s;cursor:pointer}
+.mc img{width:112px;height:100%;min-height:124px;object-fit:cover;display:block}.mc .bd{padding:10px 44px 10px 12px;align-content:center}.mc .x{position:absolute;right:4px;top:4px;width:40px;height:40px;background:none}
+.mc .go2{justify-self:start;margin-top:4px;font-weight:700;font-size:14px;color:var(--g);text-decoration:underline}
 .grid.keo .card{animation:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 @media(max-width:600px){.grid.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
@@ -278,13 +300,15 @@ main{padding:22px 0 120px;scroll-margin-top:76px}
 .empty{grid-column:1/-1;padding:44px 20px;text-align:center;background:var(--bg2);border-radius:22px}
 </style>
 <main class="wrap">
- <div class="meta"><h2 id="count">Đang tải phòng…</h2><div class="seg" id="modeSeg" role="group" aria-label="Bạn đang tìm"><button type="button" data-mode="mot">Ở một mình</button><button type="button" data-mode="ghep">Tìm người ở ghép</button></div><span class="note" id="src"></span></div>
+ <div class="meta"><h2 id="count">Đang tải phòng…</h2><button type="button" class="mb" id="mapBtn" aria-pressed="false"></button><div class="seg" id="modeSeg" role="group" aria-label="Bạn đang tìm"><button type="button" data-mode="mot">Ở một mình</button><button type="button" data-mode="ghep">Tìm người ở ghép</button></div><span class="note" id="src"></span></div>
  <div class="gia" id="gia" role="group" aria-label="Khoảng giá" hidden>
   <div class="gt"><span id="giaT">Giá thuê</span><b id="giaL" aria-live="polite"></b><button type="button" data-clr="b" id="giaX">Bỏ chọn giá</button></div>
-  <div class="gk" id="giaK"><div class="gr"><u id="giaU"></u><input type="range" id="giaTu" step="500000" aria-label="Giá từ"><input type="range" id="giaDen" step="500000" aria-label="Giá đến"></div></div>
+  <div class="gk" id="giaK"><div class="gr"><u id="giaU"></u><input type="range" id="giaTu" step="500000" aria-label="Giá từ"><input type="range" id="giaDen" step="500000" aria-label="Giá đến"></div>
+   <div class="gn" aria-hidden="true"><b id="giaA"></b><b id="giaB"></b></div></div>
  </div>
  <p class="opnote" id="opNote" hidden></p>
  <div class="actf" id="actf"></div>
+ <div class="mapw" id="mapW" hidden><div id="map" role="region" aria-label="Bản đồ phòng"></div><button type="button" class="mb ds" id="mapDS"><svg class="ico"><use href="#i-list"/></svg>Danh sách</button><div class="mt" id="mapT" role="status" hidden></div><div class="mc" id="mapC" hidden></div></div>
  <div class="grid rooms" id="list"></div>
 </main>
 
@@ -609,7 +633,7 @@ let SENT = new Set(store.get('sent', []));
 function fees(r) {
   const p = [];
   if (r.dien != null) p.push({k:'dien', l:'Điện', v: r.dien < 10000 ? r.dien * 80 : r.dien, per: r.dien < 10000 ? vnd(r.dien) + '/số' : ''});
-  if (r.nuoc != null) p.push({k:'nuoc', l:'Nước', v: r.nuoc < 30000 ? r.nuoc * 4 : r.nuoc, per: r.nuoc < 30000 ? vnd(r.nuoc) + '/khối' : ''});
+  if (r.nuoc != null) p.push({k:'nuoc', l:'Nước', v: r.nuoc < 45000 ? r.nuoc * 4 : r.nuoc, per: r.nuoc < 45000 ? vnd(r.nuoc) + '/khối' : ''});
   if (r.xe != null) p.push({k:'xe', l:'Xe', v:r.xe});
   if (r.wifi != null) p.push({k:'wifi', l:'Wifi', v:r.wifi});
   if (r.phi_khac != null) p.push({k:'khac', l:'Khác', v:r.phi_khac});
@@ -629,7 +653,7 @@ function opOf(r) { const cap = r.suc_chua || ((r.gia || 0) > 4e6 ? 3 : 2), g = r
 // tiền mỗi người khi ở n người: nước tính theo đầu người và xe thì mỗi người tự trả, còn lại chia đều
 function perOf(r, n) {
   const v = {}; fees(r).parts.forEach(x => v[x.k] = x.v);
-  const dauNguoi = r.nuoc != null && r.nuoc >= 30000;
+  const dauNguoi = r.nuoc != null && r.nuoc >= 45000;
   const rieng = (dauNguoi ? v.nuoc : 0) + (v.xe || 0), chung = (r.gia || 0) + (v.dien || 0) + (v.wifi || 0) + (v.khac || 0) + (dauNguoi ? 0 : v.nuoc || 0);
   return Math.round((chung / n + rieng) / 1e4) * 1e4;
 }
@@ -762,6 +786,14 @@ function nhanGia() {
   $('giaL').textContent = BMIN && BUDGET ? `${vnd(BMIN)} – ${vnd(BUDGET)}` : BUDGET ? 'Đến ' + vnd(BUDGET) : BMIN ? 'Từ ' + vnd(BMIN) + ' trở lên' : 'Mọi mức giá';
   $('giaX').style.visibility = BMIN || BUDGET ? '' : 'hidden';
   $('giaU').style.left = pt(a) + '%'; $('giaU').style.right = 100 - pt(b) + '%';
+  const A = $('giaA'), B = $('giaB'), W = $('giaU').parentElement.clientWidth;
+  A.textContent = vnd(a); B.textContent = vnd(b) + (b >= hi && !BUDGET ? '+' : '');
+  if (W) { // giữ chữ nằm trong thanh và không đè lên nhau
+    const wa = A.offsetWidth / 2, wb = B.offsetWidth / 2, kep = (x, w) => Math.max(w - 14, Math.min(W + 14 - w, x));
+    let xa = kep(pt(a) / 100 * W, wa), xb = kep(pt(b) / 100 * W, wb); const thieu = wa + wb + 8 - (xb - xa);
+    if (thieu > 0) { xa = kep(xa - thieu / 2, wa); xb = kep(xa + wa + wb + 8, wb); xa = Math.min(xa, xb - wa - wb - 8); }
+    A.style.left = xa + 'px'; B.style.left = xb + 'px';
+  }
   $('giaTu').setAttribute('aria-valuetext', vnd(a)); $('giaDen').setAttribute('aria-valuetext', vnd(b));
 }
 function keoGia(den, v) { // den: đang kéo nút bên phải
@@ -778,7 +810,92 @@ function keoGia(den, v) { // den: đang kéo nút bên phải
 }
 
 const tenLoc = () => CATS.filter(c => LOC.has(c.id)).map(c => c.n);
+// ---------- Bản đồ phòng ----------
+let MAPON = false, MAP = null, MLOP = null, MNOI = null, MCHON = '', MKHUNG = '', GHIM = [];
+const LF = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet';
+function taiLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (taiLeaflet.p) return taiLeaflet.p;
+  const them = (tag, o) => new Promise((ok, loi) => { const e = Object.assign(document.createElement(tag), o, {crossOrigin:'', onload:ok, onerror:loi}); document.head.append(e); });
+  return taiLeaflet.p = Promise.all([
+    them('link', {rel:'stylesheet', href:LF + '.css', integrity:'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H'}),
+    them('script', {src:LF + '.js', integrity:'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'}),
+  ]).catch(e => { taiLeaflet.p = null; throw e; });
+}
+const giaNgan = g => { const t = Math.floor(g / 1e6), l = Math.round(g % 1e6 / 1e5); return l === 10 ? t + 1 + 'tr' : t + 'tr' + (l || ''); };
+// Dời chấm lệch chừng 60–120m theo mã phòng: chỉ cho biết khu vực, và hai phòng cùng tòa không đè lên nhau
+function viTri(r) {
+  let h = 7; for (const c of r.ma) h = (h * 31 + c.charCodeAt(0)) >>> 0; h = Math.imul(h ^ h >>> 15, 0x2c1b3c6d) >>> 0;
+  const a = h % 360 * Math.PI / 180, m = 60 + (h >>> 9) % 60;
+  return [r.lat + m / 111000 * Math.sin(a), r.lng + m / 109000 * Math.cos(a)];
+}
+const laToi = () => { const t = document.documentElement.dataset.theme; $('map').classList.toggle('toi', t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches); };
+function nutMap() {
+  $('mapBtn').hidden = ROUTE === 'o-ghep' || STATE !== 'ok';
+  $('mapBtn').setAttribute('aria-pressed', MAPON);
+  $('mapBtn').innerHTML = `<svg class="ico"><use href="#i-${MAPON ? 'list' : 'map'}"/></svg>${MAPON ? 'Danh sách' : 'Bản đồ'}`;
+  $('mapW').hidden = !MAPON || $('mapBtn').hidden;
+  $('list').hidden = MAPON && !$('mapBtn').hidden;
+}
+function batMap(on, ma) {
+  MAPON = on; MCHON = ma || ''; MKHUNG = ''; $('mapC').hidden = true;
+  roomsView(); (!on ? document.querySelector('main') : $('gia').hidden ? $('mapW') : $('gia')).scrollIntoView();
+}
+function baoMap(t) { $('mapT').hidden = !t; $('mapT').textContent = t || ''; }
+async function veMap(rows, pl) {
+  veMap.n = (veMap.n || 0) + 1; const n = veMap.n;
+  if (!window.L) baoMap('Đang mở bản đồ…');
+  try { await taiLeaflet(); } catch { return baoMap('Chưa tải được bản đồ, kiểm tra mạng rồi bấm lại nhé'); }
+  if (n !== veMap.n || !MAPON || $('mapW').hidden) return;
+  if (!MAP) {
+    MAP = L.map('map', {zoomControl:false, scrollWheelZoom:false, minZoom:11, maxZoom:18});
+    L.control.zoom({position:'topright', zoomInTitle:'Phóng to', zoomOutTitle:'Thu nhỏ'}).addTo(MAP);
+    MAP.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(MAP);
+    MLOP = L.layerGroup().addTo(MAP); MNOI = L.layerGroup().addTo(MAP);
+    MAP.on('zoomend', xepGhim).on('click', () => { MAP.scrollWheelZoom.enable(); chonGhim(''); }).on('mouseout', () => MAP.scrollWheelZoom.disable());
+    MAP.setView([10.735, 106.72], 13);
+  }
+  laToi(); MAP.invalidateSize();
+  const co = rows.filter(r => r.lat != null && r.lng != null), thieu = rows.length - co.length;
+  MLOP.clearLayers(); MNOI.clearLayers();
+  GHIM = co.map(r => { const g = opOf(r).g.length, el = L.divIcon({className:'', iconSize:[0, 0], html:`<div class="pg${g ? ' g' : ''}"><b>${giaNgan(r.gia || 0)}</b></div>`});
+    const m = L.marker(viTri(r), {icon:el, alt:`${titleOf(r)}`, title:''}).addTo(MLOP).on('click', e => { L.DomEvent.stop(e); chonGhim(r.ma); });
+    return {r, m}; });
+  if (pl.lat) L.marker([pl.lat, pl.lng], {interactive:false, keyboard:false, zIndexOffset:900, icon:L.divIcon({className:'', iconSize:[0, 0], html:`<div class="pl"><svg class="ico"><use href="#i-cap"/></svg>${esc(pl.n)}</div>`})}).addTo(MNOI);
+  baoMap(!rows.length ? 'Chưa có phòng đủ các mục đã chọn, bỏ bớt bộ lọc nhé' : thieu ? `${thieu} phòng chưa có vị trí` : '');
+  const khung = pl.id + '|' + ROUTE;
+  if (MCHON && GHIM.some(x => x.r.ma === MCHON) && MKHUNG !== khung) { MAP.setView(GHIM.find(x => x.r.ma === MCHON).m.getLatLng(), 16); MKHUNG = khung; }
+  else if (MKHUNG !== khung && co.length) { // chỉ canh khung khi mới mở hoặc đổi chỗ làm, kéo giá thì giữ nguyên
+    const gan = [...co].sort((a, b) => (a.d ?? 0) - (b.d ?? 0)).slice(0, pl.lat ? 25 : co.length).map(viTri); if (pl.lat) gan.push([pl.lat, pl.lng]);
+    MAP.fitBounds(L.latLngBounds(gan), {padding:[44, 44], maxZoom:15, animate:false}); MKHUNG = khung;
+  }
+  if (!GHIM.some(x => x.r.ma === MCHON)) MCHON = '';
+  chonGhim(MCHON, pl);
+}
+// Chấm nào chen nhau thì thu thành chấm tròn, phóng to bản đồ là hiện lại giá
+function xepGhim() {
+  const da = [], pl = place($('place').value);
+  if (pl.lat) { const p = MAP.latLngToLayerPoint([pl.lat, pl.lng]); da.push({x:p.x, y:p.y - 24, w:80}); } // chừa chỗ cho nhãn chỗ làm
+  [...GHIM].sort((a, b) => (b.r.ma === MCHON) - (a.r.ma === MCHON) || (opOf(b.r).g.length > 0) - (opOf(a.r).g.length > 0)).forEach(({r, m}) => {
+    const p = MAP.latLngToLayerPoint(m.getLatLng()), chen = da.some(q => Math.abs(q.x - p.x) < (q.w || 52) && Math.abs(q.y - p.y) < 27), chon = r.ma === MCHON;
+    const e = m.getElement()?.querySelector('.pg'); if (!e) return;
+    e.classList.toggle('nho', chen); e.classList.toggle('chon', chon); m.setZIndexOffset(chon ? 2000 : chen ? 0 : 500);
+    if (!chen) da.push(p);
+  });
+}
+function chonGhim(ma, pl) {
+  MCHON = ma; xepGhim();
+  const x = GHIM.find(g => g.r.ma === ma); $('mapC').hidden = !x; if (!x) return;
+  const r = x.r, a = r.anh && r.anh[0] ? cardImg(r.anh[0], 400) : roomArt(140, 0); pl = pl || place($('place').value);
+  $('mapC').dataset.room = ma;
+  $('mapC').innerHTML = `<img src="${esc(a)}" alt=""><div class="bd"><div class="tt">${esc(titleOf(r))}</div><div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div>${r.min != null ? `<span class="dist">~${r.min} phút tới ${esc(pl.n)}</span>` : ''}<span class="go2">Xem phòng</span></div><button type="button" class="x" data-dong aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button>`;
+  const q = MAP.latLngToContainerPoint(x.m.getLatLng()), s = MAP.getSize(); // đừng để thẻ che mất chấm vừa bấm
+  if (q.y > s.y - 175 && q.x < 430) MAP.panBy([0, q.y - s.y + 200]);
+}
+
 function roomsView() {
+  nutMap();
   veGia();
   $('modeSeg').hidden = ROUTE !== 'phong';
   $('modeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === MODE));
@@ -802,7 +919,8 @@ function roomsView() {
   $('actf').innerHTML = ROUTE === 'da-luu' ? '' : [...LOC].map(k => `<button type="button" data-bo="${k}" aria-label="Bỏ ${esc(CATS.find(c => c.id === k).n)}">${esc(CATS.find(c => c.id === k).n)} ${x}</button>`).join('') + (LOC.size > 1 ? '<button type="button" class="het" data-cat="all">Bỏ hết</button>' : '');
   $('count').textContent = `${title} · ${rows.length}`;
   $('list').className = 'grid rooms';
-  $('list').innerHTML = rows.length ? rows.map((r, i) => roomCard(r, pl, i)).join('')
+  if (MAPON) veMap(rows, pl);
+  $('list').innerHTML = MAPON ? '' : rows.length ? rows.map((r, i) => roomCard(r, pl, i)).join('')
     : `<div class="empty">${ROUTE === 'da-luu' ? 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.' : LOC.has('opcho') && !cho ? 'Chưa phòng nào có người đăng ký ở ghép. Bạn chọn một phòng rồi đăng ký trước, người sau sẽ thấy và vào ở cùng.<br><br><button type="button" class="btn pri" style="margin:auto" data-cat="all">Xem tất cả phòng</button>' : LOC.size > 1 ? `Chưa có phòng nào đủ cả: <b>${esc(tenLoc().join(' + '))}</b>.<br>Bấm vào một mục ở trên để bỏ bớt, hoặc nhắn Zalo để được tìm giúp.` : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc chọn danh mục khác, hoặc nhắn Zalo để được tìm giúp.'}</div>`;
   window.__rows = rows.map(r => ({'Mã':r.ma, 'Giá':r.gia, 'Tổng/tháng':r.total, 'Địa chỉ':r.dia_chi, 'Phút đi xe':r.min ?? '', 'Mô tả':r.mo_ta || ''}));
 }
@@ -827,7 +945,6 @@ function openRoom(ma) {
   const r = ROOMS.find(x => x.ma === ma); if (!r) return;
   const f = fees(r), tot = totalOf(r), pics = r.anh && r.anh.length ? r.anh : [roomArt(140, 0)];
   const seg = [{k:'gia', l:'Tiền phòng', v:r.gia || 0}, ...f.parts];
-  const map = r.lat != null ? `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.dia_chi + ', TP Hồ Chí Minh')}`;
   $('dRoomT').textContent = titleOf(r);
   const many = pics.length > 1, op = opOf(r);
   $('dRoomB').innerHTML = `<div class="gw"><div class="gal" id="gal">${pics.map((u, i) => `<img src="${esc(u)}" alt="Ảnh ${i + 1} phòng ${esc(r.ma)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
@@ -846,7 +963,7 @@ function openRoom(ma) {
     <div${f.parts.length ? '' : ' hidden'}><b>Tổng khoảng ${esc(vnd(tot))}/tháng</b><div class="split" style="margin-top:8px">${seg.map(x => `<i style="width:${(x.v / tot * 100).toFixed(1)}%;background:${FEE_C[x.k]}"></i>`).join('')}</div></div>
     <div class="leg"${f.parts.length ? '' : ' hidden'}>${seg.map(x => `<span style="--c:${FEE_C[x.k]}">${esc(x.l)}<b>${x.v ? esc(vnd(x.v)) : 'free'}</b></span>`).join('')}</div>
     <p class="hint" style="margin:0"${f.parts.length ? '' : ' hidden'}>Điện tính 80 số, nước 4 khối mỗi tháng nếu tính theo đồng hồ.</p>
-    <a class="btn sec" href="${esc(map)}" target="_blank" rel="noopener">Xem bản đồ</a>
+    ${r.lat != null ? `<button type="button" class="btn sec" data-map="${esc(r.ma)}">Xem khu vực trên bản đồ</button>` : ''}
     ${r.tiktok ? `<a class="btn sec" href="${esc(r.tiktok)}" target="_blank" rel="noopener">Xem video TikTok</a>` : ''}
     ${MODE === 'ghep' ? '' : opBlock(r)}
    </div>
@@ -898,6 +1015,7 @@ function meBox() {
   return `<div class="me"><img src="${esc(ME.anh)}" alt=""><p>Hồ sơ của bạn <b>${esc(ME.ma)}</b> · ${esc(ME.ten)}, ${esc(place(ME.noi).n)}, ${esc(vnd(ME.ngan_sach))}/người</p><button type="button" class="btn sec" data-open="1">Sửa</button></div>`;
 }
 function ghepView() {
+  nutMap(); ['gia', 'modeSeg', 'opNote'].forEach(id => $(id).hidden = true); $('actf').innerHTML = '';
   $('meBox').innerHTML = meBox();
   const noi = $('gNoi').value, gi = $('gGioi').value;
   let rows = PEOPLE.filter(p => !ME || p.ma !== ME.ma)
@@ -1067,6 +1185,8 @@ $('gSortSeg').addEventListener('click', e => { const b = e.target.closest('[data
 $('fHero').addEventListener('submit', e => { e.preventDefault(); setBudget(parseMoney($('money').value), true); });
 $('qs').addEventListener('submit', e => { e.preventDefault(); setBudget(parseMoney($('qsMoney').value), true); });
 ['money', 'qsMoney'].forEach(id => $(id).addEventListener('input', e => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); e.target.value = isNaN(n) ? '' : n.toLocaleString('vi-VN'); }));
+$('mapBtn').addEventListener('click', () => batMap(!MAPON)); $('mapDS').addEventListener('click', () => batMap(false));
+addEventListener('resize', () => { if (!$('gia').hidden) nhanGia(); });
 $('giaTu').addEventListener('input', e => keoGia(false, +e.target.value));
 $('giaDen').addEventListener('input', e => keoGia(true, +e.target.value));
 $('giaK').addEventListener('click', e => { // chạm vào thanh: nút gần nhất chạy tới
@@ -1084,7 +1204,7 @@ $('pAnh').addEventListener('change', async e => {
 addEventListener('hashchange', route);
 
 document.body.addEventListener('click', e => {
-  const t = e.target.closest('[data-op],[data-clr],[data-bo],[data-fav],[data-cap],[data-open],[data-close],[data-cat],[data-go],[data-b],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
+  const t = e.target.closest('[data-op],[data-clr],[data-bo],[data-dong],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-cat],[data-go],[data-b],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
   if (!t) return;
   if (t.dataset.op) openOP(t.dataset.op);
   else if (t.dataset.clr) { if (t.dataset.clr === 'b') setBudget(0); }
@@ -1092,6 +1212,8 @@ document.body.addEventListener('click', e => {
   else if (t.dataset.cap) sendCap(t);
   else if (t.dataset.open) openForm();
   else if (t.hasAttribute('data-close')) t.closest('dialog').close();
+  else if (t.hasAttribute('data-dong')) chonGhim('');
+  else if (t.dataset.map) { $('dRoom').close(); batMap(true, t.dataset.map); }
   else if (t.dataset.bo) { LOC.delete(t.dataset.bo); syncCats(); roomsView(); }
   else if (t.dataset.cat) batLoc(t.dataset.cat);
   else if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); }
@@ -1143,7 +1265,7 @@ const root = document.documentElement;
 const th = store.get('theme', null); if (th) root.dataset.theme = th;
 $('themeBtn').addEventListener('click', () => {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
+  root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme); laToi();
 });
 
 // Khung chạy thử gửi dữ liệu vào (chỉ dùng khi chưa nối API)
