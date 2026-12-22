@@ -237,7 +237,7 @@ main.wrap{padding:18px 16px 120px;scroll-margin-top:76px}
 .gr input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--sun);outline-offset:2px}.gr input:focus-visible::-moz-range-thumb{outline:3px solid var(--sun);outline-offset:2px}
 .mapw{position:relative;isolation:isolate;height:70vh;min-height:380px;overflow:hidden;background:var(--bg2);border-top:1px solid var(--line)}
 body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap footer{display:none}
-#map .leaflet-control-attribution{font-size:11px}#map{position:absolute;inset:0 0 0 384px;z-index:0;background:var(--bg2);font:inherit}#map.toi .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.85) saturate(.6)}
+#map .leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--mute)}#map .leaflet-control-attribution a{color:inherit}.leaflet-gl-layer canvas{outline:none}#map{position:absolute;inset:0 0 0 384px;z-index:0;background:var(--bg2);font:inherit}#map.toi.anh .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.85) saturate(.6)}
 #map .leaflet-control-zoom a{width:40px;height:40px;line-height:40px}
 .pg{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:44px;min-height:36px;cursor:pointer}
 .pg b{padding:4px 9px;border-radius:999px;background:#1f6b43;color:#fff;font:700 13px/1.35 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.35)}
@@ -872,16 +872,66 @@ const tenLoc = () => CATS.filter(c => LOC.has(c.id)).map(c => c.n);
 // ---------- Bản đồ phòng ----------
 let MAP = null, MLOP = null, MNOI = null, MCHON = '', MKHUNG = '', GHIM = [], MDI = 0, MPL = PLACES[0];
 const DX = new Set(store.get('dx', [])), HEP = matchMedia('(max-width:860px)'); // DX: phòng đã xem, chấm nhạt màu đi
-const LF = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet';
-function taiLeaflet() {
-  if (window.L) return Promise.resolve();
-  if (taiLeaflet.p) return taiLeaflet.p;
-  const them = (tag, o) => new Promise((ok, loi) => { const e = Object.assign(document.createElement(tag), o, {crossOrigin:'', onload:ok, onerror:loi}); document.head.append(e); });
-  return taiLeaflet.p = Promise.all([
-    them('link', {rel:'stylesheet', href:LF + '.css', integrity:'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H'}),
-    them('script', {src:LF + '.js', integrity:'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'}),
-  ]).catch(e => { taiLeaflet.p = null; throw e; });
+const CDN = 'https://cdn.jsdelivr.net/npm/', TAI = {};
+const taiTep = (tep, ma) => TAI[tep] ||= new Promise((ok, loi) => {
+  const css = tep.endsWith('.css'), e = Object.assign(document.createElement(css ? 'link' : 'script'), css ? {rel:'stylesheet', href:CDN + tep} : {src:CDN + tep}, {crossOrigin:'', integrity:'sha384-' + ma, onload:ok, onerror:() => { delete TAI[tep]; e.remove(); loi(new Error(tep)); }}); document.head.append(e); });
+const taiLeaflet = () => Promise.all([taiTep('leaflet@1.9.4/dist/leaflet.css', 'sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H'), taiTep('leaflet@1.9.4/dist/leaflet.js', 'cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH')]);
+// Nền bản đồ nét, màu gần giống Google Maps. Dữ liệu miễn phí của OpenFreeMap; không tải được thì dùng nền OpenStreetMap
+const MAUN = {
+  sang:{dat:'#f6f6f4', nha:'#e9eaee', nuoc:'#93d9ee', cay:'#cdf0d8', khu:'#eef0f4', nho:'#dbe1e9', vua:'#c6d1de', to:'#aabdd1', ct:'#8ba6c4', ray:'#c9ced6', chu:'#55677a', ten:'#33414f', cn:'#2c7f9f', vien:'#ffffff', yte:'#c5455a', hoc:'#6a6f8f', mua:'#3f72c4'},
+  toi:{dat:'#1f2835', nha:'#283343', nuoc:'#0f3a52', cay:'#1d3d36', khu:'#253040', nho:'#37455a', vua:'#435470', to:'#526786', ct:'#64799c', ray:'#3a4659', chu:'#a9b8ca', ten:'#dbe4ee', cn:'#6fb7d3', vien:'#1a2230', yte:'#f08c9b', hoc:'#b3b7d8', mua:'#8fb4f3'},
+};
+function kieuNen(toi) {
+  const c = MAUN[toi ? 'toi' : 'sang'], ten = ['coalesce', ['get', 'name:vi'], ['get', 'name']], loai = (...k) => ['match', ['get', 'class'], k, true, false], rong = (...z) => ['interpolate', ['exponential', 1.5], ['zoom'], ...z];
+  const mat = (id, lop, mau, loc, o) => ({id, type:'fill', source:'o', 'source-layer':lop, ...(loc && {filter:loc}), paint:{'fill-color':mau}, ...o});
+  const duong = (id, mau, k, z, o) => ({id, type:'line', source:'o', 'source-layer':'transportation', filter:loai(...k), layout:{'line-cap':'round', 'line-join':'round'}, paint:{'line-color':mau, 'line-width':rong(...z)}, ...o});
+  const chu = (id, lop, loc, mau, co, o, l) => ({id, type:'symbol', source:'o', 'source-layer':lop, ...(loc && {filter:loc}), layout:{'text-field':ten, 'text-font':['Noto Sans Regular'], 'text-size':co, 'text-max-width':8, ...l}, paint:{'text-color':mau, 'text-halo-color':c.vien, 'text-halo-width':1.6}, ...o});
+  const tenDuong = (id, k, co, min) => chu(id, 'transportation_name', loai(...k), c.chu, co, {minzoom:min}, {'symbol-placement':'line', 'symbol-spacing':320, 'text-rotation-alignment':'map'});
+  const poi = (id, k, mau, min) => chu(id, 'poi', loai(...k), mau, 12, {minzoom:min}, {'text-padding':6, 'symbol-sort-key':['get', 'rank']});
+  return {version:8, glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources:{o:{type:'vector', url:'https://tiles.openfreemap.org/planet'}}, layers:[
+    {id:'dat', type:'background', paint:{'background-color':c.dat}},
+    mat('khu', 'landuse', c.khu, loai('school', 'college', 'university', 'hospital', 'industrial', 'commercial', 'retail')),
+    mat('cay', 'landcover', c.cay, loai('grass', 'wood', 'wetland')), mat('vuon', 'park', c.cay), mat('san', 'landuse', c.cay, loai('pitch', 'cemetery', 'stadium', 'playground')),
+    mat('nuoc', 'water', c.nuoc), {id:'kenh', type:'line', source:'o', 'source-layer':'waterway', paint:{'line-color':c.nuoc, 'line-width':rong(11, .8, 16, 5)}},
+    mat('nha', 'building', c.nha, null, {minzoom:15}),
+    duong('hem', c.nho, ['path', 'track', 'service'], [14, .6, 16, 2.5, 19, 11], {minzoom:14.5}),
+    duong('nho', c.nho, ['minor', 'minor_construction'], [12, .5, 14, 2.2, 16, 7, 19, 26], {minzoom:12}),
+    duong('vua', c.vua, ['tertiary', 'secondary'], [10, .6, 13, 2.6, 16, 11, 19, 38], {minzoom:10}),
+    duong('to', c.to, ['primary', 'trunk'], [8, .8, 13, 3.6, 16, 13, 19, 44]),
+    duong('ct', c.ct, ['motorway'], [7, 1, 13, 4.2, 16, 14, 19, 46]),
+    duong('ray', c.ray, ['rail', 'transit'], [12, .8, 18, 2.5], {minzoom:12}),
+    chu('tennuoc', 'water_name', null, c.cn, 12, {}, {'text-font':['Noto Sans Italic']}), chu('tenkenh', 'waterway', null, c.cn, 12, {minzoom:13}, {'text-font':['Noto Sans Italic'], 'symbol-placement':'line'}),
+    tenDuong('tnho', ['minor', 'service'], rong(15, 11, 19, 15), 15), tenDuong('tvua', ['tertiary', 'secondary'], rong(13, 11, 19, 16), 13), tenDuong('tto', ['primary', 'trunk', 'motorway'], rong(11, 11, 19, 17), 11),
+    poi('pmua', ['shop', 'grocery', 'clothing_store', 'bank', 'cafe', 'restaurant', 'fast_food', 'bus'], c.mua, 17), poi('phoc', ['school', 'college', 'library', 'town_hall'], c.hoc, 15.5), poi('pyte', ['hospital', 'pharmacy', 'doctors'], c.yte, 15.5),
+    chu('khupho', 'place', loai('suburb', 'quarter', 'neighbourhood', 'village', 'hamlet'), c.chu, rong(11, 11, 16, 15), {minzoom:11.5, maxzoom:17}, {'text-letter-spacing':.03}),
+    chu('tp', 'place', loai('city', 'town'), c.ten, rong(8, 14, 14, 20), {maxzoom:14}, {'text-font':['Noto Sans Bold']}),
+  ]};
 }
+const troiToi = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+let NEN = null, NLOI = ''; // lớp nền nét, trống khi đang dùng nền ảnh; NLOI ghi lý do khi cả hai nền đều không tải được
+const LYDO = [];
+const loiNen = t => { LYDO.push(t); console.error('nen', t); };
+function nenAnh() {
+  if (NEN) { try { NEN.remove(); } catch {} NEN = null; }
+  $('map').classList.add('anh'); let co = 0, hong = 0;
+  const lop = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, referrerPolicy:'strict-origin-when-cross-origin', attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'})
+    .on('tileload', () => { co++; if (NLOI) { NLOI = ''; baoMap(''); } }).on('tileerror', () => { hong++; }).addTo(MAP);
+  setTimeout(() => { if (co) return; loiNen('A' + hong); NLOI = `Nền bản đồ chưa tải được, bấm vào đây để thử lại (mã ${LYDO.join('-')})`; baoMap(''); nenAnh.lop = lop; }, 9000);
+}
+function thuLaiNen() { if (!NLOI) return; NLOI = ''; LYDO.length = 0; nenAnh.lop?.remove(); $('map').classList.remove('anh'); baoMap('Đang tải lại nền bản đồ…'); veNen().then(() => baoMap('')); }
+async function veNen() {
+  let hen = 0, xong = false; const lui = ly => { if (xong) return; xong = true; clearTimeout(hen); loiNen(ly); nenAnh(); };
+  hen = setTimeout(() => lui('N0'), 10000); // chậm quá 10 giây thì đổi nền
+  try {
+    await Promise.all([taiTep('maplibre-gl@5.24.2/dist/maplibre-gl.js', 'X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF'), taiTep('maplibre-gl@5.24.2/dist/maplibre-gl.css', 'uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK')]);
+    await taiTep('@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js', 'tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS');
+    if (xong) return;
+    NEN = L.maplibreGL({style:kieuNen(NEN_TOI = troiToi()), attributionControl:{customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}}).addTo(MAP);
+    const g = NEN.getMaplibreMap(); g.on('data', e => { if (e.tile && e.tile.state === 'loaded') { xong = true; clearTimeout(hen); } });
+    g.on('error', e => { if (!g.getSource('o')?.vectorLayerIds) lui('N' + (e.error?.status || 1)); });
+  } catch (e) { console.error(e); lui('N2'); }
+}
+let NEN_TOI = false;
 const giaNgan = g => { const t = Math.floor(g / 1e6), l = Math.round(g % 1e6 / 1e5); return l === 10 ? t + 1 + 'tr' : t + 'tr' + (l || ''); };
 // Dời chấm lệch chừng 60–120m theo mã phòng: chỉ cho biết khu vực, và hai phòng cùng tòa không đè lên nhau
 function viTri(r) {
@@ -889,13 +939,14 @@ function viTri(r) {
   const a = h % 360 * Math.PI / 180, m = 60 + (h >>> 9) % 60;
   return [r.lat + m / 111000 * Math.sin(a), r.lng + m / 109000 * Math.cos(a)];
 }
-const laToi = () => { const t = document.documentElement.dataset.theme; $('map').classList.toggle('toi', t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches); };
+const laToi = () => { const t = troiToi(); $('map').classList.toggle('toi', t); if (NEN && t !== NEN_TOI) NEN.getMaplibreMap().setStyle(kieuNen(NEN_TOI = t)); };
 function caoMap() { // bản đồ vừa khít phần màn hình còn lại
   if (ROUTE !== 'ban-do') return;
   $('mapW').style.height = innerHeight - $('mapW').getBoundingClientRect().top - scrollY - (HEP.matches ? document.querySelector('.tabbar').offsetHeight : 0) + 'px'; MAP?.invalidateSize();
 }
 function moMap(ma) { if (KG.size) { KG.clear(); veThang(); } MCHON = ma || ''; MKHUNG = ''; if (ROUTE === 'ban-do') roomsView(); else location.hash = 'ban-do'; }
-function baoMap(t) { $('mapT').hidden = !t; $('mapT').textContent = t || ''; }
+function baoMap(t) { t ||= NLOI; $('mapT').hidden = !t; $('mapT').textContent = t; }
+$('mapT').addEventListener('click', thuLaiNen);
 const icon = html => L.divIcon({className:'', iconSize:[0, 0], html});
 const LE = () => HEP.matches ? {paddingTopLeft:[40, 125], paddingBottomRight:[40, 205]} : {padding:[50, 50]};
 async function veMap(rows, pl) {
@@ -904,12 +955,11 @@ async function veMap(rows, pl) {
   try { await taiLeaflet(); } catch { return baoMap('Chưa tải được bản đồ, kiểm tra mạng rồi mở lại nhé'); }
   if (n !== veMap.n || ROUTE !== 'ban-do') return;
   if (!MAP) {
-    MAP = L.map('map', {zoomControl:false, minZoom:11, maxZoom:18});
+    MAP = L.map('map', {zoomControl:false, minZoom:10, maxZoom:19, zoomSnap:0, wheelPxPerZoomLevel:110, bounceAtZoomLimits:false});
     L.control.zoom({position:'topright', zoomInTitle:'Phóng to', zoomOutTitle:'Thu nhỏ'}).addTo(MAP);
     MAP.attributionControl.setPrefix(false);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(MAP);
     MNOI = L.layerGroup().addTo(MAP); MLOP = L.layerGroup().addTo(MAP);
-    MAP.setView([10.735, 106.72], 13);
+    MAP.setView([10.735, 106.72], 13); veNen();
     MAP.on('zoomend', xepGhim).on('moveend', () => { if (Date.now() > MDI) dsKhung(); }).on('click', () => chonGhim(''));
   }
   laToi(); caoMap(); MPL = pl; if (KG.size) rows = rows.filter(r => KG.has(mauGia(r.gia || 0)));
@@ -927,6 +977,7 @@ async function veMap(rows, pl) {
 }
 function locGia() { veThang(); chonGhim(''); roomsView(); }
 function canhKhung(het) {
+  if (HEP.matches && MPL.lat && !het) return MAP.setView([MPL.lat, MPL.lng], 13.7, {animate:false}); // màn hình nhỏ: nhìn gần quanh chỗ làm
   const gan = [...GHIM].sort((a, b) => (a.r.d ?? 0) - (b.r.d ?? 0)).slice(0, MPL.lat && !het ? 25 : GHIM.length).map(x => x.p); if (MPL.lat) gan.push(L.latLng(MPL.lat, MPL.lng));
   if (gan.length) MAP.fitBounds(L.latLngBounds(gan), {...LE(), maxZoom:15, animate:false});
 }
@@ -938,8 +989,8 @@ function veNoi(pl) {
   if (!pl.lat) return;
   [10, 15].forEach(m => { const km1 = (m - 3) / 60 * 20 / 1.3;
     L.circle([pl.lat, pl.lng], {radius:km1 * 1000, interactive:false, color:'#2f6fb5', weight:2, dashArray:'6 7', fillColor:'#2f8fd6', fillOpacity:m === 10 ? .08 : .03}).addTo(MNOI);
-    L.marker([pl.lat - km1 / 111, pl.lng], {interactive:false, keyboard:false, icon:icon(`<div class="vong">${m} phút đi xe</div>`)}).addTo(MNOI); });
-  L.marker([pl.lat, pl.lng], {interactive:false, keyboard:false, zIndexOffset:900, icon:icon(`<div class="pl${pl.id === 'toi' ? ' toi' : ''}"><svg class="ico"><use href="#i-${pl.id === 'toi' ? 'loc' : 'cap'}"/></svg>${esc(pl.id === 'toi' ? 'Bạn ở đây' : pl.n)}</div>`)}).addTo(MNOI);
+    L.marker([pl.lat - km1 / 111, pl.lng], {interactive:false, keyboard:false, icon:icon(`<div class="vong">${m} phút đi xe</div>`)}).addTo(MNOI).km = km1; });
+  L.marker([pl.lat, pl.lng], {interactive:false, keyboard:false, zIndexOffset:900, icon:icon(`<div class="pl${pl.id === 'toi' ? ' toi' : ''}"><svg class="ico"><use href="#i-${pl.id === 'toi' ? 'loc' : 'cap'}"/></svg>${esc(pl.id === 'toi' ? 'Bạn ở đây' : pl.n.replace(/^ĐH .*\((\w+)\)$/, 'ĐH $1'))}</div>`)}).addTo(MNOI);
 }
 // Màu theo giá thuê: xanh là rẻ, đỏ là mắc
 const MUC = [35e5, 45e5, 55e5, 7e6], mauGia = g => 'g' + (MUC.filter(m => g > m).length + 1);
@@ -956,7 +1007,8 @@ function xepGhim() {
   [...GHIM].sort((a, b) => (b.r.ma === MCHON) - (a.r.ma === MCHON)).forEach(x => {
     const q = MAP.latLngToLayerPoint(x.p), chon = x.r.ma === MCHON;
     if (n && !gan && !chon && Math.abs(q.x - n.x) < 85 && Math.abs(q.y - n.y + 22) < 40) q.y = n.y + 24; // né nhãn chỗ làm
-    const g = !gan && x.r.ma !== MCHON && nhom.find(g => g.ds[0].r.ma !== MCHON && Math.abs(g.q.x - q.x) < 70 && Math.abs(g.q.y - q.y) < 42);
+    const c = !gan && !chon && nhom[0]?.ds[0].r.ma === MCHON && nhom[0].q; if (c && Math.abs(q.x - c.x) < 84 && Math.abs(q.y - c.y) < 46) q.y = c.y + (q.y < c.y ? -46 : 46); // né chấm đang chọn
+    const g = !gan && x.r.ma !== MCHON && nhom.find(g => g.ds[0].r.ma !== MCHON && Math.abs(g.q.x - q.x) < 92 && Math.abs(g.q.y - q.y) < 46);
     if (g) g.ds.push(x); else nhom.push({q, ds:[x], p:MAP.layerPointToLatLng(q)});
   });
   nhom.forEach(({ds, p}) => {
@@ -966,6 +1018,18 @@ function xepGhim() {
     const chon = r.ma === MCHON;
     L.marker(p, {alt:titleOf(r), zIndexOffset:chon ? 2000 : 300, icon:icon(`<div class="pg ${mauGia(r.gia || 0)}${chon ? ' chon' : ''}${DX.has(r.ma) ? ' dx' : ''}"><b>${opOf(r).g.length ? '👤 ' : ''}${FAVS.has(r.ma) ? '♥ ' : ''}${giaNgan(r.gia || 0)}</b></div>`)}).addTo(MLOP).on('click', () => chonGhim(r.ma));
   });
+  donNhan(nhom.map(g => [g.q.x, g.q.y, g.ds.length > 1 ? 48 : 34, 24]));
+}
+// Ưu tiên chấm phòng: trường, địa điểm và nhãn số phút bị đè thì ẩn hoặc dời đi, phóng gần sẽ hiện lại
+function donNhan(o) {
+  const de = b => o.some(c => Math.abs(b[0] - c[0]) < b[2] + c[2] && Math.abs(b[1] - c[1]) < b[3] + c[3]), diem = (a, b) => MAP.latLngToLayerPoint([a, b]), ds = MNOI.getLayers().filter(l => l.getElement?.()?.firstElementChild);
+  if (MPL.lat) { const q = diem(MPL.lat, MPL.lng); o.push([q.x, q.y - 22, 62, 20]); }
+  ds.filter(l => l.km).forEach(l => {
+    const g = [90, 270, 60, 120, 240, 300, 30, 150, 210, 330, 0, 180, 15, 165, 195, 345].find(g => { const a = g * Math.PI / 180, x = MPL.lat - l.km / 111 * Math.sin(a), y = MPL.lng + l.km / 109 * Math.cos(a), q = diem(x, y), b = [q.x, q.y, 50, 13], v = MAP.layerPointToContainerPoint(q), k = MAP.getSize(), h = HEP.matches; if (de(b) || v.x < 52 || v.x > k.x - 52 || v.y < (h ? 115 : 20) || v.y > k.y - (h ? 200 : 20)) return false; o.push(b); l.setLatLng([x, y]); return true; });
+    l.getElement().hidden = g == null;
+  });
+  const rong = MAP.getZoom() >= 14;
+  ds.filter(l => l.getElement().querySelector('.moc')).forEach(l => { const p = l.getLatLng(), q = diem(p.lat, p.lng), w = rong ? l.getElement().firstElementChild.offsetWidth || 120 : 26, b = [q.x + w / 2 - 13, q.y, w / 2, 14], an = de(b); l.getElement().hidden = an; if (!an) o.push(b); });
 }
 function mCard(r) {
   const a = r.anh && r.anh[0] ? cardImg(r.anh[0], 300) : roomArt(140, 0);
