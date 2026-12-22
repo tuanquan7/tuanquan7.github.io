@@ -43,6 +43,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
  <symbol id="i-studio" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 13h7v7M14 8h4v4h-4z"/></symbol>
+ <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/></symbol>
+ <symbol id="i-balcony" viewBox="0 0 24 24"><path d="M7 11V5a5 5 0 0 1 10 0v6"/><path d="M3 11h18M4 11v9M20 11v9M3 20h18M8 11v9M12 11v9M16 11v9"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 </svg>
@@ -162,7 +164,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 <div class="mq" id="mq"><div class="track" id="track"></div><button class="pz" id="pz" type="button" aria-label="Tạm dừng dải gợi ý"><svg class="ico" style="width:16px;height:16px"><use href="#i-pause"/></svg></button></div>
 
 <style>
-.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:10px 0 4px}
+.cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;padding:10px 0 4px}
 .cat{display:grid;justify-items:center;gap:6px;padding:8px 2px;border:0;background:none;cursor:pointer;border-radius:16px;text-align:center;font-size:13px;font-weight:600;color:var(--ink)}
 .cat i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--c);color:#fff;transition:transform .2s;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
 .cat i .ico{width:26px;height:26px}
@@ -430,16 +432,45 @@ const CONFIG = {
 
 const PLACES = [
   {id:'all', n:'Bất kỳ'},
-  {id:'rmit', n:'ĐH RMIT', lat:10.7295, lng:106.6946},
-  {id:'tdtu', n:'ĐH Tôn Đức Thắng', lat:10.7324, lng:106.6992},
-  {id:'lotte', n:'Lotte Mart Q7', lat:10.7409, lng:106.7008},
-  {id:'vivo', n:'SC VivoCity', lat:10.7304, lng:106.7032},
-  {id:'pmh', n:'Phú Mỹ Hưng', lat:10.7290, lng:106.7187},
-  {id:'fv', n:'BV FV', lat:10.7339, lng:106.7186},
-  {id:'kcx', n:'KCX Tân Thuận', lat:10.7557, lng:106.7280},
-  {id:'q1', n:'Quận 1', lat:10.7725, lng:106.6980},
+  {k:'Quận 7', id:'rmit', n:'ĐH RMIT', lat:10.7295, lng:106.6946},
+  {k:'Quận 7', id:'tdtu', n:'ĐH Tôn Đức Thắng', lat:10.7324, lng:106.6992},
+  {k:'Quận 7', id:'ufm', n:'ĐH Tài chính – Marketing (UFM)', lat:10.7521, lng:106.7199},
+  {k:'Quận 7', id:'kcx', n:'KCX Tân Thuận', lat:10.7557, lng:106.7280},
+  {k:'Quận 7', id:'cangbn', n:'Cảng Bến Nghé', lat:10.7618, lng:106.7355},
+  {k:'Quận 7', id:'pmh', n:'Phú Mỹ Hưng', lat:10.7290, lng:106.7187},
+  {k:'Quận 7', id:'crescent', n:'Crescent Mall', lat:10.7285, lng:106.7188},
+  {k:'Quận 7', id:'secc', n:'SECC (Hội chợ Triển lãm)', lat:10.7307, lng:106.7213},
+  {k:'Quận 7', id:'vivo', n:'SC VivoCity', lat:10.7304, lng:106.7032},
+  {k:'Quận 7', id:'lotte', n:'Lotte Mart Q7', lat:10.7409, lng:106.7008},
+  {k:'Quận 7', id:'sunrise', n:'Sunrise City', lat:10.7391, lng:106.7004},
+  {k:'Quận 7', id:'fv', n:'BV FV', lat:10.7339, lng:106.7186},
+  {k:'Quận 7', id:'tamduc', n:'BV Tâm Đức', lat:10.7336, lng:106.7180},
+  {k:'Quận 7', id:'bvq7', n:'BV Quận 7', lat:10.7373, lng:106.7242},
+  {k:'Nhà Bè', id:'hiepphuoc', n:'KCN Hiệp Phước', lat:10.6373, lng:106.7474},
+  {k:'Quận 4', id:'ntt', n:'ĐH Nguyễn Tất Thành (Q4)', lat:10.7610, lng:106.7102},
+  {k:'Quận 4', id:'luat', n:'ĐH Luật TP.HCM', lat:10.7675, lng:106.7057},
+  {k:'Quận 4', id:'xomchieu', n:'Chợ Xóm Chiếu', lat:10.7584, lng:106.7146},
+  {k:'Quận 4', id:'khanhhoi', n:'Khánh Hội – Nguyễn Tất Thành', lat:10.7600, lng:106.7131},
+  {k:'Quận 4', id:'kenhte', n:'Cầu Kênh Tẻ', lat:10.7524, lng:106.7022},
+  {k:'Quận 1', id:'q1', n:'Chợ Bến Thành', lat:10.7725, lng:106.6980},
+  {k:'Quận 1', id:'nguyenhue', n:'Phố đi bộ Nguyễn Huệ', lat:10.7738, lng:106.7037},
+  {k:'Quận 1', id:'bitexco', n:'Bitexco', lat:10.7720, lng:106.7044},
+  {k:'Quận 1', id:'nhanvan', n:'ĐH KHXH&NV (Đinh Tiên Hoàng)', lat:10.7859, lng:106.7027},
+  {k:'Quận 3, 8, Bình Chánh', id:'ueh', n:'ĐH Kinh tế UEH (Nguyễn Đình Chiểu)', lat:10.7831, lng:106.6947},
+  {k:'Quận 3, 8, Bình Chánh', id:'stu', n:'ĐH Công nghệ Sài Gòn (STU)', lat:10.7380, lng:106.6778},
+  {k:'Quận 3, 8, Bình Chánh', id:'uehn', n:'UEH cơ sở Nguyễn Văn Linh', lat:10.7060, lng:106.6401},
   {id:'khac', n:'Nơi khác'},
 ];
+// <option> gom theo khu; label(p) là chữ hiện ra
+const placeOpts = (label, skip) => {
+  const out = []; let g = null;
+  PLACES.filter(p => !skip || !skip(p)).forEach(p => {
+    if (p.k !== g) { if (g) out.push('</optgroup>'); g = p.k; if (g) out.push(`<optgroup label="${esc(g)}">`); }
+    out.push(`<option value="${p.id}">${esc(label(p))}</option>`);
+  });
+  if (g) out.push('</optgroup>');
+  return out.join('');
+};
 const FEE_C = {gia:'#1f6b43', dien:'#f6c343', nuoc:'#2f8fd6', xe:'#9b6bff', wifi:'#18b38a', khac:'#ee7aa0'};
 
 const $ = id => document.getElementById(id);
@@ -554,7 +585,8 @@ const isNew = r => Date.now() - new Date(r.ngay_dang).getTime() < 3 * 864e5;
 function tagsOf(r) {
   const f = fold(r.mo_ta + ' ' + (r.tieu_de || '')), n = fold(r.nhan);
   // nhãn 'gac', 'studio' do Tuấn Quận 7 gắn sau khi xem ảnh; chưa gắn thì đoán từ mô tả
-  return {gac: r.nhan ? /gac/.test(n) : /gac/.test(f), studio: r.nhan ? /studio/.test(n) : /studio/.test(f), full:/full|noi that/.test(f), ml:/may lanh|dieu hoa/.test(f)};
+  return {gac: r.nhan ? /gac/.test(n) : /gac/.test(f), studio: r.nhan ? /studio/.test(n) : /studio/.test(f), full:/full|noi that/.test(f), ml:/may lanh|dieu hoa/.test(f),
+    cuaso: /cuaso/.test(n) || /cua so/.test(f.replace(/khong cua so/g, '')), bancong: /bancong/.test(n) || /ban cong|bancol|balcony/.test(f)};
 }
 
 // ---------- Danh mục & dải gợi ý ----------
@@ -564,6 +596,8 @@ const CATS = [
   {id:'gac', n:'Có gác', i:'stairs', c:'#2f8fd6'},
   {id:'full', n:'Full nội thất', i:'sofa', c:'#9b6bff'},
   {id:'studio', n:'Studio', i:'studio', c:'#18a07a'},
+  {id:'cuaso', n:'Có cửa sổ', i:'window', c:'#2bb3c0'},
+  {id:'bancong', n:'Ban công', i:'balcony', c:'#7a9a1e'},
   {id:'new', n:'Mới đăng', i:'spark', c:'#e0a800'},
   {id:'ghep', n:'Tìm bạn ở ghép', i:'cap', c:'#ee5d8a'},
   {id:'fav', n:'Đã lưu', i:'heart', c:'#d23a22'},
@@ -612,7 +646,7 @@ function roomRows() {
   else {
     if (BUDGET) rows = rows.filter(r => (useT ? r.total : r.gia) <= BUDGET);
     if (CAT === 'cheap') rows = rows.filter(r => (r.gia || 0) <= 4e6);
-    if (CAT === 'gac' || CAT === 'full' || CAT === 'studio') rows = rows.filter(r => r.t[CAT]);
+    if (['gac', 'full', 'studio', 'cuaso', 'bancong'].includes(CAT)) rows = rows.filter(r => r.t[CAT]);
     if (CAT === 'new') rows = rows.filter(isNew);
   }
   if (q) rows = rows.filter(r => fold(r.dia_chi + ' ' + titleOf(r) + ' ' + (r.mo_ta || '')).includes(q));
@@ -870,9 +904,9 @@ function spin() {
 }
 
 // ---------- Gắn sự kiện ----------
-$('place').innerHTML = PLACES.filter(p => p.id !== 'khac').map(p => `<option value="${p.id}" ${p.id === 'rmit' ? 'selected' : ''}>${esc(p.id === 'all' ? 'Làm, học ở: bất kỳ' : 'Gần ' + p.n)}</option>`).join('');
-$('gNoi').innerHTML = PLACES.map(p => `<option value="${p.id}">${esc(p.id === 'all' ? 'Làm, học ở: mọi nơi' : p.n)}</option>`).join('');
-$('pNoi').innerHTML = PLACES.map(p => `<option value="${p.id}">${esc(p.id === 'all' ? 'Chọn…' : p.n)}</option>`).join('');
+$('place').innerHTML = placeOpts(p => p.id === 'all' ? 'Làm, học ở: bất kỳ' : 'Gần ' + p.n, p => p.id === 'khac'); $('place').value = 'rmit';
+$('gNoi').innerHTML = placeOpts(p => p.id === 'all' ? 'Làm, học ở: mọi nơi' : p.n);
+$('pNoi').innerHTML = placeOpts(p => p.id === 'all' ? 'Chọn…' : p.n);
 $('pNs').innerHTML = [1.5, 2, 2.5, 3, 3.5, 4, 5].map(v => `<option value="${v * 1e6}" ${v === 2.5 ? 'selected' : ''}>${String(v).replace('.', ',')} triệu</option>`).join('');
 $('pPrev').src = personArt(110, '+');
 
