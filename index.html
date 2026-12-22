@@ -216,7 +216,7 @@ select.pill{max-width:min(280px,56vw);text-overflow:ellipsis;appearance:none;pad
 </div></div>
 
 <style>
-main{padding:22px 0 120px;scroll-margin-top:62px}
+main{padding:22px 0 120px;scroll-margin-top:76px}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:16px}
 .meta h2{margin:0;font-size:24px;line-height:1.2;position:relative;padding-bottom:6px}
 .meta h2::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:4px;border-radius:4px;background:var(--g)}
@@ -226,6 +226,22 @@ main{padding:22px 0 120px;scroll-margin-top:62px}
 .dist.per{background:color-mix(in srgb,#ee5d8a 18%,var(--card));color:light-dark(#a8234f,#ffb3ca)}
 .sk{pointer-events:none}.sk .ph,.sk i{background:linear-gradient(100deg,var(--bg2) 40%,var(--line) 50%,var(--bg2) 60%) 0 0/220% 100%;animation:sk 1.2s linear infinite}
 .sk i{display:block;height:14px;border-radius:7px}.sk i+i{width:60%}@keyframes sk{to{background-position:-220% 0}}
+.gia{margin:0 0 18px;padding:14px 18px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.gia .gt{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;min-height:36px}
+.gia .gt span{font-size:14px;color:var(--mute)}.gia .gt b{font-size:19px;font-weight:800;color:var(--price)}
+.gia .gt button{margin-left:auto;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--bg2);font-weight:600;font-size:14px;cursor:pointer}
+.gk{position:relative;padding:0 14px;touch-action:pan-y;cursor:pointer}
+.gh{display:flex;align-items:flex-end;height:40px}.gh i:first-child,.gh i:last-child{flex:.5}
+.gh i{flex:1;margin:0 1.5px;border-radius:4px 4px 0 0;background:var(--line);height:var(--h);transition:background .15s}.gh i.on{background:var(--g)}
+.gr{position:relative;height:32px}
+.gr::before,.gr u{content:"";position:absolute;top:13px;height:6px;border-radius:6px;background:var(--line);left:0;right:0}.gr u{background:var(--g)}
+.gr input{position:absolute;left:-14px;width:calc(100% + 28px);top:0;height:32px;margin:0;appearance:none;-webkit-appearance:none;background:none;pointer-events:none;outline:none}
+.gr input::-webkit-slider-runnable-track{height:32px;background:none}.gr input::-moz-range-track{background:none}
+.gr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;margin-top:2px;border-radius:50%;background:#fff;border:6px solid #1f6b43;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab}
+.gr input::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #1f6b43;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab}
+.gr input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--sun);outline-offset:2px}.gr input:focus-visible::-moz-range-thumb{outline:3px solid var(--sun);outline-offset:2px}
+.gm{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute);padding:0 2px}
+.grid.keo .card{animation:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 @media(max-width:600px){.grid.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s;animation:up .5s both;animation-delay:calc(var(--i,0)*60ms)}
@@ -264,6 +280,12 @@ main{padding:22px 0 120px;scroll-margin-top:62px}
 </style>
 <main class="wrap">
  <div class="meta"><h2 id="count">Đang tải phòng…</h2><div class="seg" id="modeSeg" role="group" aria-label="Bạn đang tìm"><button type="button" data-mode="mot">Ở một mình</button><button type="button" data-mode="ghep">Tìm người ở ghép</button></div><span class="note" id="src"></span></div>
+ <div class="gia" id="gia" role="group" aria-label="Khoảng giá" hidden>
+  <div class="gt"><span id="giaT">Giá thuê</span><b id="giaL" aria-live="polite"></b><button type="button" data-clr="b" id="giaX">Bỏ chọn giá</button></div>
+  <div class="gk" id="giaK"><div class="gh" id="giaH" aria-hidden="true"></div>
+   <div class="gr"><u id="giaU"></u><input type="range" id="giaTu" step="500000" aria-label="Giá từ"><input type="range" id="giaDen" step="500000" aria-label="Giá đến"></div></div>
+  <div class="gm" aria-hidden="true"><span id="giaA"></span><span id="giaB"></span></div>
+ </div>
  <p class="opnote" id="opNote" hidden></p>
  <div class="actf" id="actf"></div>
  <div class="grid rooms" id="list"></div>
@@ -351,6 +373,9 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
 .tog input{width:20px;height:20px;accent-color:#1f6b43;flex:none;margin-top:2px}
 .hint{font-size:13px;color:var(--mute);margin:4px 0 0}
 .err{color:var(--price);font-weight:700;font-size:14px;min-height:1em}
+.opok{padding:26px 20px 20px;display:grid;justify-items:center;gap:10px;text-align:center;outline:none}.opok h4{margin:0;font-size:24px;line-height:1.25}.opok p{margin:0;max-width:40ch}.opok .btn{width:100%;margin-top:8px}
+.opok i{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#1f6b43;color:#fff;animation:hp .4s}.opok i .ico{width:38px;height:38px;stroke-width:3}
+.ctl.sai,.chk.sai span,.tog.sai{outline:2px solid var(--price);outline-offset:2px}
 .hp{position:absolute;left:-5000px}
 </style>
 <dialog id="dRoom" aria-labelledby="dRoomT"><div class="dh"><h3 id="dRoomT">Chi tiết phòng</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div><div id="dRoomB"></div></dialog>
@@ -375,12 +400,13 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
   </div>
   <div><span class="lab">Giới tính *</span><div class="chk"><label><input type="radio" name="opGioi" id="opNu" value="nu"><span>Nữ</span></label><label><input type="radio" name="opGioi" id="opNam" value="nam"><span>Nam</span></label></div></div>
   <div><label class="lab" for="opNghe">Nghề *</label><input class="ctl" id="opNghe" maxlength="30" placeholder="vd: sinh viên RMIT, nhân viên văn phòng"></div>
-  <div><label class="lab" for="opZalo">Số Zalo *</label><input class="ctl" id="opZalo" inputmode="tel" maxlength="12" placeholder="09xx xxx xxx"><p class="hint">Web không hiện số của bạn.</p></div>
+  <div><label class="lab" for="opZalo">Số Zalo *</label><input class="ctl" id="opZalo" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xx xxx xxx"><p class="hint">Web không hiện số của bạn.</p></div>
   <label class="tog"><input type="checkbox" id="opDongY"> Mình đồng ý cho hiện tên, giới tính, tuổi, nghề trên phòng này *</label>
   <input class="hp" id="opWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="err" id="opErr" role="alert"></div>
   <button class="btn pri" type="submit" id="opSend">Giữ chỗ ở ghép</button>
  </form>
+ <div class="opok" id="opOk" hidden tabindex="-1"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h4 id="opOkT"></h4><p id="opOkP"></p><button type="button" class="btn pri" data-close id="opOkX">Xong</button></div>
 </dialog>
 
 <dialog id="dlg" aria-labelledby="dlgT">
@@ -414,7 +440,7 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
    <div><label class="lab" for="pLoi">Mình mong bạn cùng phòng…</label><textarea class="ctl" id="pLoi" maxlength="160" placeholder="vd: sạch sẽ, hay nấu ăn chung, cuối tuần thích đi cafe"></textarea></div>
   </fieldset>
   <fieldset><legend>Liên hệ</legend>
-   <div><label class="lab" for="pZalo">Số Zalo *</label><input class="ctl" id="pZalo" inputmode="tel" maxlength="12" placeholder="09xx xxx xxx"><p class="hint">Web không hiện số của bạn.</p></div>
+   <div><label class="lab" for="pZalo">Số Zalo *</label><input class="ctl" id="pZalo" inputmode="tel" maxlength="20" placeholder="09xx xxx xxx"><p class="hint">Web không hiện số của bạn.</p></div>
    <label class="tog"><input type="checkbox" id="pDongY"> Mình đồng ý cho hiện ảnh và hồ sơ (không có số điện thoại) trên web *</label>
    <input class="hp" id="pWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
   </fieldset>
@@ -445,6 +471,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 footer b{letter-spacing:.05em}
 @media(max-width:860px){footer{padding-bottom:110px}}
 .toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);background:var(--gd);color:var(--gdi);padding:12px 18px;border-radius:16px;font-size:15px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:92vw;z-index:60;text-align:center;box-shadow:var(--sh)}
+.toast[popover]{inset:auto;left:50%;top:76px;margin:0;border:0;width:max-content}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <form class="qs" id="qs" role="search" aria-label="Tìm nhanh theo ngân sách">
@@ -460,7 +487,7 @@ footer b{letter-spacing:.05em}
  <a href="#" class="zalo" data-msg="Chào Tuấn, mình cần tìm phòng"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
 </nav>
 <footer><div class="wrap"><span>Phòng trọ và ở ghép khu Quận 7 · Cập nhật hằng ngày qua Zalo</span><b>DEVELOPED BY TUANQUAN7</b></div></footer>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" popover="manual"></div>
 
 <script>
 {
@@ -527,7 +554,7 @@ const store = {
 const DEMO = !CONFIG.API_URL;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
+function toast(t) { const el = $('toast'); el.textContent = t; try { if (el.matches(':popover-open')) el.hidePopover(); el.showPopover(); } catch {} el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
 function km(a, b) {
   const R = 6371, t = x => x * Math.PI / 180, d1 = t(b.lat - a.lat), d2 = t(b.lng - a.lng);
   const h = Math.sin(d1 / 2) ** 2 + Math.cos(t(a.lat)) * Math.cos(t(b.lat)) * Math.sin(d2 / 2) ** 2;
@@ -575,7 +602,7 @@ const SAMPLE_PEOPLE = [
 let ROOMS = [], PEOPLE = [], ROUTE = 'phong', CAT = 'all', SORT = 'near', GSORT = 'hop';
 let MODE = ''; try { MODE = sessionStorage.getItem('tq7_mode') || ''; } catch {} // '' | mot | ghep
 let STATE = 'load'; // load | ok | err
-let BUDGET = 0; // 0 = không giới hạn
+let BUDGET = 0, BMIN = 0; // giá tối đa, tối thiểu; 0 = không giới hạn
 let ME = store.get('me', null);
 let FAVS = new Set(store.get('favs', []));
 let SENT = new Set(store.get('sent', []));
@@ -622,10 +649,18 @@ function opBlock(r) {
     ${o.cap > 2 ? 'Có 2/3 người là đi xem và thuê được rồi, người thứ 3 vào sau cũng được.' : 'Đủ 2 người thì cả hai được hẹn đi xem phòng.'}</p>
   </section>`;
 }
+// Số Zalo: nhận cả +84, 84, dấu cách, dấu chấm
+const soZalo = v => { const d = String(v).replace(/\D/g, ''); return /^84\d{9}$/.test(d) ? '0' + d.slice(2) : /^840\d{9}$/.test(d) ? d.slice(2) : /^[35789]\d{8}$/.test(d) ? '0' + d : d; };
+// Khoanh đỏ ô còn thiếu và đưa tới đó
+function saiO(id) {
+  document.querySelectorAll('.sai').forEach(e => e.classList.remove('sai')); if (!id) return;
+  const e = $(id), o = e.type === 'radio' ? e.closest('.chk') : e.type === 'checkbox' ? e.closest('label') : e;
+  o.classList.add('sai'); e.focus({preventScroll:true}); o.scrollIntoView({block:'center', behavior: reduce ? 'auto' : 'smooth'});
+}
 function openOP(ma) {
   const r = ROOMS.find(x => x.ma === ma); if (!r) return;
   const o = opOf(r);
-  $('opMa').value = ma; $('opErr').textContent = '';
+  $('opMa').value = ma; $('opErr').textContent = ''; $('opForm').hidden = false; $('opOk').hidden = true; saiO();
   $('opT').textContent = o.g.length ? `Vào ở cùng · ${titleOf(r)}` : `Tìm người ở ghép · ${titleOf(r)}`;
   $('opWhy').textContent = o.g.length ? `Phòng đang có ${o.g.length}/${o.cap} người${o.sex ? ', ghép ' + (o.sex === 'nu' ? 'nữ' : 'nam') : ''}. Thêm bạn là ${o.g.length + 1}/${o.cap}.`
     : `Phòng này ở được ${o.cap} người. Bạn đăng ký trước, người khác thấy và vào ở cùng.`;
@@ -668,7 +703,7 @@ function drawChrome() {
   $('cats').innerHTML = CATS.map(c => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${ROUTE === 'o-ghep' ? c.id === 'ghep' : ROUTE === 'da-luu' ? c.id === 'fav' : CAT === c.id}"><i style="--c:${c.c}"><svg class="ico"><use href="#i-${c.i}"/></svg></i>${esc(c.n)}</button>`).join('');
   const tile = t => `<a href="#" class="tile ${t.lt ? 'lt' : ''}" data-go="${t.go}" style="--bgc:${t.bg}"><span class="ic"><svg class="ico"><use href="#i-${t.i}"/></svg></span><small>${t.s}</small><b>${esc(t.b)}</b><em>${esc(t.e)} <svg class="ico" style="width:14px;height:14px"><use href="#i-arrow"/></svg></em></a>`;
   $('track').innerHTML = TILES.map(tile).join('') + TILES.map(tile).join('').replaceAll('<a href', '<a tabindex="-1" aria-hidden="true" href');
-  $('qk').innerHTML = [2, 3, 4, 5, 6].map(v => `<button type="button" data-b="${v}" aria-pressed="${BUDGET === v * 1e6}">${v}tr</button>`).join('');
+  $('qk').innerHTML = [2, 3, 4, 5, 6].map(v => `<button type="button" data-b="${v}" aria-pressed="${!BMIN && BUDGET === v * 1e6}">${v}tr</button>`).join('');
 }
 
 function drawFloats() {
@@ -695,7 +730,7 @@ function roomRows() {
   let rows = ROOMS.map(r => { const d = pl.lat && r.lat != null ? km(pl, r) : null; return {...r, f:fees(r), total:totalOf(r), t:tagsOf(r), d, min: d == null ? null : Math.round(d / 20 * 60 + 3)}; });
   if (ROUTE === 'da-luu') rows = rows.filter(r => FAVS.has(r.ma));
   else {
-    if (BUDGET) rows = rows.filter(r => (useT ? r.total : r.gia) <= BUDGET);
+    if (BUDGET || BMIN) rows = rows.filter(r => { const g = useT ? r.total : r.gia; return g >= BMIN && (!BUDGET || g <= BUDGET); });
     if (CAT === 'cheap') rows = rows.filter(r => (r.gia || 0) <= 4e6);
     if (['gac', 'studio', 'cuaso', 'bancong'].includes(CAT)) rows = rows.filter(r => r.t[CAT]);
     if (CAT === 'new') rows = rows.filter(isNew);
@@ -709,7 +744,47 @@ function roomRows() {
   return {rows, pl};
 }
 
+// ---------- Thanh kéo khoảng giá ----------
+const BUOC = 5e5;
+let GB = [0, 0];
+function veGia() {
+  const hien = ROUTE === 'phong' && STATE === 'ok' && ROOMS.length > 1; $('gia').hidden = !hien; if (!hien) return;
+  const useT = $('total').checked, g = ROOMS.map(r => useT ? totalOf(r) : r.gia || 0).filter(Boolean).sort((a, b) => a - b);
+  const lo = Math.floor(g[0] / BUOC) * BUOC, hi = Math.max(lo + 2 * BUOC, Math.ceil(g[Math.floor((g.length - 1) * .97)] / BUOC) * BUOC);
+  GB = [lo, hi];
+  const n = (hi - lo) / BUOC, dem = Array(n + 1).fill(0);
+  g.forEach(v => dem[Math.min(n, Math.round((v - lo) / BUOC))]++);
+  const cao = Math.max(...dem);
+  $('giaH').innerHTML = dem.map(d => `<i style="--h:${d ? Math.max(10, d / cao * 100) : 3}%"></i>`).join('');
+  [$('giaTu'), $('giaDen')].forEach(e => { e.min = lo; e.max = hi; });
+  $('giaTu').value = BMIN || lo; $('giaDen').value = BUDGET || hi;
+  $('giaT').textContent = useT ? 'Giá đã tính điện nước' : 'Giá thuê';
+  $('giaA').textContent = vnd(lo); $('giaB').textContent = vnd(hi) + (g[g.length - 1] > hi ? ' trở lên' : '');
+  nhanGia();
+}
+function nhanGia() {
+  const [lo, hi] = GB, a = Math.max(lo, BMIN || lo), b = Math.min(hi, BUDGET || hi), pt = v => (v - lo) / (hi - lo) * 100;
+  $('giaL').textContent = BMIN && BUDGET ? `${vnd(BMIN)} – ${vnd(BUDGET)}` : BUDGET ? 'Đến ' + vnd(BUDGET) : BMIN ? 'Từ ' + vnd(BMIN) + ' trở lên' : 'Mọi mức giá';
+  $('giaX').style.visibility = BMIN || BUDGET ? '' : 'hidden';
+  $('giaU').style.left = pt(a) + '%'; $('giaU').style.right = 100 - pt(b) + '%';
+  $('giaTu').setAttribute('aria-valuetext', vnd(a)); $('giaDen').setAttribute('aria-valuetext', vnd(b));
+  [...$('giaH').children].forEach((e, i) => { const v = lo + i * BUOC; e.classList.toggle('on', v >= a && v <= b); });
+}
+function keoGia(den, v) { // den: đang kéo nút bên phải
+  const [lo, hi] = GB, a = $('giaTu'), b = $('giaDen');
+  v = Math.min(hi, Math.max(lo, Math.round(v / BUOC) * BUOC));
+  if (den) { v = Math.max(v, (BMIN || lo) + BUOC); v = Math.min(hi, v); BUDGET = v >= hi ? 0 : v; b.value = v; }
+  else { v = Math.min(v, (BUDGET ? Math.ceil(BUDGET / BUOC) * BUOC : hi) - BUOC); v = Math.max(lo, v); BMIN = v <= lo ? 0 : v; a.value = v; }
+  if (CAT === 'cheap') { CAT = 'all'; drawChrome(); }
+  $('money').value = $('qsMoney').value = fmtMoney(BUDGET);
+  document.querySelectorAll('#qk [data-b]').forEach(x => x.setAttribute('aria-pressed', !BMIN && BUDGET === x.dataset.b * 1e6));
+  nhanGia();
+  $('count').textContent = $('count').textContent.replace(/\d+$/, roomRows().rows.length);
+  clearTimeout(keoGia.t); keoGia.t = setTimeout(() => { roomsView(); $('list').classList.add('keo'); }, 140);
+}
+
 function roomsView() {
+  veGia();
   $('modeSeg').hidden = ROUTE !== 'phong';
   $('modeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === MODE));
   $('opNote').hidden = true;
@@ -729,12 +804,11 @@ function roomsView() {
   const {rows, pl} = roomRows();
   const title = ROUTE === 'da-luu' ? 'Phòng đã lưu' : CAT === 'all' ? 'Phòng đang cho thuê' : CATS.find(c => c.id === CAT).n;
   const x = '<svg class="ico"><use href="#i-x"/></svg>';
-  $('actf').innerHTML = ROUTE === 'da-luu' ? '' : [BUDGET ? `<button type="button" data-clr="b">Dưới ${esc(vnd(BUDGET))}${$('total').checked ? ' (tính cả điện nước)' : ''} ${x}</button>` : '',
-    CAT !== 'all' ? `<button type="button" data-clr="c">${esc(CATS.find(c => c.id === CAT).n)} ${x}</button>` : ''].join('');
+  $('actf').innerHTML = ROUTE === 'da-luu' ? '' : [CAT !== 'all' ? `<button type="button" data-clr="c">${esc(CATS.find(c => c.id === CAT).n)} ${x}</button>` : ''].join('');
   $('count').textContent = `${title} · ${rows.length}`;
   $('list').className = 'grid rooms';
   $('list').innerHTML = rows.length ? rows.map((r, i) => roomCard(r, pl, i)).join('')
-    : `<div class="empty">${ROUTE === 'da-luu' ? 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.' : CAT === 'opcho' ? 'Chưa phòng nào có người đăng ký ở ghép. Bạn chọn một phòng rồi đăng ký trước, người sau sẽ thấy và vào ở cùng.<br><br><button type="button" class="btn pri" style="margin:auto" data-cat="all">Xem tất cả phòng</button>' : 'Chưa có phòng hợp. Thử tăng ngân sách hoặc chọn danh mục khác, hoặc nhắn Zalo để được tìm giúp.'}</div>`;
+    : `<div class="empty">${ROUTE === 'da-luu' ? 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.' : CAT === 'opcho' ? 'Chưa phòng nào có người đăng ký ở ghép. Bạn chọn một phòng rồi đăng ký trước, người sau sẽ thấy và vào ở cùng.<br><br><button type="button" class="btn pri" style="margin:auto" data-cat="all">Xem tất cả phòng</button>' : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc chọn danh mục khác, hoặc nhắn Zalo để được tìm giúp.'}</div>`;
   window.__rows = rows.map(r => ({'Mã':r.ma, 'Giá':r.gia, 'Tổng/tháng':r.total, 'Địa chỉ':r.dia_chi, 'Phút đi xe':r.min ?? '', 'Mô tả':r.mo_ta || ''}));
 }
 
@@ -783,7 +857,7 @@ function openRoom(ma) {
    </div>
    <div class="sb${MODE === 'ghep' ? ' rev' : ''}"><a class="btn pri zalo" href="#" data-msg="Chào Tuấn, mình hỏi phòng ${esc(r.ma)}">Nhắn Zalo<small>giữ phòng, hẹn xem</small></a>
     <button type="button" class="btn opb" data-op="${esc(r.ma)}" ${op.full ? 'disabled' : ''}>${op.full ? 'Đủ người ở ghép' : `Ở ghép phòng này<small>${op.g.length ? `đang có ${op.g.length}/${op.cap} người` : `chỉ ~${esc(vnd(perOf(r, op.cap)))}/người`}</small>`}</button></div>`;
-  $('dRoom').showModal();
+  if (!$('dRoom').open) $('dRoom').showModal();
   if (many) {
     const g = $('gal'), n = pics.length;
     const at = () => Math.round(g.scrollLeft / g.clientWidth);
@@ -891,11 +965,15 @@ async function submitForm(e) {
     ngan_sach:+$('pNs').value, ngay_vao:$('pNgay').value, muon_o:$('pMuon').value,
     ngu:document.querySelector('input[name=pNgu]:checked').value, hut:$('pHut').checked, thu_cung:$('pPet').checked,
     dan_ban:$('pBan').checked ? 'hay' : 'it', co_phong:$('pPhong').checked ? 'co' : 'chua', loi:$('pLoi').value.trim(),
-    zalo:$('pZalo').value.replace(/\D/g, ''), dong_y:$('pDongY').checked, anh:photo,
+    zalo:soZalo($('pZalo').value), dong_y:$('pDongY').checked, anh:photo,
   };
   const miss = !photo ? 'Thêm ảnh đại diện nhé' : !b.ten ? 'Điền biệt danh' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'Tuổi từ 16 đến 60' : !b.gioi ? 'Chọn giới tính'
     : b.noi === 'all' ? 'Chọn nơi làm, học' : !/^0\d{9}$/.test(b.zalo) ? 'Số Zalo cần 10 số, bắt đầu bằng 0' : !b.dong_y ? 'Tick đồng ý để hồ sơ được hiện' : '';
-  if (miss) { $('pErr').textContent = miss; return; }
+  if (miss) {
+    $('pErr').textContent = 'Chưa gửi: ' + miss.charAt(0).toLowerCase() + miss.slice(1);
+    return saiO(!photo ? 'pAnh' : !b.ten ? 'pTen' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'pTuoi' : !b.gioi ? 'pGioiNu' : b.noi === 'all' ? 'pNoi' : !/^0\d{9}$/.test(b.zalo) ? 'pZalo' : 'pDongY');
+  }
+  saiO(); $('pErr').textContent = '';
   $('pSend').disabled = true; $('pSend').textContent = 'Đang gửi…';
   try {
     let res;
@@ -947,7 +1025,7 @@ function setMode(m, tuKhaoSat) {
   if (tuKhaoSat) document.querySelector('main').scrollIntoView();
 }
 function setBudget(n, scroll) {
-  BUDGET = n; $('money').value = fmtMoney(n); $('qsMoney').value = fmtMoney(n);
+  BUDGET = n; BMIN = 0; $('money').value = fmtMoney(n); $('qsMoney').value = fmtMoney(n);
   if (CAT === 'cheap') CAT = 'all';
   if (ROUTE !== 'phong') location.hash = 'phong'; else { drawChrome(); render(); }
   if (scroll) document.querySelector('main').scrollIntoView();
@@ -986,6 +1064,13 @@ $('gSortSeg').addEventListener('click', e => { const b = e.target.closest('[data
 $('fHero').addEventListener('submit', e => { e.preventDefault(); setBudget(parseMoney($('money').value), true); });
 $('qs').addEventListener('submit', e => { e.preventDefault(); setBudget(parseMoney($('qsMoney').value), true); });
 ['money', 'qsMoney'].forEach(id => $(id).addEventListener('input', e => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); e.target.value = isNaN(n) ? '' : n.toLocaleString('vi-VN'); }));
+$('giaTu').addEventListener('input', e => keoGia(false, +e.target.value));
+$('giaDen').addEventListener('input', e => keoGia(true, +e.target.value));
+$('giaK').addEventListener('click', e => { // chạm vào thanh: nút gần nhất chạy tới
+  if (e.target.type === 'range') return;
+  const r = $('giaU').parentElement.getBoundingClientRect(), v = GB[0] + (e.clientX - r.left) / r.width * (GB[1] - GB[0]);
+  keoGia(Math.abs(v - (BUDGET || GB[1])) < Math.abs(v - (BMIN || GB[0])), v);
+});
 $('qsX').addEventListener('click', () => { $('qs').classList.remove('on'); $('qs').dataset.off = 1; });
 $('pz').addEventListener('click', () => { const p = $('mq').classList.toggle('paused'); $('pz').innerHTML = `<svg class="ico" style="width:16px;height:16px"><use href="#i-${p ? 'play' : 'pause'}"/></svg>`; $('pz').setAttribute('aria-label', p ? 'Chạy dải gợi ý' : 'Tạm dừng dải gợi ý'); });
 $('fForm').addEventListener('submit', submitForm);
@@ -1019,24 +1104,33 @@ $('opForm').addEventListener('submit', async e => {
   e.preventDefault();
   const g = document.querySelector('input[name=opGioi]:checked');
   const b = {action:'ophong', ma:$('opMa').value, web:$('opWeb').value, ten:$('opTen').value.trim(), tuoi:+$('opTuoi').value, gioi:g?.value,
-    nghe:$('opNghe').value.trim(), zalo:$('opZalo').value.replace(/\D/g, ''), dong_y:$('opDongY').checked};
+    nghe:$('opNghe').value.trim(), zalo:soZalo($('opZalo').value), dong_y:$('opDongY').checked};
   const miss = !b.ten ? 'Điền tên' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'Tuổi từ 16 đến 60' : !b.gioi ? 'Chọn giới tính' : !b.nghe ? 'Điền nghề'
     : !/^0\d{9}$/.test(b.zalo) ? 'Số Zalo cần 10 số, bắt đầu bằng 0' : !b.dong_y ? 'Tick đồng ý để giữ chỗ' : '';
-  if (miss) { $('opErr').textContent = miss; return; }
+  if (miss) {
+    $('opErr').textContent = 'Chưa gửi: ' + miss.charAt(0).toLowerCase() + miss.slice(1);
+    return saiO(!b.ten ? 'opTen' : !(b.tuoi >= 16 && b.tuoi <= 60) ? 'opTuoi' : !b.gioi ? ($('opNu').disabled ? 'opNam' : 'opNu') : !b.nghe ? 'opNghe' : !/^0\d{9}$/.test(b.zalo) ? 'opZalo' : 'opDongY');
+  }
+  saiO(); $('opErr').textContent = '';
   $('opSend').disabled = true; $('opSend').textContent = 'Đang gửi…';
   try {
     const r = ROOMS.find(x => x.ma === b.ma), o = opOf(r);
     const res = DEMO ? {ok:true, so:o.g.length + 1, suc_chua:o.cap, can:o.can} : await (await fetch(CONFIG.API_URL, {method:'POST', body:JSON.stringify(b)})).json();
     if (!res.ok) { $('opErr').textContent = res.err || 'Chưa gửi được, thử lại nhé'; return; }
     if (!res.dup) r.ghep = [...(r.ghep || []), {ten:b.ten, gioi:b.gioi, tuoi:b.tuoi, nghe:b.nghe}];
-    $('dOP').close(); openRoom(b.ma); render();
-    toast(res.dup ? 'Bạn đã giữ chỗ ở phòng này rồi' : res.so >= res.suc_chua ? `Đủ ${res.so}/${res.suc_chua} người! Sẽ có người nhắn Zalo hẹn cả nhóm đi xem phòng.` : res.so >= (res.can || 2) ? `Có ${res.so}/${res.suc_chua} người, đi xem phòng được rồi! Sẽ có người nhắn Zalo hẹn cả nhóm.` : `Đã giữ chỗ ${res.so}/${res.suc_chua}. Có người vào ở cùng sẽ được nhắn Zalo báo bạn.`);
-  } catch (err) { console.error(err); $('opErr').textContent = 'Mạng chập chờn, thử lại nhé'; }
+    const cap = res.suc_chua || o.cap, du = res.so >= (res.can || 2);
+    $('opT').textContent = 'Ở ghép phòng ' + b.ma;
+    $('opOkT').textContent = res.dup ? 'Bạn đã đăng ký phòng này rồi' : res.so >= cap ? `Đủ ${res.so}/${cap} người rồi!` : `Đã đăng ký xong, ${res.so}/${cap} người`;
+    $('opOkP').textContent = du ? 'Sẽ có người nhắn Zalo hẹn cả nhóm đi xem phòng.' + (res.so < cap ? ` Phòng vẫn nhận thêm ${cap - res.so} người.` : '') : `Có người vào ở cùng sẽ được nhắn Zalo báo bạn qua số ${b.zalo.slice(0, 3)}…${b.zalo.slice(-3)}.`;
+    $('opForm').hidden = true; $('opOk').hidden = false; $('opOk').focus();
+    try { if ($('dRoom').open) openRoom(b.ma); render(); } catch (err) { console.error(err); }
+  } catch (err) { console.error(err); $('opErr').textContent = 'Chưa gửi được do mạng, bấm gửi lại nhé'; }
   finally { $('opSend').disabled = false; $('opSend').textContent = 'Giữ chỗ ở ghép'; }
 });
 
 // Thanh tìm nhanh hiện khi cuộn qua phần đầu
-new IntersectionObserver(([en]) => { if (!$('qs').dataset.off) $('qs').classList.toggle('on', !en.isIntersecting && ROUTE !== 'o-ghep'); }).observe($('hero'));
+const THAY = {}; // thanh tìm nhanh chỉ hiện khi đã qua đầu trang và thanh kéo giá
+{ const io = new IntersectionObserver(es => { es.forEach(en => THAY[en.target.id] = en.isIntersecting); if (!$('qs').dataset.off) $('qs').classList.toggle('on', !THAY.hero && !THAY.gia && ROUTE !== 'o-ghep'); }); io.observe($('hero')); io.observe($('gia')); }
 // Ảnh bay chuyển động nhẹ theo cuộn
 if (!reduce) addEventListener('scroll', () => { const y = scrollY; document.querySelectorAll('.fl').forEach(f => f.style.transform = `translateY(${y * f.dataset.depth * -1}px)`); }, {passive:true});
 
