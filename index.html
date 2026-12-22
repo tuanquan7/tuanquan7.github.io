@@ -80,9 +80,9 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   window.ORB = ids;
   const o = document.getElementById('orb');
   ids.forEach((src, i) => { const u = document.createElement('u'), m = new Image(); u.style.setProperty('--a', i * 45 + 'deg'); u.style.setProperty('--d', .08 * i + 's'); m.alt = ''; m.onerror = () => m.style.visibility = 'hidden'; m.src = src; u.append(m); o.append(u); });
-  // 2 giây rồi vào trang chủ, không chờ mạng. Tải lại trang trong cùng phiên thì nhanh hơn.
+  // khoảng 3 giây rồi vào trang chủ, không chờ mạng. Tải lại trang trong cùng phiên thì nhanh hơn.
   let seen = false; try { seen = sessionStorage.getItem('tq7_seen'); sessionStorage.setItem('tq7_seen', '1'); } catch {}
-  setTimeout(() => { document.getElementById('splash').classList.add('off'); window.VAO = true; dispatchEvent(new Event('tq7:in')); }, seen ? 500 : 1600);
+  setTimeout(() => { document.getElementById('splash').classList.add('off'); window.VAO = true; dispatchEvent(new Event('tq7:in')); }, seen ? 500 : 2700);
 }
 </script>
 
@@ -189,7 +189,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .cat i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--c);color:#fff;transition:transform .2s;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
 .cat i .ico{width:26px;height:26px}
 .cat:hover i{transform:translateY(-3px) rotate(-4deg)}
-.cat[aria-pressed=true]{background:var(--bg2)}
+.cat[aria-pressed=true]{background:var(--bg2)}.cat i{position:relative}
+.cat[aria-pressed=true]:not([data-cat=all],[data-cat=ghep],[data-cat=fav]) i::after{content:"✓";position:absolute;right:-7px;top:-7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#3a2a00;font:800 13px/1 system-ui}
 .cat[aria-pressed=true] i{outline:3px solid var(--sun);outline-offset:2px}
 @media(max-width:700px){.cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76px;overflow-x:auto;scrollbar-width:none}.cat i{width:50px;height:50px}}
 .bar{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -273,7 +274,7 @@ main{padding:22px 0 120px;scroll-margin-top:76px}
 .actf{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}
 .actf:empty{display:none}
 .actf button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 8px 0 14px;border-radius:999px;border:0;background:var(--lime);color:var(--limeInk);font-weight:600;font-size:14px;cursor:pointer}
-.actf .ico{width:16px;height:16px}
+.actf .het{background:none;padding:0 8px;text-decoration:underline;color:var(--mute)}.actf .ico{width:16px;height:16px}
 .empty{grid-column:1/-1;padding:44px 20px;text-align:center;background:var(--bg2);border-radius:22px}
 </style>
 <main class="wrap">
@@ -595,9 +596,10 @@ const SAMPLE_PEOPLE = [
   {ma:'G006', ten:'Nam', gioi:'nam', tuoi:23, noi:'lotte', ngan_sach:1800000, ngay_vao:day(3), muon_o:'nam', ngu:'som', hut:'co', thu_cung:'khong', dan_ban:'it', co_phong:'chua', loi:'Mới lên Sài Gòn, dễ tính, hút thuốc ngoài ban công', h:55},
 ].map((p, i) => ({...p, anh: personArt(p.h, p.ten), ngay_dang: new Date(Date.now() - i * 1.3 * 864e5).toISOString()}));
 
-let ROOMS = [], PEOPLE = [], ROUTE = 'phong', CAT = 'all', SORT = 'near', GSORT = 'hop';
+let ROOMS = [], PEOPLE = [], ROUTE = 'phong', SORT = 'near', GSORT = 'hop';
 let MODE = ''; try { MODE = sessionStorage.getItem('tq7_mode') || ''; } catch {} // '' | mot | ghep
 let STATE = 'load'; // load | ok | err
+let LOC = new Set(); // các bộ lọc đang bật, phòng phải khớp tất cả
 let BUDGET = 0, BMIN = 0; // giá tối đa, tối thiểu; 0 = không giới hạn
 let ME = store.get('me', null);
 let FAVS = new Set(store.get('favs', []));
@@ -695,8 +697,13 @@ const TILES = [
   {s:'CÓ GÁC', b:'Gác lửng rộng thoáng', e:'Phòng có gác', go:'gac', i:'stairs', bg:'linear-gradient(150deg,#8a6bea,#5d3fc4)'},
 ];
 
+function syncCats() {
+  document.querySelectorAll('#cats [data-cat]').forEach(b => { const id = b.dataset.cat;
+    b.setAttribute('aria-pressed', ROUTE === 'o-ghep' ? id === 'ghep' : ROUTE === 'da-luu' ? id === 'fav' : id === 'all' ? !LOC.size : LOC.has(id)); });
+}
 function drawChrome() {
-  $('cats').innerHTML = CATS.map(c => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${ROUTE === 'o-ghep' ? c.id === 'ghep' : ROUTE === 'da-luu' ? c.id === 'fav' : CAT === c.id}"><i style="--c:${c.c}"><svg class="ico"><use href="#i-${c.i}"/></svg></i>${esc(c.n)}</button>`).join('');
+  $('cats').innerHTML = CATS.map(c => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="false"><i style="--c:${c.c}"><svg class="ico"><use href="#i-${c.i}"/></svg></i>${esc(c.n)}</button>`).join('');
+  syncCats();
   const tile = t => `<a href="#" class="tile ${t.lt ? 'lt' : ''}" data-go="${t.go}" style="--bgc:${t.bg}"><span class="ic"><svg class="ico"><use href="#i-${t.i}"/></svg></span><small>${t.s}</small><b>${esc(t.b)}</b><em>${esc(t.e)} <svg class="ico" style="width:14px;height:14px"><use href="#i-arrow"/></svg></em></a>`;
   $('track').innerHTML = TILES.map(tile).join('') + TILES.map(tile).join('').replaceAll('<a href', '<a tabindex="-1" aria-hidden="true" href');
   $('qk').innerHTML = [2, 3, 4, 5, 6].map(v => `<button type="button" data-b="${v}" aria-pressed="${!BMIN && BUDGET === v * 1e6}">${v}tr</button>`).join('');
@@ -727,16 +734,13 @@ function roomRows() {
   if (ROUTE === 'da-luu') rows = rows.filter(r => FAVS.has(r.ma));
   else {
     if (BUDGET || BMIN) rows = rows.filter(r => { const g = useT ? r.total : r.gia; return g >= BMIN && (!BUDGET || g <= BUDGET); });
-    if (CAT === 'cheap') rows = rows.filter(r => (r.gia || 0) <= 4e6);
-    if (['gac', 'studio', 'cuaso', 'bancong'].includes(CAT)) rows = rows.filter(r => r.t[CAT]);
-    if (CAT === 'new') rows = rows.filter(isNew);
-    if (CAT === 'opcho') rows = rows.filter(r => opOf(r).g.length);
+    LOC.forEach(k => { rows = rows.filter(k === 'cheap' ? r => (r.gia || 0) <= 4e6 : k === 'new' ? isNew : k === 'opcho' ? r => opOf(r).g.length : r => r.t[k]); });
   }
   if (q) rows = rows.filter(r => fold(r.dia_chi + ' ' + titleOf(r) + ' ' + (r.mo_ta || '')).includes(q));
   rows.sort(SORT === 'cheap' ? (a, b) => useT ? a.total - b.total : a.gia - b.gia : SORT === 'new' ? (a, b) => String(b.ngay_dang).localeCompare(String(a.ngay_dang))
     : (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) || a.total - b.total);
   // tìm người ở ghép: phòng đã có người và còn chỗ lên đầu, phòng đủ người xuống cuối
-  if (ROUTE === 'phong' && (MODE === 'ghep' || CAT === 'opcho')) { const h = r => { const o = opOf(r); return o.full ? 2 : o.g.length ? 0 : 1; }; rows.sort((a, b) => h(a) - h(b)); }
+  if (ROUTE === 'phong' && (MODE === 'ghep' || LOC.has('opcho'))) { const h = r => { const o = opOf(r); return o.full ? 2 : o.g.length ? 0 : 1; }; rows.sort((a, b) => h(a) - h(b)); }
   return {rows, pl};
 }
 
@@ -765,7 +769,7 @@ function keoGia(den, v) { // den: đang kéo nút bên phải
   v = Math.min(hi, Math.max(lo, Math.round(v / BUOC) * BUOC));
   if (den) { v = Math.max(v, (BMIN || lo) + BUOC); v = Math.min(hi, v); BUDGET = v >= hi ? 0 : v; b.value = v; }
   else { v = Math.min(v, (BUDGET ? Math.ceil(BUDGET / BUOC) * BUOC : hi) - BUOC); v = Math.max(lo, v); BMIN = v <= lo ? 0 : v; a.value = v; }
-  if (CAT === 'cheap') { CAT = 'all'; drawChrome(); }
+  if (LOC.delete('cheap')) syncCats();
   $('money').value = $('qsMoney').value = fmtMoney(BUDGET);
   document.querySelectorAll('#qk [data-b]').forEach(x => x.setAttribute('aria-pressed', !BMIN && BUDGET === x.dataset.b * 1e6));
   nhanGia();
@@ -773,6 +777,7 @@ function keoGia(den, v) { // den: đang kéo nút bên phải
   clearTimeout(keoGia.t); keoGia.t = setTimeout(() => { roomsView(); $('list').classList.add('keo'); }, 140);
 }
 
+const tenLoc = () => CATS.filter(c => LOC.has(c.id)).map(c => c.n);
 function roomsView() {
   veGia();
   $('modeSeg').hidden = ROUTE !== 'phong';
@@ -786,19 +791,19 @@ function roomsView() {
     return;
   }
   const cho = ROOMS.filter(r => { const o = opOf(r); return o.g.length && !o.full; }).length;
-  if (ROUTE === 'phong' && (MODE === 'ghep' || CAT === 'opcho')) {
-    $('opNote').hidden = CAT === 'opcho' && !cho;
+  if (ROUTE === 'phong' && (MODE === 'ghep' || LOC.has('opcho'))) {
+    $('opNote').hidden = LOC.has('opcho') && !cho;
     $('opNote').innerHTML = cho ? `<b>${cho} phòng đang có người chờ ở cùng</b>, xếp lên đầu. Bấm vào phòng để xem họ là ai.`
       : '<b>Chưa phòng nào có người đăng ký ở ghép.</b> Chọn phòng bạn thích rồi bấm “Ở ghép phòng này”, người sau sẽ thấy bạn và vào ở cùng.';
   }
   const {rows, pl} = roomRows();
-  const title = ROUTE === 'da-luu' ? 'Phòng đã lưu' : CAT === 'all' ? 'Phòng đang cho thuê' : CATS.find(c => c.id === CAT).n;
+  const title = ROUTE === 'da-luu' ? 'Phòng đã lưu' : !LOC.size ? 'Phòng đang cho thuê' : LOC.size === 1 ? tenLoc()[0] : 'Phòng phù hợp';
   const x = '<svg class="ico"><use href="#i-x"/></svg>';
-  $('actf').innerHTML = ROUTE === 'da-luu' ? '' : [CAT !== 'all' ? `<button type="button" data-clr="c">${esc(CATS.find(c => c.id === CAT).n)} ${x}</button>` : ''].join('');
+  $('actf').innerHTML = ROUTE === 'da-luu' ? '' : [...LOC].map(k => `<button type="button" data-bo="${k}" aria-label="Bỏ ${esc(CATS.find(c => c.id === k).n)}">${esc(CATS.find(c => c.id === k).n)} ${x}</button>`).join('') + (LOC.size > 1 ? '<button type="button" class="het" data-cat="all">Bỏ hết</button>' : '');
   $('count').textContent = `${title} · ${rows.length}`;
   $('list').className = 'grid rooms';
   $('list').innerHTML = rows.length ? rows.map((r, i) => roomCard(r, pl, i)).join('')
-    : `<div class="empty">${ROUTE === 'da-luu' ? 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.' : CAT === 'opcho' ? 'Chưa phòng nào có người đăng ký ở ghép. Bạn chọn một phòng rồi đăng ký trước, người sau sẽ thấy và vào ở cùng.<br><br><button type="button" class="btn pri" style="margin:auto" data-cat="all">Xem tất cả phòng</button>' : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc chọn danh mục khác, hoặc nhắn Zalo để được tìm giúp.'}</div>`;
+    : `<div class="empty">${ROUTE === 'da-luu' ? 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.' : LOC.has('opcho') && !cho ? 'Chưa phòng nào có người đăng ký ở ghép. Bạn chọn một phòng rồi đăng ký trước, người sau sẽ thấy và vào ở cùng.<br><br><button type="button" class="btn pri" style="margin:auto" data-cat="all">Xem tất cả phòng</button>' : LOC.size > 1 ? `Chưa có phòng nào đủ cả: <b>${esc(tenLoc().join(' + '))}</b>.<br>Bấm vào một mục ở trên để bỏ bớt, hoặc nhắn Zalo để được tìm giúp.` : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc chọn danh mục khác, hoặc nhắn Zalo để được tìm giúp.'}</div>`;
   window.__rows = rows.map(r => ({'Mã':r.ma, 'Giá':r.gia, 'Tổng/tháng':r.total, 'Địa chỉ':r.dia_chi, 'Phút đi xe':r.min ?? '', 'Mô tả':r.mo_ta || ''}));
 }
 
@@ -1010,13 +1015,13 @@ function route() {
 }
 function setMode(m, tuKhaoSat) {
   MODE = m; try { sessionStorage.setItem('tq7_mode', m); } catch {}
-  if (CAT === 'opcho' && m === 'mot') CAT = 'all';
+  if (m === 'mot') LOC.delete('opcho');
   if (ROUTE !== 'phong') location.hash = 'phong'; else { drawChrome(); render(); }
   if (tuKhaoSat) document.querySelector('main').scrollIntoView();
 }
 function setBudget(n, scroll) {
   BUDGET = n; BMIN = 0; $('money').value = fmtMoney(n); $('qsMoney').value = fmtMoney(n);
-  if (CAT === 'cheap') CAT = 'all';
+  LOC.delete('cheap');
   if (ROUTE !== 'phong') location.hash = 'phong'; else { drawChrome(); render(); }
   if (scroll) document.querySelector('main').scrollIntoView();
 }
@@ -1024,10 +1029,18 @@ function go(target) {
   if (target === 'ghep') return void (location.hash = 'o-ghep');
   if (target === 'post') return openForm();
   if (target === 'fav') return void (location.hash = 'da-luu');
-  if (PLACES.some(p => p.id === target)) { $('place').value = target; SORT = 'near'; CAT = 'all'; }
-  else CAT = target;
+  if (PLACES.some(p => p.id === target)) { $('place').value = target; SORT = 'near'; LOC.clear(); }
+  else LOC = new Set(target === 'all' ? [] : [target]);
   if (ROUTE !== 'phong') location.hash = 'phong'; else { drawChrome(); render(); }
   syncSeg(); document.querySelector('main').scrollIntoView();
+}
+// Bấm danh mục: bật/tắt từng mục, chọn được nhiều mục cùng lúc
+function batLoc(k) {
+  if (k === 'fav' || k === 'ghep') return go(k);
+  if (k === 'all') LOC.clear(); else if (!LOC.delete(k)) LOC.add(k);
+  if (LOC.has('cheap') && (BMIN || BUDGET)) { BMIN = BUDGET = 0; $('money').value = $('qsMoney').value = ''; }
+  if (ROUTE !== 'phong') location.hash = 'phong'; else { syncCats(); roomsView(); }
+  $('cats').scrollIntoView();
 }
 function syncSeg() {
   document.querySelectorAll('#sortSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === SORT));
@@ -1071,15 +1084,16 @@ $('pAnh').addEventListener('change', async e => {
 addEventListener('hashchange', route);
 
 document.body.addEventListener('click', e => {
-  const t = e.target.closest('[data-op],[data-clr],[data-fav],[data-cap],[data-open],[data-close],[data-cat],[data-go],[data-b],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
+  const t = e.target.closest('[data-op],[data-clr],[data-bo],[data-fav],[data-cap],[data-open],[data-close],[data-cat],[data-go],[data-b],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
   if (!t) return;
   if (t.dataset.op) openOP(t.dataset.op);
-  else if (t.dataset.clr) { if (t.dataset.clr === 'b') setBudget(0); else { CAT = 'all'; drawChrome(); render(); } }
+  else if (t.dataset.clr) { if (t.dataset.clr === 'b') setBudget(0); }
   else if (t.dataset.fav) { e.stopPropagation(); const m = t.dataset.fav; FAVS.has(m) ? FAVS.delete(m) : FAVS.add(m); store.set('favs', [...FAVS]); t.setAttribute('aria-pressed', FAVS.has(m)); if (ROUTE === 'da-luu') roomsView(); toast(FAVS.has(m) ? 'Đã lưu phòng ' + m : 'Đã bỏ lưu ' + m); }
   else if (t.dataset.cap) sendCap(t);
   else if (t.dataset.open) openForm();
   else if (t.hasAttribute('data-close')) t.closest('dialog').close();
-  else if (t.dataset.cat) go(t.dataset.cat === 'fav' ? 'fav' : t.dataset.cat === 'ghep' ? 'ghep' : t.dataset.cat);
+  else if (t.dataset.bo) { LOC.delete(t.dataset.bo); syncCats(); roomsView(); }
+  else if (t.dataset.cat) batLoc(t.dataset.cat);
   else if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); }
   else if (t.dataset.b) setBudget(+t.dataset.b * 1e6, true);
   else if (t.dataset.goroom) { e.preventDefault(); openRoom(t.dataset.goroom); }
