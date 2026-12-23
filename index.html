@@ -1023,7 +1023,7 @@ function donNhan(o) {
 }
 function mCard(r) {
   const a = r.anh && r.anh[0] ? cardImg(r.anh[0], 300) : roomArt(140, 0);
-  return `<article class="mk2" data-room="${esc(r.ma)}" tabindex="0"><img loading="lazy" src="${esc(a)}" alt=""><div class="bd"><div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div><div class="tt">${esc(titleOf(r))}</div>${r.min != null ? `<span class="dist">~${r.min} phút tới ${esc(ngan(MPL.n, 30))}</span>` : `<span class="loc">${esc(r.dia_chi)}</span>`}</div></article>`;
+  return `<article class="mk2" data-room="${esc(r.ma)}" tabindex="0"><img loading="lazy" src="${esc(a)}" alt=""><div class="bd"><div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div><div class="tt">${esc(titleOf(r))}</div>${r.min != null ? `<span class="dist">~${r.min} phút tới ${esc(ngan(MPL.n, 20))}</span>` : `<span class="loc">${esc(r.dia_chi)}</span>`}</div></article>`;
 }
 // Danh sách đi theo khung bản đồ đang nhìn
 function dsKhung() {
@@ -1070,13 +1070,20 @@ const NHO = new Map();
 async function timDiaChi(q) {
   q = q.replace(/\bq\.?\s*(\d+)\b/gi, 'Quận $1').replace(/\s+/g, ' ');
   if (NHO.has(q)) return NHO.get(q);
-  const ghep = (...a) => [...new Set(a.filter(Boolean))].join(', '), so1 = (q.match(/^(?:số\s*)?(\d[\w/.-]*)\s/i) || [])[1] || '', tu = fold(q.replace(/^(số\s*)?\d[\w/.-]*\s+/i, '')).split(/[^a-z0-9]+/).filter(Boolean); // số nhà chỉ tính khi khớp đúng
-  const gon = l => { const co = new Set(); return l.filter(x => km(x, Q7) < 52 && !co.has(x.n + x.p) && co.add(x.n + x.p)).map(x => ({...x, d:tu.filter(t => fold(x.n + ' ' + x.p).split(/[^a-z0-9]+/).includes(t)).length + (so1 && x.so === so1 ? 2 : 0)})).sort((a, b) => b.d - a.d).slice(0, 5); };
-  const photon = async t => gon((await lay('https://photon.komoot.io/api/?limit=10&lat=10.735&lon=106.71&bbox=106.35,10.35,107.05,11.2&q=' + encodeURIComponent(t))).features.map(({properties:p, geometry:g}) => {
+  const ghep = (...a) => [...new Set(a.filter(Boolean))].join(', ').replace(/Thành phố Hồ Chí Minh/g, 'TP.HCM'), tach = t => fold(t).split(/[^a-z0-9]+/).filter(Boolean);
+  // Dữ liệu miễn phí ít có số nhà: không khớp đúng số thì tìm theo tên đường (bỏ số nhà, quận), khách kéo bản đồ tới đúng chỗ
+  const so = (q.match(/^(?:số\s*)?(\d[\w/.-]*)\s/i) || [])[1] || '', duong = q.replace(/^(số\s*)?\d[\w/.-]*\s+/i, '').split(',')[0].replace(/\s+Quận \d+.*$/i, ''), hem = 'hem ' + so.split('/')[0] + ' ';
+  const gon = l => {
+    const tu = tach(so ? duong : q), co = new Set();
+    return l.map(x => { const n = tach(x.n), c = tach(x.n + ' ' + (so ? '' : x.p)); return {...x, xa:km(x, Q7), d:tu.filter(t => c.includes(t)).length * 2 - (so ? n.filter(t => !tu.includes(t) && t !== 'duong').length : 0) + (so.includes('/') && fold(x.n + ' ').startsWith(hem) ? 6 : 0) + (so && x.so === so ? 20 : 0)}; })
+      .sort((a, b) => b.d - a.d || a.xa - b.xa).filter(x => x.xa < 52 && !co.has(x.n + x.p) && co.add(x.n + x.p)).slice(0, 5);
+  };
+  const photon = async t => gon((await lay('https://photon.komoot.io/api/?limit=30&lang=default&lat=10.735&lon=106.71&bbox=106.35,10.35,107.05,11.2&q=' + encodeURIComponent(t))).features.map(({properties:p, geometry:g}) => {
     const nha = [p.housenumber, p.street].filter(Boolean).join(' '); return {n:p.name || nha || p.district || p.city || '', so:p.housenumber, p:ghep(p.name && nha, p.locality, p.district, p.city), lat:g.coordinates[1], lng:g.coordinates[0]}; }).filter(x => x.n));
   let l = [], hong = 0;
-  try { l = await photon(q); const t = q.replace(/^(số\s*)?\d[\w/.-]*\s+/i, ''); if (!l.length && t !== q) l = await photon(t); } catch { hong++; }
-  if (!l.length) try { l = gon((await lay('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=vn&accept-language=vi&viewbox=106.35,11.2,107.05,10.35&bounded=1&q=' + encodeURIComponent(q))).map(x => { const [n, ...p] = x.display_name.split(', '); return {n, p:p.slice(0, 3).join(', '), lat:+x.lat, lng:+x.lon}; })); } catch { hong++; }
+  try { l = await photon(q); if (so && l[0]?.so !== so) { const k = await photon((so.includes('/') ? 'Hẻm ' + so.split('/')[0] + ' ' : '') + duong); if (k.length) l = k; } } catch { hong++; }
+  if (!l.length) try { l = gon((await lay('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=vn&accept-language=vi&viewbox=106.35,11.2,107.05,10.35&bounded=1&q=' + encodeURIComponent(so ? duong : q))).map(x => { const [n, ...p] = x.display_name.split(', '); return {n, p:p.slice(0, 3).join(', '), lat:+x.lat, lng:+x.lon}; })); } catch { hong++; }
+  l.so = so && l[0]?.so !== so ? so : '';
   if (hong === 2) throw new Error('mang');
   NHO.set(q, l); return l;
 }
@@ -1085,7 +1092,7 @@ async function timNoi(e) {
   if ($('dnS').disabled) return; $('dnS').disabled = true; $('dnQ').blur(); $('dnK').innerHTML = '<p>Đang tìm…</p>'; DEM('noi:tim');
   try {
     const l = await timDiaChi(q); timNoi.l = l; timNoi.q = q;
-    $('dnK').innerHTML = l.length ? l.map((x, i) => `<button type="button" data-kq="${i}"><svg class="ico"><use href="#i-pin"/></svg><span><b>${esc(x.n)}</b><small>${esc(x.p)}</small></span></button>`).join('') + '<p>Không đúng chỗ? Bấm “Ghim bản đồ” để tự chọn.</p>'
+    $('dnK').innerHTML = l.length ? (l.so ? `<p>Chưa có đúng số ${esc(l.so)}. Chọn đoạn đường gần bạn, rồi kéo bản đồ tới đúng chỗ.</p>` : '') + l.map((x, i) => `<button type="button" data-kq="${i}"><svg class="ico"><use href="#i-pin"/></svg><span><b>${esc(x.n)}</b><small>${esc(x.p)}</small></span></button>`).join('') + '<p>Không đúng chỗ? Bấm “Ghim bản đồ” để tự chọn.</p>'
       : '<p>Chưa tìm thấy địa chỉ này. Thử chỉ gõ tên đường, hoặc bấm “Ghim bản đồ” để tự chọn.</p>';
   } catch { $('dnK').innerHTML = '<p>Chưa tìm được lúc này. Bạn bấm “Ghim bản đồ” để tự chọn nhé.</p>'; }
   $('dnS').disabled = false;
