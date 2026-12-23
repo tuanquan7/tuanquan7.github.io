@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* Tải lại trang thì về đầu trang chủ; link thẳng tới 1 phòng (#P012) vẫn mở phòng đó */
+if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload') {
+  history.scrollRestoration = 'manual'; try { sessionStorage.removeItem('tq7_mode'); } catch (e) {}
+  if (!/^#(P\d+|danh-gia)$/i.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  addEventListener('load', function () { scrollTo(0, 0); setTimeout(function () { history.scrollRestoration = 'auto'; }, 1500); });
+}</script>
 <title>Tuấn Quận 7 – Phòng trọ và ở ghép</title>
 <meta name="description" content="Tìm phòng trọ, studio, phòng có gác và bạn ở ghép ở Quận 7, Nhà Bè. Lọc theo chỗ làm, ngân sách, cửa sổ, ban công. Không thu phí người thuê.">
 <meta property="og:title" content="Tuấn Quận 7 – Tìm phòng Quận 7, có Tuấn lo">
@@ -301,6 +307,7 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 </main>
 
 <style>
+.gp{align-self:start}.gpn{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:999px;background:var(--sun);color:#3a2a00;font-size:13px}
 .pc{cursor:default}
 .pc .ph{aspect-ratio:4/5}
 .who{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
@@ -481,7 +488,7 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
   <div><span class="lab">Giới tính *</span><div class="chk"><label><input type="radio" name="opGioi" id="opNu" value="nu"><span>Nữ</span></label><label><input type="radio" name="opGioi" id="opNam" value="nam"><span>Nam</span></label></div></div>
   <div><label class="lab" for="opNghe">Nghề *</label><input class="ctl" id="opNghe" maxlength="30" placeholder="vd: sinh viên RMIT, nhân viên văn phòng"></div>
   <div><label class="lab" for="opZalo">Số Zalo *</label><input class="ctl" id="opZalo" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09xx xxx xxx"><p class="hint">Web không hiện số của bạn.</p></div>
-  <label class="tog"><input type="checkbox" id="opDongY"> Mình đồng ý cho hiện tên, giới tính, tuổi, nghề trên phòng này *</label>
+  <label class="tog"><input type="checkbox" id="opDongY"> Mình đồng ý cho hiện tên, giới tính, tuổi, nghề trên phòng này và ở mục Ở ghép *</label>
   <input class="hp" id="opWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="err" id="opErr" role="alert"></div>
   <button class="btn pri" type="submit" id="opSend">Giữ chỗ ở ghép</button>
@@ -783,7 +790,7 @@ function drawFloats() {
 }
 
 function countUp() {
-  const v = {rooms: ROOMS.length, people: PEOPLE.length, roomsOP: ROOMS.filter(r => opOf(r).g.length && !opOf(r).full).length};
+  const v = {rooms: ROOMS.length, people: PEOPLE.length + ROOMS.reduce((a, r) => a + (opOf(r).full ? 0 : opOf(r).g.length), 0), roomsOP: ROOMS.filter(r => opOf(r).g.length && !opOf(r).full).length};
   document.querySelectorAll('[data-count]').forEach(el => {
     const to = v[el.dataset.count] || 0;
     if (reduce) { el.textContent = to; return; }
@@ -1284,6 +1291,24 @@ function meBox() {
   if (!ME) return `<div class="me cta2"><p><b>Tạo hồ sơ của bạn (1 phút)</b> để thấy % hợp nhau và gửi lời ở ghép.</p><button type="button" class="btn pri" data-open="1">Tạo hồ sơ</button></div>`;
   return `<div class="me"><img src="${esc(ME.anh)}" alt=""><p>Hồ sơ của bạn <b>${esc(ME.ma)}</b> · ${esc(ME.ten)}, ${esc(place(ME.noi).n)}, ${esc(vnd(ME.ngan_sach))}/người</p><button type="button" class="btn sec" data-open="1">Sửa</button></div>`;
 }
+// Người đăng ký ở ghép theo phòng: cũng hiện ở mục Ở ghép, kèm phòng họ chọn. Phòng đủ người thì thôi
+function ghepPhong(noi, gi) {
+  const pl = place(noi);
+  return ROOMS.flatMap(r => { const o = opOf(r), min = pl.lat && r.lat != null ? Math.round(km(pl, r) / 20 * 60 + 3) : null;
+    return o.full || (pl.lat && (min == null || min > 20)) || (ME && o.sex && o.sex !== ME.gioi) ? [] : o.g.filter(p => gi === 'any' || p.gioi === gi).map(p => ({r, o, p, min, pl})); })
+    .sort((a, b) => GSORT === 'cheap' ? perOf(a.r, a.o.cap) - perOf(b.r, b.o.cap) : (a.min ?? 0) - (b.min ?? 0));
+}
+function ghepCard({r, o, p, min, pl}, i) {
+  const a = r.anh && r.anh[0] ? cardImg(r.anh[0], 600) : roomArt(140, i % 3);
+  return `<article class="card gp" style="--i:${Math.min(i, 10)}" data-room="${esc(r.ma)}" tabindex="0" aria-label="${esc(p.ten)} tìm người ở ghép phòng ${esc(r.ma)}">
+   <div class="ph"><img loading="lazy" src="${esc(a)}" alt="Ảnh phòng ${esc(r.ma)}"><b class="gpn">Đã chọn phòng · ${o.g.length}/${o.cap} người</b></div>
+   <div class="bd" style="gap:10px">
+    <div class="slot on"><i>${esc(String(p.ten || '?').slice(0, 1).toUpperCase())}</i><span><b>${esc(p.ten)}, ${esc(p.tuoi)}</b>${p.gioi === 'nu' ? 'Nữ' : 'Nam'} · ${esc(p.nghe)}</span></div>
+    <div class="tt">${esc(titleOf(r))}</div>
+    <div class="facts"><span class="ok">Khoảng ${esc(vnd(perOf(r, o.cap)))}/người</span><span>Cả phòng ${esc(vnd(r.gia || 0))}</span>${min != null ? `<span>~${min} phút tới ${esc(ngan(pl.n, 26))}</span>` : ''}</div>
+    <button type="button" class="btn pri" data-op="${esc(r.ma)}">Vào ở cùng ${esc(p.ten)}</button>
+   </div></article>`;
+}
 function ghepView() {
   $('opNote').hidden = true; $('actf').innerHTML = '';
   $('meBox').innerHTML = meBox();
@@ -1292,9 +1317,10 @@ function ghepView() {
     .filter(p => (gi === 'any' || p.gioi === gi) && (noi === 'all' || p.noi === noi) && (!ME || accept(ME, p)))
     .map(p => ({...p, pct: ME ? hop(ME, p) : null}));
   rows.sort(GSORT === 'cheap' ? (a, b) => a.ngan_sach - b.ngan_sach : GSORT === 'new' || !ME ? (a, b) => String(b.ngay_dang).localeCompare(String(a.ngay_dang)) : (a, b) => b.pct - a.pct);
-  $('count').textContent = `Người tìm bạn ở ghép · ${rows.length}`;
+  const gp = ghepPhong(noi, gi);
+  $('count').textContent = `Người tìm bạn ở ghép · ${rows.length + gp.length}`;
   $('list').className = 'grid';
-  $('list').innerHTML = rows.length ? rows.map(personCard).join('') : `<div class="empty">Chưa có ai hợp bộ lọc này. Đăng hồ sơ của bạn để người khác tìm thấy bạn.</div>`;
+  $('list').innerHTML = rows.length + gp.length ? gp.map(ghepCard).join('') + rows.map((p, i) => personCard(p, i + gp.length)).join('') : `<div class="empty">Chưa có ai hợp bộ lọc này. Đăng hồ sơ của bạn để người khác tìm thấy bạn.</div>`;
   window.__rows = rows.map(p => ({'Mã':p.ma, 'Tên':p.ten, 'Tuổi':p.tuoi, 'Làm/học':place(p.noi).n, 'Ngân sách/người':p.ngan_sach, 'Hợp %':p.pct ?? '', 'Lời nhắn':p.loi || ''}));
 }
 function personCard(p, i) {
