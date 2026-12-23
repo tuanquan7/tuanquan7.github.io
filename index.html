@@ -1363,6 +1363,8 @@ $('pAnh').addEventListener('change', async e => {
   try { photo = await shrink(f); $('pPrev').src = photo; } catch { $('pErr').textContent = 'Không đọc được ảnh này, chọn ảnh khác nhé'; }
 });
 addEventListener('hashchange', route);
+// Bấm logo: về trang chủ và lên đầu trang, kể cả khi đang ở trang chủ
+document.querySelector('.logo').addEventListener('click', () => scrollTo({top:0, behavior:ROUTE === 'phong' && !reduce ? 'smooth' : 'auto'}));
 
 document.body.addEventListener('click', e => {
   const t = e.target.closest('[data-bao],[data-chia],[data-op],[data-clr],[data-bo],[data-kgx],[data-xoa],[data-het],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
