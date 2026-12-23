@@ -114,6 +114,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   <a href="#ban-do" data-r="ban-do"><svg class="ico"><use href="#i-map"/></svg>Bản đồ</a>
   <a href="#o-ghep" data-r="o-ghep"><svg class="ico"><use href="#i-users"/></svg>Ở ghép</a>
   <a href="#da-luu" data-r="da-luu"><svg class="ico"><use href="#i-heart"/></svg>Đã lưu</a>
+  <a href="#" data-zl="1" aria-haspopup="dialog"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
  </nav>
  <button class="cta" type="button" data-open="1"><svg class="ico"><use href="#i-plus"/></svg>Đăng hồ sơ ở ghép</button>
  <a class="round dl" href="#da-luu" data-r="da-luu" aria-label="Phòng đã lưu"><svg class="ico"><use href="#i-heart"/></svg></a>
@@ -310,6 +311,7 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 .nt{display:flex;align-items:center;gap:11px;min-height:52px;padding:10px 13px;border-radius:14px;background:var(--bg2);color:inherit;text-decoration:none;font-size:14px}.nt .ico{flex:none;color:var(--gd)}.nt b{display:block;font-size:15px}.nt u{font-weight:700;white-space:nowrap}
 .them{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;padding:24px;border:2px dashed var(--gd);border-radius:20px;background:var(--bg2);color:var(--ink);font:inherit;text-align:center;cursor:pointer}.them:hover{background:var(--lime)}.them i{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--gd);color:var(--gdi);font:400 44px/1 system-ui,sans-serif;padding-bottom:5px}.them b{font-size:18px}.them span{font-size:14px;color:var(--mute);max-width:230px}
 @media(max-width:860px){.them{min-height:210px}}
+.zl{padding:16px;display:grid;gap:10px}.zl a{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border-radius:18px;background:var(--gd);color:var(--gdi);text-decoration:none;font-size:14px}.zl a:first-child{background:var(--sun);color:#3a2a00}.zl i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22)}.zl b{display:block;font-size:17px}
 .gp{align-self:start}.gpn{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:999px;background:var(--sun);color:#3a2a00;font-size:13px}
 .pc{cursor:default}
 .pc .ph{aspect-ratio:4/5}
@@ -410,6 +412,12 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
 .hp{position:absolute;left:-5000px}
 </style>
 <dialog id="dRoom" aria-labelledby="dRoomT"><div class="dh"><h3 id="dRoomT">Chi tiết phòng</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div><div id="dRoomB"></div></dialog>
+
+<dialog id="dZalo" aria-labelledby="zlT">
+ <div class="dh"><h3 id="zlT">Zalo của Tuấn Quận 7</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
+ <div class="zl"><a id="zlN" target="_blank" rel="noopener"><i><svg class="ico"><use href="#i-users"/></svg></i><span><b>Vào nhóm hàng</b>Xem phòng trống mới đăng mỗi ngày</span></a>
+  <a class="zalo" href="#" data-msg="Chào Tuấn, mình muốn giữ phòng"><i><svg class="ico"><use href="#i-chat"/></svg></i><span><b>Liên hệ giữ phòng</b>Nhắn riêng Zalo của Tuấn</span></a></div>
+</dialog>
 
 <dialog id="dNoi" aria-labelledby="dnT">
  <div class="dh"><h3 id="dnT">Bạn làm, học ở đâu?</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
@@ -562,7 +570,7 @@ footer b{letter-spacing:.05em}
  <a href="#ban-do" data-r="ban-do"><svg class="ico"><use href="#i-map"/></svg>Bản đồ</a>
  <button type="button" data-open="1" aria-label="Đăng hồ sơ ở ghép"><span class="fab"><svg class="ico"><use href="#i-plus"/></svg></span>Đăng</button>
  <a href="#o-ghep" data-r="o-ghep"><svg class="ico"><use href="#i-users"/></svg>Ở ghép</a>
- <a href="#" class="zalo" data-msg="Chào Tuấn, mình cần tìm phòng"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
+ <a href="#" data-zl="1" aria-haspopup="dialog"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
 </nav>
 <footer><div class="wrap"><span>Phòng trọ và ở ghép khu Quận 7 · Cập nhật hằng ngày qua Zalo<br><small style="opacity:.75">Web chỉ đếm lượt xem ẩn danh, không lưu thông tin cá nhân của người xem.</small><br><a href="#danh-gia">Từng thuê phòng qua Tuấn? Viết đánh giá</a></span><span id="dem" hidden></span><b>DEVELOPED BY TUANQUAN7</b></div></footer>
 <div class="toast" id="toast" role="status" popover="manual"></div>
@@ -573,6 +581,7 @@ footer b{letter-spacing:.05em}
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbzjxCCT2FNbCcmKgi0tfqZ4QeZHMfJBqLtsqCPsRiGI-xwy5gEQpVGBUALSk1RN9zy-vg/exec',   // link Web app của Google Apps Script (…/exec)
   ZALO: '0916176368',      // số Zalo của bạn, vd 0901234567
+  NHOM: 'https://zalo.me/g/l7y8ez7glvwsdynwe5js', // link nhóm Zalo đăng phòng
 };
 // ====================================================
 
@@ -1472,6 +1481,7 @@ $('sortSeg').addEventListener('click', e => { const b = e.target.closest('[data-
 $('btNs').addEventListener('input', e => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); e.target.value = isNaN(n) ? '' : n.toLocaleString('vi-VN'); });
 veThang();
 $('thangD').addEventListener('change', e => { const k = e.target.dataset.kg; if (!KG.delete(k)) { KG.add(k); DEM('loc:gia' + k.slice(1)); } locGia(); $('thangD').querySelector(`[data-kg=${k}]`).focus(); });
+$('zlN').href = CONFIG.NHOM; $('zlN').addEventListener('click', () => DEM('zalo'));
 $('noiBtn').addEventListener('click', moNoi);
 $('dnF').addEventListener('submit', timNoi);
 $('dnQ').addEventListener('input', () => { $('dnK').innerHTML = ''; veDnD(); });
@@ -1512,7 +1522,7 @@ addEventListener('hashchange', route);
 document.querySelector('.logo').addEventListener('click', () => scrollTo({top:0, behavior:ROUTE === 'phong' && !reduce ? 'smooth' : 'auto'}));
 
 document.body.addEventListener('click', e => {
-  const t = e.target.closest('[data-bao],[data-chia],[data-op],[data-clr],[data-bo],[data-kgx],[data-xoa],[data-het],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
+  const t = e.target.closest('[data-zl],[data-bao],[data-chia],[data-op],[data-clr],[data-bo],[data-kgx],[data-xoa],[data-het],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
   if (!t) return;
   if (t.dataset.bao) openBao();
   else if (t.dataset.chia) chiaSe(t.dataset.chia);
@@ -1530,6 +1540,7 @@ document.body.addEventListener('click', e => {
   else if (t.dataset.goroom) { e.preventDefault(); openRoom(t.dataset.goroom); }
   else if (t.dataset.mode) setMode(t.dataset.mode);
   else if (t.hasAttribute('data-retry')) load();
+  else if (t.dataset.zl) { e.preventDefault(); $('dZalo').showModal(); }
   else if (t.classList.contains('zalo')) openZalo(t.dataset.msg, e);
   else if (t.dataset.room) openRoom(t.dataset.room);
 });
