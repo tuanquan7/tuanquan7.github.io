@@ -257,7 +257,7 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .card:hover .ph img{transform:scale(1.06)}
-.tags{position:absolute;left:8px;top:8px;display:flex;gap:5px;flex-wrap:wrap}
+.tags{position:absolute;left:8px;right:48px;top:8px;display:flex;gap:5px;flex-wrap:wrap}
 .tags b{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--card);color:var(--limeInk);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .tags b.n{background:var(--sun);color:#3a2a00}
 .tags b.g{background:#ee5d8a;color:#fff}
@@ -412,6 +412,39 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
 .hp{position:absolute;left:-5000px}
 </style>
 <dialog id="dRoom" aria-labelledby="dRoomT"><div class="dh"><h3 id="dRoomT">Chi tiết phòng</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div><div id="dRoomB"></div></dialog>
+
+<style>
+.tm{font-size:13px;color:var(--mute);line-height:1.35}.tm b{color:var(--ink)}
+.chs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:2px}.chs .dist{margin:0;justify-self:auto}
+.tr{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg2);color:var(--ink);white-space:nowrap}.tr.ngay{background:#1f6b43;color:#fff}.tr.tu,.tr.sap{background:#fff0c2;color:#6b4700}.tr.coc{background:#f3dcd6;color:#8c2f1c}.tr.kt{background:none;padding:3px 0;color:var(--g)}
+.dxm{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:999px}
+.db .tm{font-size:15px}.db .chs .tr{font-size:13px;padding:5px 11px}.db .chs .kt{padding:5px 0}
+.tgt h4{margin:4px 0 8px;font-size:16px}.tgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tgl button{display:block;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.tgl img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.tgl span{display:grid;gap:2px;padding:8px 10px 10px}.tgl b{color:var(--price);font-size:16px}.tgl small{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tgl em{font-style:normal;font-size:12px;color:var(--mute)}
+.gal img{cursor:zoom-in}
+#dAnh{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;background:#000;color:#fff;overflow:hidden}#dAnh[open]{animation:none}
+#anhL{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;outline:none}#anhL.zo{overflow:hidden;touch-action:none}
+#anhL>div{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}#anhL img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform-origin:0 0;cursor:zoom-in}#anhL.zo img{cursor:grab}
+#dAnh .x,#dAnh .ga{position:absolute;z-index:2;background:rgba(255,255,255,.92);color:#163f29}#dAnh .x{right:12px;top:calc(12px + env(safe-area-inset-top))}
+#dAnh .ga{top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}#dAnh .ga.l{left:12px}#dAnh .ga.r{right:12px}#dAnh .ga[hidden]{display:none}#dAnh .ga.l svg{transform:translateY(0) rotate(180deg)}
+#anhN,#anhG{position:absolute;z-index:2;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:rgba(0,0,0,.6);font-size:14px;font-weight:700;pointer-events:none;white-space:nowrap}#anhN{top:calc(20px + env(safe-area-inset-top))}#anhG{bottom:calc(24px + env(safe-area-inset-bottom));transition:opacity .4s}#anhG.off{opacity:0}
+@media(max-width:860px){#dAnh .ga{display:none}}
+.hen{padding:16px;display:grid;gap:16px}.hen .chk{gap:8px}.hen .chk span{min-height:44px}.hen pre{margin:0;padding:12px 14px;border-radius:14px;background:var(--bg2);font:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.hen .btn{width:100%}.hen .nho{border:0;background:none;color:var(--g);font:inherit;font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer}
+.hen ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.luh{grid-column:1/-1;display:grid;gap:14px}.luh .seg{justify-self:start}.luh .seg button{min-height:40px}
+.ss{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px 0 14px}.ss .hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:0 14px 10px}.ss h3{margin:0;font-size:17px}.ss .btn{min-height:44px}
+.ssc{overflow-x:auto}.ss table{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}.ss th,.ss td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top;min-width:128px}.ss th:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:92px;width:92px;color:var(--mute);font-weight:600;font-size:13px}.ss tbody tr:first-child>*{border-top:0}
+.ss td img{width:112px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}.ss td button{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.ss td.hon{font-weight:800;color:var(--g)}
+</style>
+<dialog id="dAnh" aria-label="Xem ảnh lớn"><div id="anhL" tabindex="0"></div><span id="anhN"></span><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button><button type="button" class="ga l" id="anhT" aria-label="Ảnh trước"><svg class="ico"><use href="#i-arrow"/></svg></button><button type="button" class="ga r" id="anhS" aria-label="Ảnh sau"><svg class="ico"><use href="#i-arrow"/></svg></button><span id="anhG">Chạm 2 lần để phóng to</span></dialog>
+
+<dialog id="dHen" aria-labelledby="henT"><div class="dh"><h3 id="henT">Hẹn xem phòng</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
+ <form class="hen" id="henF"><div><span class="lab">Ngày xem</span><div class="chk" id="henN"></div></div><div><span class="lab">Giờ xem</span><div class="chk" id="henG"></div></div>
+  <div><span class="lab">Mấy người ở</span><div class="chk"><label><input type="radio" name="henS" value="1" checked><span>1 người</span></label><label><input type="radio" name="henS" value="2"><span>2 người</span></label><label><input type="radio" name="henS" value="3"><span>3 người</span></label><label><input type="radio" name="henS" value="4 trở lên"><span>4 trở lên</span></label></div></div>
+  <div><span class="lab">Tin gửi Tuấn</span><pre id="henP"></pre></div>
+  <button class="btn pri" type="submit">Chép tin để gửi Zalo</button><button type="button" class="nho" id="henH">Chỉ muốn hỏi, chưa hẹn</button></form>
+ <div class="hen" id="henX" hidden tabindex="-1"><b style="font-size:18px" id="henC"></b><pre id="henP2"></pre><ol><li>Bấm “Mở Zalo” ở dưới</li><li>Nhấn giữ ô nhắn tin, chọn Dán</li><li>Bấm gửi, Tuấn sẽ xác nhận giờ với bạn</li></ol><a class="btn pri" id="henZ" target="_blank" rel="noopener">Mở Zalo</a><button type="button" class="nho" id="henL">Quay lại sửa</button></div>
+</dialog>
 
 <dialog id="dZalo" aria-labelledby="zlT">
  <div class="dh"><h3 id="zlT">Zalo của Tuấn Quận 7</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
@@ -713,6 +746,7 @@ let BUDGET = 0, BMIN = 0; // giá tối đa, tối thiểu; 0 = không giới h�
 let ME = store.get('me', null);
 let FAVS = new Set(store.get('favs', []));
 let SENT = new Set(store.get('sent', []));
+let LUU = 'luu', GUI = []; // LUU: đang xem mục đã lưu hay đã xem; GUI: các mã phòng bạn bè gửi qua link #chon=P001,P002
 
 // ---------- Phí, nhãn ----------
 function fees(r) {
@@ -775,16 +809,52 @@ function openOP(ma) {
   $('dOP').showModal();
 }
 const totalOf = r => (r.gia || 0) + fees(r).sum;
+// Phòng còn hay hết: lấy theo trang admin, admin chưa chọn thì đọc chữ "trống …" trong mô tả; không thấy gì thì không ghi, không đoán
+const dauNgay = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d; };
+function trongOf(r) {
+  const tu = d => d <= dauNgay(Date.now()) ? {k:'ngay', t:'Trống ngay'} : {k:'tu', d, t:`Trống từ ${d.getDate()}/${d.getMonth() + 1}`}, sap = {k:'sap', t:'Sắp trống'};
+  if (r.tinh_trang === 'coc') return {k:'coc', t:'Đang giữ cọc'};
+  if (r.tinh_trang === 'trong') return {k:'ngay', t:'Trống ngay'};
+  if (r.trong_tu && !isNaN(new Date(r.trong_tu))) return tu(dauNgay(r.trong_tu));
+  if (r.tinh_trang === 'sap') return sap;
+  const goc = dauNgay(r.ngay_dang || Date.now());
+  const ngay = (n, th, nam) => { n = +n; th = +th; if (!(n >= 1 && n <= 31 && th >= 1 && th <= 12)) return null; return new Date(+nam || goc.getFullYear() + (th < goc.getMonth() - 4 ? 1 : 0), th - 1, n); };
+  const luc = (moc, th) => { th = +th || goc.getMonth() + 1; const d = ngay(1, th); if (!d) return null; return moc === 'cuối' ? new Date(d.getFullYear(), th, 0) : moc === 'giữa' ? new Date(d.getFullYear(), th - 1, 15) : d; };
+  for (const chu of [r.mo_ta, r.tieu_de]) {
+    const s = String(chu || '').normalize('NFC').toLowerCase(), ds = []; let coSap = false;
+    for (const m of s.matchAll(/trống/g)) {
+      const sau = s.slice(m.index + 5, m.index + 40), truoc = s.slice(Math.max(0, m.index - 24), m.index); let x;
+      if ((x = sau.match(/^[\s:]*(?:từ\s*)?(?:ngày\s*)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?!\d)/) || truoc.match(/(?:^|[^\d\/])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*$/)) && (x = ngay(x[1], x[2], x[3]))) ds.push(x);
+      else if ((x = sau.match(/^\s*(?:vào\s*)?(cuối|đầu|giữa) tháng(?:\s*(\d{1,2}))?/) || truoc.match(/(cuối|đầu|giữa) tháng(?:\s*(\d{1,2}))?\s*$/)) && (x = luc(x[1], x[2]))) ds.push(x);
+      else if (/sắp\s*$/.test(truoc)) coSap = true;
+      else return {k:'ngay', t:'Trống ngay'};
+    }
+    if (ds.length) return tu(ds.sort((a, b) => a - b)[0]);
+    if (coSap) return sap;
+    if (/(vào|vô) ở (liền|ngay)|dọn vào (liền|ngay)/.test(s)) return {k:'ngay', t:'Trống ngay'};
+  }
+  return r.kiem_luc && Date.now() - new Date(r.kiem_luc) < 7 * 864e5 ? {k:'ngay', t:'Trống ngay'} : {k:'', t:''}; // vừa hỏi chủ còn trống
+}
+// Diện tích: ô riêng trong admin, chưa có thì đọc số m² trong mô tả
+function dtOf(r) {
+  if (r.dien_tich > 0) return Number(r.dien_tich).toLocaleString('vi-VN') + 'm²';
+  const l = [...((r.mo_ta || '') + ' ' + (r.tieu_de || '')).matchAll(/(\d{2,3})(?:[.,]\d+)?\s*m(?:2|²)(?![\wÀ-ỹ])/gi)].map(m => +m[1]).filter(n => n >= 8 && n <= 300).sort((a, b) => a - b);
+  return !l.length ? '' : l[0] === l.at(-1) ? l[0] + 'm²' : `${l[0]}–${l.at(-1)}m²`;
+}
+const kiemOf = r => { const n = r.kiem_luc ? Math.round((dauNgay(Date.now()) - dauNgay(r.kiem_luc)) / 864e5) : 99; return n <= 0 ? 'Kiểm tra hôm nay' : n === 1 ? 'Kiểm tra hôm qua' : n <= 7 ? `Kiểm tra ${n} ngày trước` : ''; };
+const phiOf = r => fees(r).parts.length ? `Cả phí khoảng <b>${esc(vnd(totalOf(r)))}</b>` : 'Phí điện nước hỏi Zalo';
+const dongPhu = r => `<div class="tm">${phiOf(r)}${dtOf(r) ? ' · ' + dtOf(r) : ''}</div>`;
+const chipTrong = r => { const x = trongOf(r); return x.t ? `<span class="tr ${x.k}">${x.t}</span>` : ''; };
 const isNew = r => Date.now() - new Date(r.ngay_dang).getTime() < 3 * 864e5;
 function tagsOf(r) {
   const f = fold(r.mo_ta + ' ' + (r.tieu_de || '')), n = fold(r.nhan);
   // nhãn 'gac', 'studio' do Tuấn Quận 7 gắn sau khi xem ảnh; chưa gắn thì đoán từ mô tả
-  return {gac: r.nhan ? /gac/.test(n) : /gac/.test(f), studio: r.nhan ? /studio/.test(n) : /studio/.test(f), full:/full|noi that/.test(f), ml:/may lanh|dieu hoa/.test(f),
+  return {trong: trongOf(r).k === 'ngay', gac: r.nhan ? /gac/.test(n) : /gac/.test(f), studio: r.nhan ? /studio/.test(n) : /studio/.test(f), full:/full|noi that/.test(f), ml:/may lanh|dieu hoa/.test(f),
     cuaso: /cuaso/.test(n) || /cua so/.test(f.replace(/khong cua so/g, '')), bancong: /bancong/.test(n) || /ban cong|bancol|balcony/.test(f)};
 }
 
 // ---------- Bộ lọc ----------
-const CATS = [{id:'gac', n:'Có gác'}, {id:'studio', n:'Studio'}, {id:'cuaso', n:'Cửa sổ'}, {id:'bancong', n:'Ban công'}, {id:'new', n:'Mới đăng'}];
+const CATS = [{id:'trong', n:'Trống ngay'}, {id:'gac', n:'Có gác'}, {id:'studio', n:'Studio'}, {id:'cuaso', n:'Cửa sổ'}, {id:'bancong', n:'Ban công'}, {id:'new', n:'Mới đăng'}];
 const oTim = () => ROUTE === 'phong' || ROUTE === 'ban-do';
 function drawChrome() { $('cats').innerHTML = CATS.map(c => `<label><input type="checkbox" data-loc="${c.id}" ${LOC.has(c.id) ? 'checked' : ''}><span>${esc(c.n)}</span></label>`).join(''); syncSeg(); }
 // Số bộ lọc đang bật hiện trên nút, để thu gọn mà vẫn biết đang lọc gì
@@ -817,7 +887,8 @@ function roomRows() {
   const pl = place($('place').value);
   const useT = $('total').checked, q = fold($('q').value.trim());
   let rows = ROOMS.map(r => { const d = pl.lat && r.lat != null ? km(pl, r) : null; return {...r, f:fees(r), total:totalOf(r), t:tagsOf(r), d, min: d == null ? null : Math.round(d / 20 * 60 + 3)}; });
-  if (ROUTE === 'da-luu') rows = rows.filter(r => FAVS.has(r.ma));
+  if (ROUTE === 'chon') rows = rows.filter(r => GUI.includes(r.ma));
+  else if (ROUTE === 'da-luu') rows = rows.filter(r => (LUU === 'xem' ? DX : FAVS).has(r.ma));
   else {
     if (BUDGET || BMIN) rows = rows.filter(r => { const g = useT ? r.total : r.gia; return g >= BMIN && (!BUDGET || g <= BUDGET); });
     LOC.forEach(k => { rows = rows.filter(k === 'new' ? isNew : r => r.t[k]); });
@@ -826,6 +897,8 @@ function roomRows() {
   rows.sort(SORT === 'cheap' ? (a, b) => useT ? a.total - b.total : a.gia - b.gia : SORT === 'new' ? (a, b) => String(b.ngay_dang).localeCompare(String(a.ngay_dang))
     : (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) || a.total - b.total);
   if (ROUTE === 'phong' && SORT === 'near') rows.sort((a, b) => (b.ghim ? 1 : 0) - (a.ghim ? 1 : 0)); // phòng admin ghim lên đầu
+  rows.sort((a, b) => (a.tinh_trang === 'coc') - (b.tinh_trang === 'coc')); // phòng đang giữ cọc xuống cuối
+  if (ROUTE === 'da-luu' && LUU === 'xem') { const l = [...DX]; rows.sort((a, b) => l.indexOf(b.ma) - l.indexOf(a.ma)); } // mới xem lên đầu
   // tìm người ở ghép: phòng đã có người và còn chỗ lên đầu, phòng đủ người xuống cuối
   if (oTim() && MODE === 'ghep') { const h = r => { const o = opOf(r); return o.full ? 2 : o.g.length ? 0 : 1; }; rows.sort((a, b) => h(a) - h(b)); }
   return {rows, pl};
@@ -1170,18 +1243,36 @@ function roomsView() {
   }
   const {rows, pl} = roomRows(); soLoc(rows.length);
   if (ROUTE === 'ban-do') return void veMap(rows, pl);
-  const title = ROUTE === 'da-luu' ? 'Phòng đã lưu' : !LOC.size ? 'Phòng đang cho thuê' : LOC.size === 1 ? tenLoc()[0] : 'Phòng phù hợp';
+  const title = ROUTE === 'chon' ? 'Phòng bạn bè gửi cho bạn' : ROUTE === 'da-luu' ? (LUU === 'xem' ? 'Phòng đã xem' : 'Phòng đã lưu') : !LOC.size ? 'Phòng đang cho thuê' : LOC.size === 1 ? tenLoc()[0] : 'Phòng phù hợp';
   const x = '<svg class="ico"><use href="#i-x"/></svg>';
   const bo = (a, t) => `<button type="button" ${a} aria-label="Bỏ ${esc(t)}">${esc(t)} ${x}</button>`, q = $('q').value.trim();
-  const dang = ROUTE === 'da-luu' ? [] : [...(BMIN || BUDGET ? [bo('data-clr="b"', $('giaL').textContent)] : []), ...(q ? [bo('data-clr="q"', q)] : []), ...[...LOC].map(k => bo(`data-bo="${k}"`, CATS.find(c => c.id === k).n)), ...(MODE === 'ghep' ? [bo('data-mode="mot"', 'Tìm người ở ghép')] : [])];
+  const dang = ROUTE === 'da-luu' || ROUTE === 'chon' ? [] : [...(BMIN || BUDGET ? [bo('data-clr="b"', $('giaL').textContent)] : []), ...(q ? [bo('data-clr="q"', q)] : []), ...[...LOC].map(k => bo(`data-bo="${k}"`, CATS.find(c => c.id === k).n)), ...(MODE === 'ghep' ? [bo('data-mode="mot"', 'Tìm người ở ghép')] : [])];
   $('actf').innerHTML = dang.join('') + (dang.length > 1 ? '<button type="button" class="het" data-xoa="1">Bỏ hết</button>' : '');
   $('count').textContent = `${title} · ${rows.length}`;
   $('list').className = 'grid rooms';
-  $('list').innerHTML = rows.length ? rows.map((r, i) => roomCard(r, pl, i) + (ROUTE === 'phong' && i === Math.min(7, rows.length - 1) ? baoBox() : '')).join('')
-    : `<div class="empty">${ROUTE === 'da-luu' ? 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.' : LOC.size > 1 ? `Chưa có phòng nào đủ cả: <b>${esc(tenLoc().join(' + '))}</b>.<br>Bấm vào một mục ở trên để bỏ bớt, hoặc nhắn Zalo để được tìm giúp.` : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc bỏ bớt bộ lọc, hoặc nhắn Zalo để được tìm giúp.'}</div>` + (ROUTE === 'phong' ? baoBox() : '');
+  $('list').innerHTML = dauLuu(rows, pl) + (rows.length ? rows.map((r, i) => roomCard(r, pl, i) + (ROUTE === 'phong' && i === Math.min(7, rows.length - 1) ? baoBox() : '')).join('')
+    : `<div class="empty">${ROUTE === 'chon' ? 'Các phòng trong link này không còn trên web.' : ROUTE === 'da-luu' ? (LUU === 'xem' ? 'Bạn chưa mở phòng nào trên máy này.' : 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.') : LOC.size > 1 ? `Chưa có phòng nào đủ cả: <b>${esc(tenLoc().join(' + '))}</b>.<br>Bấm vào một mục ở trên để bỏ bớt, hoặc nhắn Zalo để được tìm giúp.` : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc bỏ bớt bộ lọc, hoặc nhắn Zalo để được tìm giúp.'}</div>` + (ROUTE === 'phong' ? baoBox() : ''));
   window.__rows = rows.map(r => ({'Mã':r.ma, 'Giá':r.gia, 'Tổng/tháng':r.total, 'Địa chỉ':r.dia_chi, 'Phút đi xe':r.min ?? '', 'Mô tả':r.mo_ta || ''}));
 }
 
+// Đầu mục Đã lưu: chọn đã lưu hay đã xem, bảng so sánh và nút gửi bạn bè
+function dauLuu(rows, pl) {
+  if (ROUTE !== 'da-luu' && ROUTE !== 'chon') return '';
+  const con = s => ROOMS.filter(r => s.has(r.ma)).length;
+  const chon = ROUTE === 'chon' ? '' : `<div class="seg" role="group" aria-label="Danh sách"><button type="button" data-luu="luu" aria-pressed="${LUU === 'luu'}">Đã lưu ${con(FAVS)}</button><button type="button" data-luu="xem" aria-pressed="${LUU === 'xem'}">Đã xem ${con(DX)}</button></div>`;
+  if (LUU === 'xem' && ROUTE === 'da-luu' || !rows.length) return chon && `<div class="luh">${chon}</div>`;
+  const ds = rows.slice(0, 10), nho = f => { const v = ds.map(f).filter(x => x != null); return v.length > 1 ? Math.min(...v) : null; }, g = nho(r => r.gia), t = nho(r => r.f.parts.length ? r.total : null), p = nho(r => r.min);
+  const hang = (ten, f) => `<tr><th scope="row">${ten}</th>${ds.map(f).join('')}</tr>`, o = (chu, hon) => `<td${hon ? ' class="hon"' : ''}>${chu || '<span style="color:var(--mute)">chưa rõ</span>'}</td>`;
+  const bang = ds.length < 2 ? '' : `<div class="ssc" tabindex="0" role="region" aria-label="Bảng so sánh phòng"><table><tbody>${hang('Phòng', r => `<td><button type="button" data-goroom="${esc(r.ma)}"><img loading="lazy" src="${esc(r.anh?.[0] ? cardImg(r.anh[0], 300) : roomArt(140, 0))}" alt=""><b>${esc(r.ma)}</b><br>${esc(ngan(titleOf(r), 46))}</button></td>`)}${hang('Giá thuê', r => o(esc(vnd(r.gia || 0)), r.gia === g))}${hang('Cả phí', r => o(r.f.parts.length ? '~' + esc(vnd(r.total)) : '', r.f.parts.length && r.total === t))}${hang('Diện tích', r => o(dtOf(r)))}${hang('Còn trống', r => o(trongOf(r).t))}${pl.lat ? hang('Đi xe', r => o(r.min != null ? `~${r.min} phút tới ${esc(ngan(pl.n, 22))}` : '', r.min != null && r.min === p)) : ''}${hang('Khu', r => o(esc(area(r.dia_chi))))}</tbody></table></div>`;
+  return `<div class="luh">${chon}<section class="ss"><div class="hd"><h3>${ds.length > 1 ? 'So sánh ' + ds.length + ' phòng' : 'Rủ bạn cùng chọn'}</h3><button type="button" class="btn sec" data-gui="${ds.map(r => esc(r.ma)).join(',')}"><svg class="ico"><use href="#i-share"/></svg>Gửi bạn cùng chọn</button></div>${bang}</section></div>`;
+}
+async function guiDs(mas) {
+  const ds = mas.split(',').map(m => ROOMS.find(r => r.ma === m)).filter(Boolean), url = location.origin + location.pathname + '?n=chia-se#chon=' + ds.map(r => r.ma).join(',');
+  const text = 'Mình đang chọn ' + ds.length + ' phòng này, bạn xem giúp nhé:\n' + ds.map(r => `${r.ma}: ${titleOf(r)}`).join('\n');
+  DEM('chia:ds');
+  if (navigator.share) { try { await navigator.share({title:'Phòng mình đang chọn', text, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('Đã chép danh sách, dán vào Zalo gửi bạn nhé'); } catch { prompt('Chép link này để gửi:', url); }
+}
 const baoBox = () => '<div class="bao"><svg class="ico"><use href="#i-bell"/></svg><p><b>Chưa thấy phòng ưng ý?</b>Ghi yêu cầu, có phòng hợp Tuấn nhắn Zalo cho bạn.</p><button type="button" class="btn pri" data-bao="1">Báo tôi khi có phòng</button></div>';
 function openBao() {
   $('btErr').textContent = ''; $('btForm').hidden = false; $('btOk').hidden = true; saiO();
@@ -1220,13 +1311,14 @@ function roomCard(r, pl, i) {
    <div class="ph"><img loading="lazy" src="${esc(cardImg(pics[0], 640))}" alt="">
     <div class="tags">${opBadge(r)}${r.ghim ? '<b class="n">Nổi bật</b>' : isNew(r) ? '<b class="n">Mới</b>' : ''}</div>
     <button class="fav" type="button" data-fav="${esc(r.ma)}" aria-pressed="${FAVS.has(r.ma)}" aria-label="Lưu phòng ${esc(r.ma)}"><svg class="ico"><use href="#i-heart"/></svg></button>
-    ${pics.length > 1 ? `<span class="cnt">${pics.length} ảnh</span>` : ''}</div>
+    ${DX.has(r.ma) ? '<span class="dxm">Đã xem</span>' : ''}${pics.length > 1 ? `<span class="cnt">${pics.length} ảnh</span>` : ''}</div>
    <div class="bd">
     <div class="tt">${esc(titleOf(r))}</div>
-    <div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng${!$('total').checked ? '' : r.f.parts.length ? ' · tổng ~' + esc(vnd(r.total)) : ' · phí liên hệ hỏi'}</small></div>
+    <div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div>
+    ${dongPhu(r)}
     <div class="loc"><svg class="ico"><use href="#i-pin"/></svg>${esc(area(r.dia_chi))} · ${esc(ago(r.ngay_dang))}</div>
     ${MODE === 'ghep' ? `<span class="dist per">Ở ghép ~${esc(vnd(perOf(r, opOf(r).cap)))}/người</span>` : ''}
-    ${r.min != null ? `<span class="dist">~${r.min} phút tới ${esc(ngan(pl.n, 30))}</span>` : ''}
+    <div class="chs">${chipTrong(r)}${r.min != null ? `<span class="dist">~${r.min} phút tới ${esc(ngan(pl.n, 30))}</span>` : ''}</div>
    </div></article>`;
 }
 
@@ -1236,7 +1328,7 @@ function openRoom(ma) {
   const seg = [{k:'gia', l:'Tiền phòng', v:r.gia || 0}, ...f.parts];
   $('dRoomT').textContent = titleOf(r);
   const many = pics.length > 1, op = opOf(r);
-  $('dRoomB').innerHTML = `<div class="gw"><div class="gal" id="gal">${pics.map((u, i) => `<img src="${esc(u)}" alt="Ảnh ${i + 1} phòng ${esc(r.ma)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+  $('dRoomB').innerHTML = `<div class="gw"><div class="gal" id="gal">${pics.map((u, i) => `<img src="${esc(u)}" alt="Ảnh ${i + 1} phòng ${esc(r.ma)}" data-lon="${i}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
    ${many ? `<span class="gc" id="gc">1/${pics.length} ảnh</span>
    <button type="button" class="ga l" id="gaL" aria-label="Ảnh trước" hidden><svg class="ico"><use href="#i-arrow"/></svg></button>
    <button type="button" class="ga r" id="gaR" aria-label="Ảnh sau"><svg class="ico"><use href="#i-arrow"/></svg></button>
@@ -1244,6 +1336,8 @@ function openRoom(ma) {
    <span class="gh" id="gh">Lướt xem thêm ${pics.length - 1} ảnh →</span>` : ''}</div>
    <div class="db">
     <div class="prs"><div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div><button type="button" class="chia" data-chia="${esc(r.ma)}"><svg class="ico"><use href="#i-share"/></svg>Chia sẻ</button></div>
+    ${dongPhu(r).replace('</b>', '</b> mỗi tháng')}
+    ${chipTrong(r) || kiemOf(r) ? `<div class="chs">${chipTrong(r)}${kiemOf(r) ? `<span class="tr kt">✓ ${kiemOf(r)}</span>` : ''}</div>` : ''}
     <div style="font-weight:600">${esc(r.dia_chi)}</div>
     <div class="loc"><svg class="ico"><use href="#i-pin"/></svg>Đăng ${esc(ago(r.ngay_dang))} · Mã ${esc(r.ma)}</div>
     ${MODE === 'ghep' ? opBlock(r) : ''}
@@ -1256,10 +1350,13 @@ function openRoom(ma) {
     ${r.lat != null ? `<button type="button" class="btn sec" data-map="${esc(r.ma)}">Xem khu vực trên bản đồ</button>` : ''}
     ${r.tiktok ? `<a class="btn sec" href="${esc(r.tiktok)}" target="_blank" rel="noopener">Xem video TikTok</a>` : ''}
     ${MODE === 'ghep' ? '' : opBlock(r)}
+    ${tuongTu(r)}
    </div>
-   <div class="sb${MODE === 'ghep' ? ' rev' : ''}"><a class="btn pri zalo" href="#" data-msg="Chào Tuấn, mình hỏi phòng ${esc(r.ma)}">Nhắn Zalo<small>giữ phòng, hẹn xem</small></a>
+   <div class="sb${MODE === 'ghep' ? ' rev' : ''}"><button type="button" class="btn pri" data-hen="${esc(r.ma)}">Hẹn xem phòng<small>soạn sẵn tin Zalo</small></button>
     <button type="button" class="btn opb" data-op="${esc(r.ma)}" ${op.full ? 'disabled' : ''}>${op.full ? 'Đủ người ở ghép' : `Ở ghép phòng này<small>${op.g.length ? `đang có ${op.g.length}/${op.cap} người` : `chỉ ~${esc(vnd(perOf(r, op.cap)))}/người`}</small>`}</button></div>`;
-  if (!$('dRoom').open) { $('dRoom').showModal(); DEM('xem:' + r.ma); DX.add(r.ma); store.set('dx', [...DX].slice(-200)); if (ROUTE === 'ban-do' && MAP) chonGhim(r.ma, true); }
+  if (!$('dRoom').open || openRoom.ma !== r.ma) { if ($('dRoom').open) $('dRoom').scrollTop = 0; else $('dRoom').showModal(); openRoom.ma = r.ma; DEM('xem:' + r.ma); DX.delete(r.ma); DX.add(r.ma);
+    const the = $('room-' + r.ma)?.querySelector('.ph'); if (the && !the.querySelector('.dxm')) the.insertAdjacentHTML('beforeend', '<span class="dxm">Đã xem</span>');
+    store.set('dx', [...DX].slice(-200)); if (ROUTE === 'ban-do' && MAP) chonGhim(r.ma, true); }
   if (many) {
     const g = $('gal'), n = pics.length;
     const at = () => Math.round(g.scrollLeft / g.clientWidth);
@@ -1279,6 +1376,76 @@ function openRoom(ma) {
     if (!reduce) setTimeout(() => [...g.children].forEach(im => im.animate([{transform: 'none'}, {transform: 'translateX(-16%)'}, {transform: 'none'}], {duration: 1100, easing: 'ease-in-out'})), 450);
   }
 }
+
+// Phòng tương tự: gần giá và gần khu nhất, bỏ phòng đang giữ cọc
+function tuongTu(r) {
+  const l = ROOMS.filter(x => x.ma !== r.ma && x.tinh_trang !== 'coc').map(x => ({x, d:Math.abs((x.gia || 0) - (r.gia || 0)) / 5e5 + (r.lat != null && x.lat != null ? km(r, x) : 3)})).sort((a, b) => a.d - b.d).slice(0, 4);
+  return l.length ? `<section class="tgt"><h4>Phòng tương tự</h4><div class="tgl">${l.map(({x}) => `<button type="button" data-goroom="${esc(x.ma)}"><img loading="lazy" src="${esc(x.anh?.[0] ? cardImg(x.anh[0], 300) : roomArt(140, 0))}" alt=""><span><b>${esc(vnd(x.gia || 0))}</b><small>${esc(titleOf(x))}</small><em>${[trongOf(x).t, dtOf(x), area(x.dia_chi)].filter(Boolean).slice(0, 2).map(esc).join(' · ')}</em></span></button>`).join('')}</div></section>` : '';
+}
+
+// ---------- Ảnh toàn màn hình: vuốt để đổi, chụm 2 ngón hoặc chạm 2 lần để phóng to ----------
+const PT = {s:1, x:0, y:0, p:new Map(), tap:0};
+function moAnh(i) {
+  const l = $('anhL'), im = [...$('gal').children]; l.innerHTML = im.map(e => `<div><img src="${esc(e.getAttribute('src'))}" alt="${esc(e.alt)}" draggable="false"></div>`).join('');
+  $('dAnh').showModal(); datPT(1, 0, 0); l.scrollTo({left:i * l.clientWidth, behavior:'instant'}); soAnh(); l.focus();
+  $('anhG').classList.remove('off'); clearTimeout(moAnh.t); moAnh.t = setTimeout(() => $('anhG').classList.add('off'), 2600);
+}
+const viAnh = () => Math.round($('anhL').scrollLeft / ($('anhL').clientWidth || 1));
+function soAnh() { const k = viAnh(), n = $('anhL').children.length; $('anhN').textContent = `${k + 1}/${n}`; $('anhT').hidden = k === 0; $('anhS').hidden = k === n - 1; }
+function sangAnh(b) { datPT(1, 0, 0); const l = $('anhL'); l.scrollTo({left:(viAnh() + b) * l.clientWidth, behavior:reduce ? 'instant' : 'smooth'}); }
+function datPT(s, x, y) { // giữ ảnh không trôi khỏi màn hình
+  const l = $('anhL'), w = l.clientWidth, h = l.clientHeight; PT.s = s = Math.min(5, Math.max(1, s)); PT.x = Math.min(0, Math.max(w - w * s, x)); PT.y = Math.min(0, Math.max(h - h * s, y));
+  l.classList.toggle('zo', s > 1); const im = l.children[viAnh()]?.firstElementChild; if (im) im.style.transform = s > 1 ? `translate(${PT.x}px,${PT.y}px) scale(${s})` : '';
+}
+const phongTai = (s, cx, cy) => { s = Math.min(5, Math.max(1, s)); datPT(s, cx - (cx - PT.x) * s / PT.s, cy - (cy - PT.y) * s / PT.s); };
+{
+  const l = $('anhL'), khoang = () => { const [a, b] = [...PT.p.values()]; return {d:Math.hypot(a.x - b.x, a.y - b.y), x:(a.x + b.x) / 2, y:(a.y + b.y) / 2}; };
+  l.addEventListener('pointerdown', e => { PT.p.set(e.pointerId, {x:e.clientX, y:e.clientY}); PT.di = 0; if (PT.p.size === 2) PT.c = khoang(); if (PT.s > 1) try { l.setPointerCapture(e.pointerId); } catch {} });
+  l.addEventListener('pointermove', e => {
+    const o = PT.p.get(e.pointerId); if (!o) return; const dx = e.clientX - o.x, dy = e.clientY - o.y; PT.di += Math.abs(dx) + Math.abs(dy); o.x = e.clientX; o.y = e.clientY;
+    if (PT.p.size === 2) { const c = khoang(); PT.x += c.x - PT.c.x; PT.y += c.y - PT.c.y; phongTai(PT.s * c.d / (PT.c.d || 1), c.x, c.y); PT.c = c; PT.di = 99; }
+    else if (PT.s > 1) datPT(PT.s, PT.x + dx, PT.y + dy);
+  });
+  const nha = e => { if (!PT.p.delete(e.pointerId) || e.type === 'pointercancel') return; if (PT.p.size) { PT.di = 99; return; }
+    if (PT.di > 12) { PT.tap = 0; return; }
+    if (Date.now() - PT.tap < 320) { PT.tap = 0; PT.s > 1 ? datPT(1, 0, 0) : phongTai(2.5, e.clientX, e.clientY); $('anhG').classList.add('off'); } else PT.tap = Date.now(); };
+  l.addEventListener('pointerup', nha); l.addEventListener('pointercancel', nha);
+  l.addEventListener('wheel', e => { if (e.ctrlKey || PT.s > 1) { e.preventDefault(); phongTai(PT.s * Math.exp(-e.deltaY / 300), e.clientX, e.clientY); } }, {passive:false});
+  l.addEventListener('scroll', soAnh, {passive:true});
+  l.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); sangAnh(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); sangAnh(-1); } });
+  $('anhT').addEventListener('click', () => sangAnh(-1)); $('anhS').addEventListener('click', () => sangAnh(1));
+  $('dAnh').addEventListener('close', () => { const g = $('gal'), k = viAnh(); PT.p.clear(); l.innerHTML = ''; if (g) g.scrollTo({left:k * g.clientWidth, behavior:'instant'}); });
+}
+
+// ---------- Hẹn xem phòng: chọn ngày giờ, web soạn sẵn tin Zalo ----------
+const GIO = ['9:00', '11:00', '14:00', '16:00', '18:00', '19:30'], THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+const chonHen = n => document.querySelector(`input[name=${n}]:checked`)?.value || '';
+function gioHen() { // hôm nay thì bỏ các giờ đã qua
+  const d = new Date(), nay = chonHen('henN') === '0', cu = chonHen('henG'), l = GIO.filter(g => { const [h, p] = g.split(':'); return !nay || +h * 60 + +p > d.getHours() * 60 + d.getMinutes() + 30; });
+  $('henG').innerHTML = l.map((g, i) => `<label><input type="radio" name="henG" value="${g}" ${(l.includes(cu) ? g === cu : !i) ? 'checked' : ''}><span>${g}</span></label>`).join('');
+}
+function tinHen() {
+  const r = ROOMS.find(x => x.ma === tinHen.ma), d = dauNgay(Date.now()); d.setDate(d.getDate() + +chonHen('henN'));
+  let n = ''; try { n = sessionStorage.getItem('tq7_n') || ''; } catch {} // nguồn khách tới, để Tuấn biết khách từ đâu
+  const link = `${location.origin}${location.pathname}${/^[a-z0-9.-]{2,24}$/i.test(n) ? '?n=' + n : ''}#${r.ma}`;
+  return tinHen.hoi ? `Chào Tuấn, mình hỏi phòng ${r.ma}, ${vnd(r.gia || 0)}.\n${link}`
+    : `Chào Tuấn, mình muốn xem phòng ${r.ma}, ${vnd(r.gia || 0)}.\nHẹn: ${chonHen('henG')} ${THU[d.getDay()].toLowerCase()} ${d.getDate()}/${d.getMonth() + 1}\nSố người ở: ${chonHen('henS')}\n${link}`;
+}
+function moHen(ma) {
+  const r = ROOMS.find(x => x.ma === ma); if (!r) return; tinHen.ma = ma; tinHen.hoi = false; const now = new Date(), tu = now.getHours() * 60 + now.getMinutes() > 18 * 60 + 55 ? 1 : 0;
+  $('henN').innerHTML = Array.from({length:7}, (_, i) => { const k = i + tu, d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k); return `<label><input type="radio" name="henN" value="${k}" ${i ? '' : 'checked'}><span>${k === 0 ? 'Hôm nay' : k === 1 ? 'Ngày mai' : (d.getDay() ? 'T' + (d.getDay() + 1) : 'CN') + ' ' + d.getDate() + '/' + (d.getMonth() + 1)}</span></label>`; }).join('');
+  $('henT').textContent = 'Hẹn xem phòng ' + ma; $('henF').hidden = false; $('henX').hidden = true; gioHen(); $('henP').textContent = tinHen(); $('dHen').showModal(); $('dHen').scrollTop = 0;
+}
+async function chepHen() {
+  const t = tinHen(); let ok = true; try { await navigator.clipboard.writeText(t); } catch { ok = false; }
+  DEM((tinHen.hoi ? 'hoi:' : 'hen:') + tinHen.ma); $('henC').textContent = ok ? 'Đã chép tin này' : 'Chép tin này gửi Tuấn nhé'; $('henP2').textContent = t; $('henZ').href = 'https://zalo.me/' + encodeURIComponent(CONFIG.ZALO);
+  $('henF').hidden = true; $('henX').hidden = false; $('dHen').scrollTop = 0; $('henX').focus({preventScroll:true});
+}
+$('henF').addEventListener('change', e => { if (e.target.name === 'henN') gioHen(); $('henP').textContent = tinHen(); });
+$('henF').addEventListener('submit', e => { e.preventDefault(); tinHen.hoi = false; chepHen(); });
+$('henH').addEventListener('click', () => { tinHen.hoi = true; chepHen(); });
+$('henL').addEventListener('click', () => { tinHen.hoi = false; $('henF').hidden = false; $('henX').hidden = true; });
+$('henZ').addEventListener('click', () => DEM('zalo:' + tinHen.ma));
 
 // ---------- Ở ghép ----------
 const yes = v => v === true || v === 'co';
@@ -1435,8 +1602,9 @@ function render() { ROUTE === 'o-ghep' ? ghepView() : roomsView(); }
 function route() {
   const h = location.hash.slice(1);
   if (h === 'danh-gia') { history.replaceState(null, '', location.pathname + location.search + '#' + (ROUTE === 'phong' ? 'phong' : ROUTE)); $('dgErr').textContent = ''; $('dgForm').hidden = false; $('dgOk').hidden = true; if (!$('dDg').open) $('dDg').showModal(); return route(); }
-  const cu = ROUTE; ROUTE = ['o-ghep', 'da-luu', 'ban-do'].includes(h) ? h : 'phong';
-  const bd = ROUTE === 'ban-do'; document.body.classList.toggle('bmap', bd); $('hero').hidden = bd; choGia(); $('mapW').hidden = !bd;
+  const gui = h.match(/^chon=([P\d,]{2,120})$/i); if (gui) GUI = gui[1].toUpperCase().split(',').slice(0, 10);
+  const cu = ROUTE; ROUTE = gui ? 'chon' : ['o-ghep', 'da-luu', 'ban-do'].includes(h) ? h : 'phong';
+  const bd = ROUTE === 'ban-do'; document.body.classList.toggle('bmap', bd); $('hero').hidden = bd || ROUTE === 'da-luu' || ROUTE === 'chon'; choGia(); $('mapW').hidden = !bd;
   if (bd && cu !== 'ban-do') { scrollTo(0, 0); DEM('map'); }
   $('hero-phong').hidden = ROUTE === 'o-ghep'; $('hero-ghep').hidden = ROUTE !== 'o-ghep';
   $('barPhong').hidden = ROUTE === 'o-ghep'; $('barGhep').hidden = ROUTE !== 'o-ghep';
@@ -1522,9 +1690,13 @@ addEventListener('hashchange', route);
 document.querySelector('.logo').addEventListener('click', () => scrollTo({top:0, behavior:ROUTE === 'phong' && !reduce ? 'smooth' : 'auto'}));
 
 document.body.addEventListener('click', e => {
-  const t = e.target.closest('[data-zl],[data-bao],[data-chia],[data-op],[data-clr],[data-bo],[data-kgx],[data-xoa],[data-het],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
+  const t = e.target.closest('[data-lon],[data-hen],[data-luu],[data-gui],[data-zl],[data-bao],[data-chia],[data-op],[data-clr],[data-bo],[data-kgx],[data-xoa],[data-het],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
   if (!t) return;
-  if (t.dataset.bao) openBao();
+  if (t.dataset.lon) moAnh(+t.dataset.lon);
+  else if (t.dataset.hen) moHen(t.dataset.hen);
+  else if (t.dataset.luu) { LUU = t.dataset.luu; roomsView(); }
+  else if (t.dataset.gui) guiDs(t.dataset.gui);
+  else if (t.dataset.bao) openBao();
   else if (t.dataset.chia) chiaSe(t.dataset.chia);
   else if (t.dataset.op) openOP(t.dataset.op);
   else if (t.dataset.clr) { if (t.dataset.clr === 'b') setBudget(0); else { $('q').value = ''; roomsView(); } }
@@ -1606,7 +1778,7 @@ addEventListener('message', e => {
 addEventListener('claude:export', e => e.detail.setRows('#list', window.__rows || []));
 
 function nhanPhong(a) {
-  ROOMS = a.rooms || []; STATE = 'ok';
+  ROOMS = (a.rooms || []).filter(r => r.tinh_trang !== 'thue'); STATE = 'ok';
   $('src').dataset.t = 'Cập nhật ' + new Date(a.updated).toLocaleString('vi-VN');
   try { localStorage.setItem('tq7_orb', JSON.stringify(ROOMS.filter(r => r.anh && r.anh[0]).slice(0, 8).map(r => cardImg(r.anh[0], 300)))); } catch {}
   if (a.dem != null) $('dem').textContent = Number(a.dem).toLocaleString('vi-VN') + ' lượt ghé web'; $('dem').hidden = a.dem == null;
