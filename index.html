@@ -132,20 +132,27 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .hero h1 svg{position:absolute;left:-2%;bottom:-.22em;width:104%;height:.35em;overflow:visible}
 .hero h1 path{fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s .5s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.vmap{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--lime);color:var(--limeInk);font-weight:700;text-decoration:none}
+.vmap{position:relative;display:block;width:min(760px,100%);height:172px;overflow:hidden;border-radius:22px;text-align:left;text-decoration:none;color:#fff;background:#eef3ea;box-shadow:0 10px 26px rgba(12,36,23,.25)}.vmap::after{content:"";position:absolute;inset:0;border:2px solid #d9b04a;border-radius:inherit;pointer-events:none}
+.vmap>svg{position:absolute;left:calc(72% - 560px);top:50%;transform:translateY(-50%);max-width:none}.vmap::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#123420 0,#123420 34%,rgba(18,52,32,.82) 46%,transparent 66%)}
+.vmap .pg{z-index:1;pointer-events:none}.vt{position:absolute;z-index:2;inset:0 auto 0 22px;display:grid;align-content:center;justify-items:start;gap:4px}.vt small{display:none;font-size:12px;font-weight:600;color:#f2cd72}.vt strong{font-size:24px;line-height:1.25;font-weight:800}.vt em{font-style:normal;font-size:14px;color:#d5e4d8}.vt i{font-style:normal;margin-top:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#fbe7ab,#f0c04c 45%,#dc9f2b);color:#2f2200;font-size:15px;font-weight:800;line-height:1.3}
+.vn{position:absolute;z-index:2;right:12px;bottom:4px;font-size:10px;color:#4c5f52}
 .stats{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .stats b{font-size:24px;color:var(--ink);font-weight:800;margin-right:6px}
 .fl{position:absolute;border-radius:50%;overflow:hidden;border:5px solid var(--card);box-shadow:var(--sh);animation:bob 6s ease-in-out infinite;will-change:transform}
 .fl img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes bob{50%{translate:0 -12px}}
 @media(max-width:700px){.fl{opacity:.55;transform:scale(.6)}}
+@media(max-width:860px){ /* điện thoại: thẻ bản đồ thay khối chào để thấy phòng ngay */
+ .hero:has(#hero-phong:not([hidden])){padding:6px 0;background:none}.hero:has(#hero-phong:not([hidden]))::before,.hero:has(#hero-phong:not([hidden])) #floats,#hero-phong :is(.badge,.stats){display:none}
+ #hero-phong h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vmap{width:100%;height:102px;border-radius:18px}.vmap::before{background:linear-gradient(90deg,#123420 0,#123420 190px,rgba(18,52,32,.75) 222px,transparent 280px)}.vt{left:14px;gap:2px}.vt small{display:block}.vt strong{font-size:17px}.vt em{display:none}.vt i{margin-top:5px;padding:7px 16px;font-size:14px}
+}
 </style>
 <section class="hero" id="hero">
  <div id="floats" aria-hidden="true"></div>
  <div class="wrap hin" id="hero-phong">
   <span class="badge">Phòng trọ Quận 7 – Nhà Bè, không thu phí người thuê</span>
   <h1>Tìm phòng Quận 7<br><span>có Tuấn lo<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M5 20 C 90 5, 220 5, 395 16"/></svg></span></h1>
-  <a class="vmap" href="#ban-do"><svg class="ico"><use href="#i-map"/></svg>Xem phòng trên bản đồ</a>
+  <a class="vmap" href="#ban-do"><svg viewBox="0 0 800 176" width="800" height="176" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#cfe8c4" d=""/><path fill="#a5d6ee" d="M-6 6l20-12 42 0 1 2-2 2-2-4-14 0-45 26zM256 28l-13-34 16 0 7 11 4 23-14 0zM300 6l4-12 2 0-1 11 10 7 29 0 22 6 23 3 0 2-9 1-33-9-7 1-3 5-2 0-1-4-4-1-12 0-25-9-6-5-13 1-7 4-1-2 17-5 17 6zM389 162l-13-6-10 1-48 25-8 0-1-5 13-4 40-22 23-2 4 3 0 10zM55 -2l2-2 1 4-3 5-26 14-7 6 0 5 7 6 25 10 15 24 12 7-3 33 3 8 9 8 73-9 76-21 2-3 3 11-8-2-24 6-49 16-34 2-20 4-5 6-2 15-12 22-1 9-4 0 2-12 11-21 2-13-2-3-13-4-12-12-2-16 7-14-1-8-9-8-13-21-19-11-11-3-5-5-16 13-10 4 18-13 16-17 22-12 6-6-1-2zM-6 6l20-12 42 0 1 2-2 2-2-4-14 0-45 26zM288 182l-6-16-30-52-8-10-3-11-1-16 2-6-4-2 10-6 6-9 3-22-14-38 16 0 7 11 5 16-3 39-6 11-9 7 0 7 45 64 5 19 7 14zM300 6l4-12 2 0-1 11 10 7 29 0 22 6 23 3 0 2-9 1-33-9-7 1-3 5-2 0-1-4-4-1-12 0-25-9-6-5-13 1-7 4-1-2 17-5 17 6zM661 28l11-1 24-21 18-6 9 0 6 7 4 21-7 0 1-21-3-4-8 0-16 4-25 21-14 0zM588 -6l1 9 5 8 21 9 19 1 4 7-31 0-27-17-8-1-5 5 3 13-5 0-2-15-5-2-2-14-3-3zM344 12l22 6 24 3 14-11 5-16-4 18-11 9-8 3-42-8 0-4zM440 182l-4-5-21-4-39-17-10 1-22 11 0-8 18-9 18-2 5 0 29 18 25 4 10 11 61 0 16-2 11 2 73 0 4-6 8-21 4 1-1 7-7 19zM493 55l-4 2-5 9 5 19 12-4 13 1 19 8 6 7 9 5 28 5 1-4-3-3-8-4-1-17-4-3 5-1 1-32 2-1 3 56 9 6 4-5 6 1-1 7 8 6 1 9 4 3 6 1 5-5 8 1 1-6 7 3 3 3-3 7 5 3-4 3 0 5-4-1 1-5-2 0-1 5-4 1-2 5 2-12-18-5-5-6-2-6-47-8-15-7-2-2 1-4-20-9-9 0 0 7 4 5-28-2-2-5-11-1 0-2-9 0-5 2 2-4 14 0 2-5 12-4 0-6-5-1 2-14 7-4 24-3 3 1-2 5-3 1-6-4-10 3zM729 7l4 36-8-2 3-25-1-9-3-4-14 0-10 4-25 20 0 8 7 4 6 10-2 2 5 43-6 12-23 12 4-7 5-2 3-5 7-3 6-7-5-3 0-25-12-33-11-3-10 1 0-6 7 3 16-1 24-21 18-6 9 0 6 7zM755 182l-5-16-6-4-2-8 7-33-7-43 4-22-1-3-4 0 0-19 7-2 1 5-3 2 5 11 1 12 9 2 19-4 18-16 8-2 0 7-19 9-6 8-14 5-15-2-5 4 7 46 0 8 15 5 9-2 28 3-42 0-10-4-4 10-1 18 6 7 6 18zM588 -6l1 9 5 8 21 9 19 1 4 12-30-4-28-18-8-1-5 5 4 18-3 4-2-2-3-22-5-2-2-14-3-3zM344 12l22 6 24 3 14-11 5-16-4 18-11 9-8 3-42-8 0-4z"/><path stroke="#fff" stroke-width="3" d="M29 -18l77-39M80 -16l24 44M-27 13l19-10-13-25M80 -16l70 130 22-6 0-6 16-9M-16 50l69 138 0 8M309 35l80 3M389 36l84 2 0-7 73-1M464 -53l-12 81M702 -38l0 34-62 0M640 28l-1-104M459 -17l-29 186M539 139l7-67-1-86M389 272l38-86 3-17M483 209l29-13 19 3M641 148l-1-165M604 147l0-108-58 0M702 -17l0 13-62 0M739 81l125-22"/><path stroke="#fff" stroke-width="5" d="M305 -73l4 101M311 28l-4-101M-1 28l105-57 7 11 4 3 32-18M130 -23l28 51M-18 -17l-20 15M142 -4l20 41-88 48M210 139l41-11 26-14 38-12 74 13M-47 50l30-13 98-54M293 223l15-28 5-6 16-9 0-3-11-38-3-39-39 13-26 14-31 10M307 -17l9 156 12 38-21 16-15 30M389 113l-74-13-6-117M134 -17l8 13-11-19M-63 151l77-41 60-25M-16 125l-48 25M731 153l-169-12-218-36M855 160l-68-3M679 150l-4 58M344 107l220 36 167 12M677 208l1-20M779 157l-40-4M739 155l116 6"/><path stroke="#f3cf73" stroke-width="6" d="M188 -27l10 32-9-33M206 28l-6-22-2 0 6 22-17 58 1 7 12 26 7 27-2 75M208 282l3-136-1-7-21-47-1-7 19-57-8-25M191 -17l7 22-5-22M389 142l-11 73M379 215l10-65M743 -31l-8 32-1 27M419 -33l-10 61M411 28l9-61M740 28l2-33 9-29M743 -25l-4 13-3 40M738 28l2-35 5-17M739 -17l-4 32-2 120-3 59-4 22M738 202l3-193 3-26M379 215l38-232-39 232M740 -17l-4 27-3 119M733 135l1 27-4 39M735 214l4-204 4-27"/></svg><span id="vmapG" aria-hidden="true"></span><span class="vt"><small>Tìm phòng Quận 7, có Tuấn lo</small><strong><span data-count="rooms">0</span> phòng trên bản đồ</strong><em>Xem phòng nào gần trường, gần chỗ làm</em><i>Mở bản đồ</i></span><span class="vn">© OpenStreetMap</span></a>
   <div class="stats"><span><b data-count="rooms">0</b>phòng đang cho thuê</span><span><b data-count="people">0</b>người tìm ở ghép</span></div>
  </div>
  <div class="wrap hin" id="hero-ghep" hidden>
@@ -158,6 +165,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 
 <style>
 .gng{padding-top:4px;padding-bottom:16px}.gng>div{max-width:680px;margin:0 auto;min-height:214px}
+@media(max-width:860px){.gng{padding-top:0;padding-bottom:6px}.gng>div{min-height:70px}.bar .wrap{padding-top:5px;padding-bottom:7px}.gng .cot,.gng .gn,.gng .tog,#giaNgoai #giaT{display:none}#giaNgoai #giaO{padding:4px 16px 2px;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(240,205,120,.45)}#giaNgoai #giaO .gt{min-height:32px;align-items:center}#giaNgoai #giaO .gt b{font-size:18px}#giaNgoai #giaO .gt button{min-height:32px}#giaNgoai .gia{gap:0}}
 </style>
 <div class="wrap gng" id="giaNgoai"><div></div></div>
 
@@ -196,6 +204,7 @@ main.wrap{padding:18px 16px 120px;scroll-margin-top:76px}
 .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:16px}
 .meta h2{margin:0;font-size:24px;line-height:1.2;position:relative;padding-bottom:6px}
 .meta h2::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:4px;border-radius:4px;background:var(--g)}
+@media(max-width:860px){main.wrap{padding-top:8px}.meta{margin-bottom:6px;flex-wrap:nowrap}.meta h2{font-size:18px;padding:0}.meta h2::after{display:none}.meta .note{font-size:12px;white-space:nowrap}}@media(max-width:350px){.meta .note{display:none}}
 .note{font-size:13px;color:var(--mute)}
 .opnote{margin:-4px 0 16px;padding:12px 16px;border-radius:16px;font-size:15px;background:color-mix(in srgb,#ee5d8a 12%,var(--card));border:1px solid color-mix(in srgb,#ee5d8a 35%,transparent)}
 .dist.per{background:color-mix(in srgb,#ee5d8a 18%,var(--card));color:light-dark(#a8234f,#ffb3ca)}
@@ -359,6 +368,7 @@ dialog::backdrop{background:rgba(10,25,16,.55);backdrop-filter:blur(3px)}
 .chia{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--bg2);font-weight:600;font-size:14px;cursor:pointer;flex:none}
 .prs{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .bao{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:var(--lime);color:var(--limeInk)}
+.bdai{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 16px;border:2px solid #d9b04a;border-radius:16px;background:linear-gradient(120deg,#0f2f1d,#1f5b3a);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.lbd{justify-self:stretch;min-height:40px;margin:-6px 0 -4px;padding:0;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:var(--g);font-weight:600}
 .bao>.ico{width:28px;height:28px}.bao p{margin:0;flex:1 1 200px;font-size:15px}.bao b{display:block}
 .dgs{margin:34px 0 10px}.dgs h2{margin:0 0 12px;font-size:22px}.dgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
 .dgl article{padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}.dgl p{margin:6px 0 8px;overflow-wrap:anywhere}.dgl small{color:var(--mute)}.st{color:#b97700;letter-spacing:2px}
@@ -457,6 +467,10 @@ textarea.ctl{min-height:76px;padding:10px 12px;resize:vertical}
  <div class="dh"><h3 id="zlT">Zalo của Tuấn Quận 7</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
  <div class="zl"><a id="zlN" target="_blank" rel="noopener"><i><svg class="ico"><use href="#i-users"/></svg></i><span><b>Vào nhóm hàng</b>Xem phòng trống mới đăng mỗi ngày</span></a>
   <a class="zalo" href="#" data-msg="Chào Tuấn, mình muốn giữ phòng"><i><svg class="ico"><use href="#i-chat"/></svg></i><span><b>Liên hệ giữ phòng</b>Nhắn riêng Zalo của Tuấn</span></a></div>
+</dialog>
+
+<dialog id="dChep" aria-labelledby="chT"><div class="dh"><h3 id="chT">Nhắn Zalo cho Tuấn</h3><button class="x" type="button" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
+ <div class="hen"><b style="font-size:18px" id="chC" role="status"></b><pre id="chP" style="user-select:all;-webkit-user-select:all"></pre><ol><li>Bấm “Mở Zalo” ở dưới</li><li>Nhấn giữ ô nhắn tin, chọn Dán</li><li>Bấm gửi</li></ol><a class="btn pri" id="chZ" target="_blank" rel="noopener">Mở Zalo</a></div>
 </dialog>
 
 <dialog id="dNoi" aria-labelledby="dnT">
@@ -608,9 +622,9 @@ footer b{letter-spacing:.05em}
 <nav class="tabbar" aria-label="Điều hướng nhanh">
  <a href="#phong" data-r="phong"><svg class="ico"><use href="#i-home"/></svg>Phòng</a>
  <a href="#ban-do" data-r="ban-do"><svg class="ico"><use href="#i-map"/></svg>Bản đồ</a>
- <button type="button" data-open="1" aria-label="Đăng hồ sơ ở ghép"><span class="fab"><svg class="ico"><use href="#i-plus"/></svg></span>Đăng</button>
+ <button type="button" data-zl="1" aria-haspopup="dialog" aria-label="Nhắn Zalo"><span class="fab"><svg class="ico"><use href="#i-chat"/></svg></span>Zalo</button>
  <a href="#o-ghep" data-r="o-ghep"><svg class="ico"><use href="#i-users"/></svg>Ở ghép</a>
- <a href="#" data-zl="1" aria-haspopup="dialog"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
+ <button type="button" data-open="1" aria-label="Đăng hồ sơ ở ghép"><svg class="ico"><use href="#i-plus"/></svg>Đăng</button>
 </nav>
 <footer><div class="wrap"><span>Phòng trọ và ở ghép khu Quận 7 · Cập nhật hằng ngày qua Zalo<br><small style="opacity:.75">Web chỉ đếm lượt xem ẩn danh, không lưu thông tin cá nhân của người xem.</small><br><a href="#danh-gia">Từng thuê phòng qua Tuấn? Viết đánh giá</a></span><span id="dem" hidden></span><b>DEVELOPED BY TUANQUAN7</b></div></footer>
 <div class="toast" id="toast" role="status" popover="manual"></div>
@@ -901,7 +915,15 @@ function drawFloats() {
   $('floats').innerHTML = spots.map(([x, y, s], i) => `<div class="fl" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;margin-left:-${s / 2}px;animation-delay:-${i * 1.1}s" data-depth="${(i % 3 + 1) * .06}"><img src="${esc(pics[i % pics.length])}" alt=""></div>`).join('');
 }
 
+// Nhãn giá thật trên thẻ bản đồ ở trang chủ: mỗi tầm giá vài phòng, không đè lên chữ
+function veThe() {
+  const c = $('vmapG').parentElement, w = c.clientWidth, h = c.clientHeight, trai = HEP.matches ? 208 : 330, ds = []; if (!w) return;
+  const o = ROOMS.filter(r => r.lat != null && r.gia).map(r => { const [a, b] = viTri(r); return {r, g:mauGia(r.gia), x:w * .72 + (b - 106.711) * 16410, y:h / 2 - (a - 10.742) * 16590}; }).filter(p => p.x > trai + 22 && p.x < w - 28 && p.y > 15 && p.y < h - (p.x > w - 130 ? 30 : 15));
+  for (let i = 0; i < 6; i++) { const p = o.filter(p => ds.every(q => Math.abs(p.x - q.x) > 48 || Math.abs(p.y - q.y) > 23)).sort((a, b) => ds.filter(q => q.g === a.g).length - ds.filter(q => q.g === b.g).length)[0]; if (p) ds.push(p); }
+  $('vmapG').innerHTML = ds.map(p => `<span class="pg ${p.g}" style="left:${Math.round(p.x)}px;top:${Math.round(p.y)}px"><b>${giaNgan(p.r.gia)}</b></span>`).join('');
+}
 function countUp() {
+  veThe();
   const v = {rooms: ROOMS.length, people: PEOPLE.length + ROOMS.reduce((a, r) => a + (opOf(r).full ? 0 : opOf(r).g.length), 0), roomsOP: ROOMS.filter(r => opOf(r).g.length && !opOf(r).full).length};
   document.querySelectorAll('[data-count]').forEach(el => {
     const to = v[el.dataset.count] || 0;
@@ -1056,7 +1078,7 @@ function caoMap() { // bản đồ vừa khít phần màn hình còn lại
   if (ROUTE !== 'ban-do') return;
   $('mapW').style.height = innerHeight - $('mapW').getBoundingClientRect().top - scrollY - (HEP.matches ? document.querySelector('.tabbar').offsetHeight : 0) + 'px'; MAP?.invalidateSize();
 }
-function moMap(ma) { if (KG.size) { KG.clear(); veThang(); } MCHON = ma || ''; MKHUNG = ''; if (ROUTE === 'ban-do') roomsView(); else location.hash = 'ban-do'; }
+function moMap(ma) { if (KG.size) { KG.clear(); veThang(); } MCHON = ma || ''; MKHUNG = ''; if (ROUTE === 'ban-do') roomsView(); else sangTrang('ban-do'); }
 function baoMap(t) { t ||= NLOI; $('mapT').hidden = !t; $('mapT').textContent = t; }
 $('mapT').addEventListener('click', thuLaiNen);
 const icon = html => L.divIcon({className:'', iconSize:[0, 0], html});
@@ -1293,7 +1315,7 @@ function roomsView() {
   $('actf').innerHTML = dang.join('') + (dang.length > 1 ? '<button type="button" class="het" data-xoa="1">Bỏ hết</button>' : '');
   $('count').textContent = `${title} · ${rows.length}`;
   $('list').className = 'grid rooms';
-  $('list').innerHTML = dauLuu(rows, pl) + (rows.length ? rows.map((r, i) => roomCard(r, pl, i) + (ROUTE === 'phong' && i === Math.min(7, rows.length - 1) ? baoBox() : '')).join('')
+  $('list').innerHTML = dauLuu(rows, pl) + (rows.length ? rows.map((r, i) => roomCard(r, pl, i) + (ROUTE === 'phong' && i === (HEP.matches ? 5 : 7) && rows.length > i + 1 ? `<button type="button" class="bdai" data-map="*"><svg class="ico"><use href="#i-map"/></svg>Xem ${rows.filter(r => r.lat != null).length} phòng này trên bản đồ</button>` : '') + (ROUTE === 'phong' && i === Math.min(7, rows.length - 1) ? baoBox() : '')).join('')
     : `<div class="empty">${ROUTE === 'chon' ? 'Các phòng trong link này không còn trên web.' : ROUTE === 'da-luu' ? (LUU === 'xem' ? 'Bạn chưa mở phòng nào trên máy này.' : 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.') : LOC.size > 1 ? `Chưa có phòng nào đủ cả: <b>${esc(tenLoc().join(' + '))}</b>.<br>Bấm vào một mục ở trên để bỏ bớt, hoặc nhắn Zalo để được tìm giúp.` : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc bỏ bớt bộ lọc, hoặc nhắn Zalo để được tìm giúp.'}</div>` + (ROUTE === 'phong' ? baoBox() : ''));
   window.__rows = rows.map(r => ({'Mã':r.ma, 'Giá':r.gia, 'Tổng/tháng':r.total, 'Địa chỉ':r.dia_chi, 'Phút đi xe':r.min ?? '', 'Mô tả':r.mo_ta || ''}));
 }
@@ -1359,7 +1381,7 @@ function roomCard(r, pl, i) {
     <div class="tt">${esc(titleOf(r))}</div>
     <div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div>
     ${dongPhu(r)}
-    <div class="loc"><svg class="ico"><use href="#i-pin"/></svg>${esc(area(r.dia_chi))} · ${esc(ago(r.ngay_dang))}</div>
+    ${r.lat != null ? `<button type="button" class="loc lbd" data-map="${esc(r.ma)}" aria-label="Xem phòng ${esc(r.ma)} trên bản đồ">` : '<div class="loc">'}<svg class="ico"><use href="#i-pin"/></svg>${esc(area(r.dia_chi))} · ${esc(ago(r.ngay_dang))}${r.lat != null ? '</button>' : '</div>'}
     ${MODE === 'ghep' ? `<span class="dist per">Ở ghép ~${esc(vnd(perOf(r, opOf(r).cap)))}/người</span>` : ''}
     <div class="chs">${chipTrong(r)}${r.min != null ? `<span class="dist">~${r.min} phút tới ${esc(ngan(pl.n, 30))}</span>` : ''}</div>
    </div></article>`;
@@ -1615,7 +1637,7 @@ async function submitForm(e) {
     $('dlg').close(); DEM('hoso');
     toast(DEMO ? `Đã tạo hồ sơ ${res.ma} (chế độ mẫu)` : `Đã đăng hồ sơ ${res.ma}! Giờ bạn thấy % hợp nhau rồi.`);
     if ($('gGioi').value === 'any' && ME.muon_o !== 'any') $('gGioi').value = ME.muon_o;
-    if (ROUTE !== 'o-ghep') location.hash = 'o-ghep'; else render();
+    if (ROUTE !== 'o-ghep') sangTrang('o-ghep'); else render();
   } catch (err) { $('pErr').textContent = err.message === 'Failed to fetch' ? 'Mạng có vấn đề, thử lại nhé' : err.message; }
   finally { $('pSend').disabled = false; $('pSend').textContent = 'Đăng hồ sơ'; }
 }
@@ -1653,12 +1675,12 @@ function route() {
 }
 function setMode(m) {
   MODE = m; try { sessionStorage.setItem('tq7_mode', m); } catch {}
-  if (!oTim()) location.hash = 'phong'; else { drawChrome(); render(); }
+  if (!oTim()) sangTrang('phong'); else { drawChrome(); render(); }
   DEM('che:' + m);
 }
 function setBudget(n, scroll) {
   BUDGET = n; BMIN = 0;
-  if (!oTim()) location.hash = 'phong'; else { drawChrome(); render(); }
+  if (!oTim()) sangTrang('phong'); else { drawChrome(); render(); }
   if (scroll) document.querySelector('main').scrollIntoView();
 }
 function syncSeg() {
@@ -1669,6 +1691,12 @@ function openZalo(msg, e) {
   if (!CONFIG.ZALO) { e.preventDefault(); toast('Chưa cài số Zalo trong CONFIG'); return; }
   a.href = 'https://zalo.me/' + encodeURIComponent(CONFIG.ZALO); a.target = '_blank'; a.rel = 'noopener';
   DEM('zalo' + (/P\d+/.test(msg) ? ':' + msg.match(/P\d+/)[0] : ''));
+  if (HEP.matches) { // điện thoại: cho khách đọc lời nhắc dán tin rồi mới mở Zalo
+    e.preventDefault(); $('chZ').href = a.href; $('chP').textContent = msg; $('chC').textContent = 'Đang chép tin…';
+    if ($('dZalo').open) $('dZalo').close(); $('dChep').showModal();
+    const kq = ok => { $('chC').textContent = ok ? 'Đã chép tin, vào Zalo bấm dán' : 'Nhấn giữ tin này để chép, rồi dán vào Zalo'; };
+    return void (navigator.clipboard ? navigator.clipboard.writeText(msg).then(() => kq(true), () => kq(false)) : kq(false));
+  }
   navigator.clipboard?.writeText(msg).then(() => toast(`Đã chép "${msg}", dán vào Zalo nhé`), () => {});
 }
 
@@ -1713,7 +1741,7 @@ $('mapL').addEventListener('scroll', () => { // vuốt thẻ trên điện tho�
 $('mapL').addEventListener('mouseover', e => { const t = e.target.closest('.mk2'); if (HEP.matches || !t || t.dataset.room === MCHON) return; clearTimeout(toCard.h); toCard.h = setTimeout(() => chonGhim(t.dataset.room, true, true), 120); });
 document.querySelector('.mdh').addEventListener('click', () => { if (HEP.matches) moDs(!$('mapW').matches('.mo')); });
 $('mapL').addEventListener('mouseleave', () => clearTimeout(toCard.h));
-addEventListener('resize', () => { caoMap(); if (GB[1]) nhanGia(); });
+addEventListener('resize', () => { caoMap(); veThe(); if (GB[1]) nhanGia(); });
 $('giaTu').addEventListener('input', e => keoGia(false, +e.target.value));
 $('giaDen').addEventListener('input', e => keoGia(true, +e.target.value));
 $('giaK').addEventListener('click', e => { // chạm vào thanh: nút gần nhất chạy tới
@@ -1749,7 +1777,7 @@ document.body.addEventListener('click', e => {
   else if (t.dataset.kgx) { KG.clear(); locGia(); }
   else if (t.dataset.xoa) xoaLoc();
   else if (t.dataset.het) canhKhung(true);
-  else if (t.dataset.map) { $('dRoom').close(); moMap(t.dataset.map); }
+  else if (t.dataset.map) { $('dRoom').close(); moMap(t.dataset.map === '*' ? '' : t.dataset.map); }
   else if (t.dataset.bo) { LOC.delete(t.dataset.bo); drawChrome(); roomsView(); }
   else if (t.dataset.goroom) { e.preventDefault(); openRoom(t.dataset.goroom); }
   else if (t.dataset.mode) setMode(t.dataset.mode);
@@ -1760,6 +1788,19 @@ document.body.addEventListener('click', e => {
 });
 document.body.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('[data-room]')) openRoom(e.target.dataset.room); });
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+// Nút lùi của máy đóng hộp đang mở thay vì rời web: mỗi hộp mở ra thêm một mục lịch sử, đóng bằng cách khác thì gỡ mục đó
+const HOP = [], soHop = () => history.state?.hop || 0; let dangLui = false;
+if (soHop()) history.replaceState(null, '');
+const ghiHop = () => { while (soHop() < HOP.length) history.pushState({hop:soHop() + 1}, ''); };
+document.querySelectorAll('dialog').forEach(d => {
+  const mo = d.showModal.bind(d), dong = d.close.bind(d), bo = () => { const i = HOP.indexOf(d); if (i >= 0) HOP.splice(i, 1); };
+  d.showModal = () => { mo(); if (!HOP.includes(d)) HOP.push(d); if (!dangLui) ghiHop(); };
+  d.close = v => { bo(); dong(v); };
+  d.addEventListener('close', () => { if (!d.open) bo(); if (!dangLui && soHop() > HOP.length) { dangLui = true; history.go(HOP.length - soHop()); } });
+});
+addEventListener('popstate', () => { if (dangLui) { dangLui = false; return ghiHop(); } while (HOP.length > soHop()) HOP[HOP.length - 1].close(); });
+// Sang trang khác từ trong hộp: dùng luôn mục lịch sử của hộp, để lùi một lần là về chỗ cũ
+function sangTrang(h) { if (soHop() && !dangLui) { history.replaceState(null, '', '#' + h); route(); } else location.hash = h; }
 $('btForm').addEventListener('submit', async e => {
   e.preventDefault();
   const b = {action:'baotoi', web:$('btWeb').value, ngan_sach:parseMoney($('btNs').value), noi:$('btNoi').value, ngay_vao:$('btNgay').value, so_nguoi:+$('btNguoi').value,
@@ -1821,7 +1862,7 @@ addEventListener('claude:export', e => e.detail.setRows('#list', window.__rows |
 
 function nhanPhong(a) {
   ROOMS = (a.rooms || []).filter(r => r.tinh_trang !== 'thue'); STATE = 'ok';
-  $('src').dataset.t = 'Cập nhật ' + new Date(a.updated).toLocaleString('vi-VN');
+  $('src').dataset.t = 'Cập nhật ' + new Date(a.updated).toLocaleString('vi-VN', HEP.matches ? {hour:'2-digit', minute:'2-digit'} : {});
   try { localStorage.setItem('tq7_orb', JSON.stringify(ROOMS.filter(r => r.anh && r.anh[0]).slice(0, 8).map(r => cardImg(r.anh[0], 300)))); } catch {}
   if (a.dem != null) $('dem').textContent = Number(a.dem).toLocaleString('vi-VN') + ' lượt ghé web'; $('dem').hidden = a.dem == null;
   veDg(a.danh_gia || []);
