@@ -224,7 +224,7 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 .pg.dx:not(.chon) b{opacity:.62}.pg.chon b{padding:7px 14px;font-size:17px;box-shadow:0 0 0 4px var(--ink),0 6px 14px rgba(0,0,0,.5)}
 .thang{position:absolute;z-index:2;left:396px;bottom:14px;padding:8px 10px 10px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-size:13px;font-weight:700}.thang p{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:12px;color:var(--mute);min-height:20px}.thang p button{border:0;background:none;padding:2px 6px;font-weight:700;text-decoration:underline;color:var(--g);cursor:pointer}
 .thang div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.thang label{cursor:pointer}.thang input{position:absolute;opacity:0;pointer-events:none}.thang i{display:grid;place-items:center;font-style:normal;min-height:38px;padding:0 9px;border-radius:9px;white-space:nowrap;transition:opacity .15s}.thang .co input:not(:checked)+i{opacity:.32}.thang input:checked+i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.thang input:focus-visible+i{outline:3px solid var(--sun);outline-offset:2px}
-.pg.nhom{min-width:64px}.pg.nhom b{display:grid;justify-items:center;padding:5px 12px;border-radius:14px;line-height:1.2}.pg.nhom small{font-size:11px;font-weight:600;opacity:.85}
+.pg:not(.chon) b{padding:2px 7px;font-size:12px}.pg.nho{min-width:26px;min-height:26px}.pg.nho b{width:15px;height:15px;padding:0}.pg.nho.nhom b{width:auto;min-width:22px;height:22px;padding:0 5px;font-size:11px;line-height:18px;text-align:center}
 .moc{position:absolute;transform:translate(-13px,-50%);display:inline-flex;align-items:center;gap:5px;cursor:pointer;font:600 12px/1.2 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;color:light-dark(#27466b,#cfe2ff);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
 .moc i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2f6fb5;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);text-shadow:none}.moc .ico{width:14px;height:14px}.moc span{display:none}#map.gan .moc span{display:block}
 .vong{position:absolute;transform:translate(-50%,-50%);padding:2px 9px;border-radius:999px;background:#fff;color:#1f4f86;font:700 12px/1.4 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none}
@@ -1082,25 +1082,23 @@ function veThang() {
   $('thangD').classList.toggle('co', KG.size > 0);
   $('thangT').innerHTML = KG.size ? '<button type="button" data-kgx="1">Xem mọi giá</button>' : 'Bấm màu để lọc giá';
 }
-// Chấm chen nhau thì gom thành nhóm kèm số phòng và khoảng giá; phóng gần thì tách ra
+// Mỗi phòng một nhãn giá; chật thì thu thành chấm tròn nhỏ, gần như trùng nhau mới gộp; phóng gần thì tách hết
 function xepGhim() {
   MLOP.clearLayers(); $('map').classList.toggle('gan', MAP.getZoom() >= 14);
-  const nhom = [], gan = MAP.getZoom() >= 17, n = MPL.lat && MAP.latLngToLayerPoint([MPL.lat, MPL.lng]);
+  const nhom = [], gan = MAP.getZoom() >= 17, ke = (a, b, w, h) => Math.abs(a.x - b.x) < w && Math.abs(a.y - b.y) < h;
   [...GHIM].sort((a, b) => (b.r.ma === MCHON) - (a.r.ma === MCHON)).forEach(x => {
-    const q = MAP.latLngToLayerPoint(x.p), chon = x.r.ma === MCHON;
-    if (n && !gan && !chon && Math.abs(q.x - n.x) < 85 && Math.abs(q.y - n.y + 22) < 40) q.y = n.y + 24; // né nhãn chỗ làm
-    const c = !gan && !chon && nhom[0]?.ds[0].r.ma === MCHON && nhom[0].q; if (c && Math.abs(q.x - c.x) < 84 && Math.abs(q.y - c.y) < 46) q.y = c.y + (q.y < c.y ? -46 : 46); // né chấm đang chọn
-    const g = !gan && x.r.ma !== MCHON && nhom.find(g => g.ds[0].r.ma !== MCHON && Math.abs(g.q.x - q.x) < 92 && Math.abs(g.q.y - q.y) < 46);
-    if (g) g.ds.push(x); else nhom.push({q, ds:[x], p:MAP.layerPointToLatLng(q)});
+    const q = MAP.latLngToLayerPoint(x.p), chon = x.r.ma === MCHON, g = !gan && !chon && nhom.find(g => !g.chon && ke(g.q, q, 10, 10));
+    if (g) g.ds.push(x); else nhom.push({q, ds:[x], p:x.p, chon});
   });
-  nhom.forEach(({ds, p}) => {
+  nhom.forEach(g => { g.nho = !gan && !g.chon && nhom.some(k => k !== g && (ke(k.q, g.q, 32, 19) || (k.nho === false && ke(k.q, g.q, k.chon ? 62 : 50, k.chon ? 32 : 25)))); });
+  nhom.forEach(({ds, p, nho}) => {
     const {r} = ds[0], gs = ds.map(x => x.r.gia || 0).sort((a, b) => a - b); // nhóm lấy màu theo giá ở giữa
-    if (ds.length > 1) return L.marker(p, {alt:`${ds.length} phòng, bấm để phóng to`, icon:icon(`<div class="pg nhom ${mauGia(gs[gs.length - 1 >> 1])}"><b>${ds.length} phòng<small>${giaNgan(gs[0])}${gs[0] < gs.at(-1) ? `–${giaNgan(gs.at(-1))}` : ""}</small></b></div>`)}).addTo(MLOP)
+    if (ds.length > 1) return L.marker(p, {alt:`${ds.length} phòng, bấm để phóng to`, zIndexOffset:nho ? 100 : 300, icon:icon(`<div class="pg nhom${nho ? ' nho' : ''} ${mauGia(gs[gs.length - 1 >> 1])}"><b>${ds.length}${nho ? '' : ' phòng'}</b></div>`)}).addTo(MLOP)
       .on('click', () => { const b = L.latLngBounds(ds.map(x => x.p)); MAP.setView(b.getCenter(), Math.min(17, Math.max(MAP.getZoom() + 1, MAP.getBoundsZoom(b, false, [60, 60])))); });
     const chon = r.ma === MCHON;
-    L.marker(p, {alt:titleOf(r), zIndexOffset:chon ? 2000 : 300, icon:icon(`<div class="pg ${mauGia(r.gia || 0)}${chon ? ' chon' : ''}${DX.has(r.ma) ? ' dx' : ''}"><b>${opOf(r).g.length ? '👤 ' : ''}${FAVS.has(r.ma) ? '♥ ' : ''}${giaNgan(r.gia || 0)}</b></div>`)}).addTo(MLOP).on('click', () => chonGhim(r.ma));
+    L.marker(p, {alt:titleOf(r), zIndexOffset:chon ? 2000 : nho ? 100 : 300, icon:icon(`<div class="pg ${mauGia(r.gia || 0)}${chon ? ' chon' : ''}${nho ? ' nho' : ''}${DX.has(r.ma) ? ' dx' : ''}"><b>${nho ? '' : (opOf(r).g.length ? '👤 ' : '') + (FAVS.has(r.ma) ? '♥ ' : '') + giaNgan(r.gia || 0)}</b></div>`)}).addTo(MLOP).on('click', () => chonGhim(r.ma));
   });
-  donNhan(nhom.map(g => [g.q.x, g.q.y, g.ds.length > 1 ? 48 : 34, 24]));
+  donNhan(nhom.map(g => [g.q.x, g.q.y, g.nho ? 10 : 28, g.nho ? 10 : 14]));
 }
 // Ưu tiên chấm phòng: trường, địa điểm và nhãn số phút bị đè thì ẩn hoặc dời đi, phóng gần sẽ hiện lại
 function donNhan(o) {
