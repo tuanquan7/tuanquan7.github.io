@@ -237,7 +237,7 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 .thang p{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;min-height:30px;font-size:16px;font-weight:800}.thang p button{min-height:30px;padding:0 12px;border:0;border-radius:999px;background:#f5c443;color:#2b1f00;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}.thang p small{font-size:12px;font-weight:600;color:#f5d98a;white-space:nowrap}
 .thang div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.thang label{position:relative;cursor:pointer}.thang input{position:absolute;opacity:0;pointer-events:none}.thang i{display:grid;place-content:center;justify-items:center;gap:1px;font-style:normal;font-size:14px;font-weight:800;line-height:1.25;min-height:54px;border-radius:12px;white-space:nowrap;border:2px solid transparent;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .12s,opacity .15s}.thang i small{font-size:12px;font-weight:600}
 .thang label:hover i{transform:translateY(-2px)}.thang label:active i{transform:translateY(2px);box-shadow:none}.thang .co input:not(:checked)+i{opacity:.5}.thang input:checked+i{border-color:#fff}.thang input:checked+i::after{content:"✓";position:absolute;right:-4px;top:-7px;width:20px;height:20px;border-radius:50%;background:#fff;color:#14532d;font-size:13px;line-height:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}.thang input:focus-visible+i{outline:3px solid var(--sun);outline-offset:2px}
-.pg:not(.chon) b{padding:2px 7px;font-size:12px}.pg.nho{min-width:24px;min-height:24px}.pg.nho b{width:14px;height:14px;padding:0}.pg.nhom b{padding:2px 8px 3px;border-radius:12px;text-align:center;line-height:1.2}.pg b small{display:block;font-size:10.5px;font-weight:600;line-height:1.15}.pg.nhom.chon b{padding:5px 14px}.tenkhu{position:absolute;transform:translate(-50%,-50%);font:700 13px/1.2 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;color:light-dark(#3d5570,#cfe2ff);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg);pointer-events:none}
+.pg:not(.chon) b{padding:2px 7px;font-size:12px}.pg.nho{min-width:24px;min-height:24px}.pg.nho b{width:14px;height:14px;padding:0}.pg.nhom b{padding:2px 8px 3px;border-radius:12px;text-align:center;line-height:1.2}.pg b small{display:block;font-size:10.5px;font-weight:600;line-height:1.15}.pg.nhom.chon b{padding:5px 14px}.tenkhu{position:absolute;z-index:1;transform:translate(-50%,-50%);font:700 13px/1.2 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;color:light-dark(#3d5570,#cfe2ff);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg);pointer-events:none}
 .moc{position:absolute;transform:translate(-13px,-50%);display:inline-flex;align-items:center;gap:5px;cursor:pointer;font:600 12px/1.2 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;color:light-dark(#27466b,#cfe2ff);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
 .moc i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2f6fb5;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);text-shadow:none}.moc .ico{width:14px;height:14px}.moc span{display:none}#map.gan .moc span{display:block}
 .vong{position:absolute;transform:translate(-50%,-50%);padding:2px 9px;border-radius:999px;background:#fff;color:#1f4f86;font:700 12px/1.4 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none}
@@ -1150,7 +1150,7 @@ function veKhu() {
   ROOMS.forEach(r => { if (r.lat == null || r.lng == null) return; const c = r.dia_chi || '', m = c.match(/(?:KDC|KĐT|Cư xá)\s+([^,(]+)/i), k = m ? m[0].trim() : (c.match(/\(([^)]+?) cũ\)/) || [])[1]; if (k) (khu[k] ||= []).push(r); });
   const giua = l => l.sort((a, b) => a - b)[l.length >> 1];
   Object.entries(khu).filter(([, l]) => l.length > 2).forEach(([k, l]) => { const p = [giua(l.map(r => +r.lat)), giua(l.map(r => +r.lng))];
-    L.marker(p, {interactive:false, keyboard:false, zIndexOffset:-2000, icon:icon(`<div class="tenkhu">${esc(k.replace(/^KDC\s+/i, ''))}</div>`)}).addTo(MNOI).khu = p; });
+    L.marker(p, {interactive:false, keyboard:false, zIndexOffset:200, icon:icon(`<div class="tenkhu">${esc(k.replace(/^KDC\s+/i, ''))}</div>`)}).addTo(MNOI).khu = p; });
 }
 // Màu theo giá thuê: xanh là rẻ, đỏ là mắc
 const MUC = [35e5, 45e5, 55e5, 7e6], mauGia = g => 'g' + (MUC.filter(m => g > m).length + 1);
@@ -1194,13 +1194,13 @@ function xepGhim() {
 }
 // Nhiều chỗ thì phóng gần cho tách ra; cùng một chỗ hoặc đã phóng gần thì mở thẻ của riêng các phòng đó
 function moNhom(ds) {
-  const b = L.latLngBounds(ds.map(x => x.p)), z = MAP.getZoom(), xa = Math.min(18, Math.max(z + 1, MAP.getBoundsZoom(b, false, HEP.matches ? [90, 150] : [120, 120])));
-  if (!b.getNorthEast().equals(b.getSouthWest(), 1e-6) && z < 16.5) { MNHOM = null; return MAP.setView(b.getCenter(), xa); }
+  const b = L.latLngBounds(ds.map(x => x.p)), z = MAP.getZoom(), xa = Math.min(z < 16 ? 16.8 : 18, Math.max(z + 1, MAP.getBoundsZoom(b, false, HEP.matches ? [90, 150] : [120, 120])));
+  if (b.getNorthEast().distanceTo(b.getSouthWest()) > 150 && z < 16.5) { MNHOM = null; return MAP.setView(b.getCenter(), xa); }
   MNHOM = new Set(ds.map(x => x.r.ma)); dsKhung(); if (HEP.matches) moDs(true); chonGhim(ds.some(x => x.r.ma === MCHON) ? MCHON : ds[0].r.ma, true); toCard(true);
 }
 // Ưu tiên chấm phòng: trường, địa điểm và nhãn số phút bị đè thì ẩn hoặc dời đi, phóng gần sẽ hiện lại
 function donNhan(o) {
-  const de = b => o.some(c => Math.abs(b[0] - c[0]) < b[2] + c[2] && Math.abs(b[1] - c[1]) < b[3] + c[3]), diem = (a, b) => MAP.latLngToLayerPoint([a, b]), ds = MNOI.getLayers().filter(l => l.getElement?.()?.firstElementChild);
+  const de = (b, qua) => o.some(c => !(qua && c[3] < 9) && Math.abs(b[0] - c[0]) < b[2] + c[2] && Math.abs(b[1] - c[1]) < b[3] + c[3]), diem = (a, b) => MAP.latLngToLayerPoint([a, b]), ds = MNOI.getLayers().filter(l => l.getElement?.()?.firstElementChild);
   if (MPL.lat) { const q = diem(MPL.lat, MPL.lng); o.push([q.x, q.y - 22, 62, 20]); }
   ds.filter(l => l.km).forEach(l => {
     const g = [90, 270, 60, 120, 240, 300, 30, 150, 210, 330, 0, 180, 15, 165, 195, 345].find(g => { const a = g * Math.PI / 180, x = MPL.lat - l.km / 111 * Math.sin(a), y = MPL.lng + l.km / 109 * Math.cos(a), q = diem(x, y), b = [q.x, q.y, 50, 13], v = MAP.layerPointToContainerPoint(q), k = MAP.getSize(), h = HEP.matches; if (de(b) || v.x < 52 || v.x > k.x - 52 || v.y < (h ? 90 : 135) || v.y > k.y - (h ? 75 : 20)) return false; o.push(b); l.setLatLng([x, y]); return true; });
@@ -1208,7 +1208,7 @@ function donNhan(o) {
   });
   const rong = MAP.getZoom() >= 14;
   ds.filter(l => l.khu).forEach(l => { // tên khu né nhãn giá, chỉ xê dịch quanh chỗ đúng của nó
-    const q = diem(...l.khu), w = l.getElement().textContent.length * 4 + 6, c = MAP.getZoom() < 12.5 || MAP.getZoom() > 17 ? null : [[0, 0], [0, -32], [0, 32], [-45, 0], [45, 0], [0, -48], [0, 48], [-45, -30], [45, -30], [-45, 30], [45, 30]].find(([x, y]) => !de([q.x + x, q.y + y, w, 10]));
+    const q = diem(...l.khu), w = l.getElement().textContent.length * 4 + 6, k = MAP.getZoom() < 12.5 || MAP.getZoom() > 17 ? [] : [[0, 0], [0, -32], [0, 32], [-45, 0], [45, 0], [0, -48], [0, 48], [-45, -30], [45, -30], [-45, 30], [45, 30]], tim = qua => k.find(([x, y]) => !de([q.x + x, q.y + y, w, 10], qua)), c = tim() || tim(true);
     l.getElement().hidden = !c; if (!c) return; o.push([q.x + c[0], q.y + c[1], w, 10]); l.setLatLng(MAP.layerPointToLatLng([q.x + c[0], q.y + c[1]]));
   });
   ds.filter(l => l.getElement().querySelector('.moc')).forEach(l => { const p = l.getLatLng(), q = diem(p.lat, p.lng), w = rong ? l.getElement().firstElementChild.offsetWidth || 120 : 26, b = [q.x + w / 2 - 13, q.y, w / 2, 14], an = de(b); l.getElement().hidden = an; if (!an) o.push(b); });
