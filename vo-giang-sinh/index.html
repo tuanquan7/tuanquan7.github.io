@@ -169,8 +169,8 @@ $('form').onsubmit = async e => {
   e.preventDefault();
   if(!wish.value.trim()){ wish.focus(); return; }
   if($('honey').value) return;
-  $('send').disabled = true; $('send').textContent = 'Đang gửi...'; $('err').hidden = true;
-  const stop = new AbortController(), timer = setTimeout(()=>stop.abort(), 20000);
+  $('send').disabled = true; $('send').textContent = 'Đang gửi, em chờ chút nhé...'; $('err').hidden = true;
+  const stop = new AbortController(), timer = setTimeout(()=>stop.abort(), 120000);
   try{
     const r = await fetch('https://formsubmit.co/ajax/' + TO, {method:'POST', signal:stop.signal,
       headers:{'Content-Type':'application/json', Accept:'application/json'},
