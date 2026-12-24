@@ -316,7 +316,7 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 .empty{grid-column:1/-1;padding:44px 20px;text-align:center;background:var(--bg2);border-radius:22px}
 </style>
 <main class="wrap">
- <div class="meta"><h2 id="count">Đang tải phòng…</h2><span class="note" id="src"></span></div>
+ <div class="meta"><h2 id="count" tabindex="-1">Đang tải phòng…</h2><span class="note" id="src"></span></div>
  <p class="opnote" id="opNote" hidden></p>
  <div class="actf" id="actf"></div>
  <div class="mapw" id="mapW" hidden><div id="map" role="region" aria-label="Bản đồ phòng"></div><div class="mt" id="mapT" role="status" hidden></div><div class="thang" id="thang" role="group" aria-label="Lọc theo giá thuê"><p id="thangT"></p><div id="thangD"></div></div>
@@ -370,6 +370,7 @@ dialog::backdrop{background:rgba(10,25,16,.55);backdrop-filter:blur(3px)}
 .chia{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--bg2);font-weight:600;font-size:14px;cursor:pointer;flex:none}
 .prs{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .bao{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:var(--lime);color:var(--limeInk)}
+.trg{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 0 4px}.trg p{margin:0;text-align:center;font-weight:700}.trg small{display:block;font-weight:500;font-size:13px;color:var(--mute)}.trg .btn{min-height:52px;width:100%;max-width:240px;font-family:inherit;white-space:nowrap}.trg .btn:last-child{grid-column:3;justify-self:end}.trg .sec .ico{transform:scaleX(-1)}#count{outline:0}@media(max-width:360px){.trg{gap:6px}.trg .btn{padding:0 8px;gap:4px;font-size:14px}}
 .bdai{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 16px;border:2px solid #d9b04a;border-radius:16px;background:linear-gradient(120deg,#0f2f1d,#1f5b3a);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.lbd{justify-self:stretch;min-height:40px;margin:-6px 0 -4px;padding:0;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:var(--g);font-weight:600}
 .bao>.ico{width:28px;height:28px}.bao p{margin:0;flex:1 1 200px;font-size:15px}.bao b{display:block}
 .dgs{margin:34px 0 10px}.dgs h2{margin:0 0 12px;font-size:22px}.dgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
@@ -1304,7 +1305,18 @@ function ganToi() {
   }, () => toast('Chưa lấy được vị trí. Cho phép web xem vị trí rồi bấm lại nhé'), {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
 }
 
+// Mỗi trang 20 phòng. Trang nằm trong history.state để nút lùi về đúng trang trước; đổi bộ lọc thì về trang 1
+const MOI_TRANG = 20; let TRANG = 1, TKHOA = '';
+const khoaLoc = () => [LUU, MODE, $('place').value, RIENG?.lat, RIENG?.lng, BMIN, BUDGET, SORT, $('total').checked, $('q').value.trim(), ...LOC].join('|');
+function docTrang() { const s = history.state; if (!s?.hop) TRANG = s?.tr && s.k === khoaLoc() ? s.tr : 1; }
+function sangSo(n) {
+  TRANG = n; history.pushState({tr:n, k:khoaLoc()}, ''); roomsView();
+  const b = document.querySelector('.bar'), c = getComputedStyle(b);
+  scrollTo({top:$('count').getBoundingClientRect().top + scrollY - (b.offsetHeight && c.position === 'sticky' ? parseFloat(c.top) + b.offsetHeight : document.querySelector('.top').offsetHeight) - 12, behavior:'instant'});
+  $('count').focus({preventScroll:true});
+}
 function roomsView() {
+  const kh = khoaLoc(); if (kh !== TKHOA) { if (TKHOA) TRANG = 1; TKHOA = kh; }
   $('noiT').textContent = $('place').selectedOptions[0]?.textContent || '';
   veGia(); veThe();
   $('modeSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === MODE));
@@ -1332,7 +1344,9 @@ function roomsView() {
   $('actf').innerHTML = dang.join('') + (dang.length > 1 ? '<button type="button" class="het" data-xoa="1">Bỏ hết</button>' : '');
   $('count').textContent = `${title} · ${rows.length}`;
   $('list').className = 'grid rooms';
-  $('list').innerHTML = dauLuu(rows, pl) + (rows.length ? rows.map((r, i) => roomCard(r, pl, i) + (ROUTE === 'phong' && i === (HEP.matches ? 5 : 7) && rows.length > i + 1 ? `<button type="button" class="bdai" data-map="*"><svg class="ico"><use href="#i-map"/></svg>Xem ${rows.filter(r => r.lat != null).length} phòng này trên bản đồ</button>` : '') + (ROUTE === 'phong' && i === Math.min(7, rows.length - 1) ? baoBox() : '')).join('')
+  const soTr = Math.max(1, Math.ceil(rows.length / MOI_TRANG)); TRANG = Math.min(TRANG, soTr); const tu = (TRANG - 1) * MOI_TRANG, dau = ROUTE === 'phong' && TRANG === 1;
+  const trg = soTr < 2 ? '' : `<nav class="trg" aria-label="Chuyển trang">${TRANG > 1 ? `<button type="button" class="btn sec" data-trang="${TRANG - 1}"><svg class="ico"><use href="#i-arrow"/></svg>Trước</button>` : '<span></span>'}<p>Trang ${TRANG}/${soTr}<small>Phòng ${tu + 1} đến ${Math.min(tu + MOI_TRANG, rows.length)}</small></p>${TRANG < soTr ? `<button type="button" class="btn pri" data-trang="${TRANG + 1}">Xem tiếp<svg class="ico"><use href="#i-arrow"/></svg></button>` : ''}</nav>`;
+  $('list').innerHTML = (TRANG === 1 ? dauLuu(rows, pl) : '') + (rows.length ? rows.slice(tu, tu + MOI_TRANG).map((r, i) => roomCard(r, pl, i) + (dau && i === (HEP.matches ? 5 : 7) && rows.length > i + 1 ? `<button type="button" class="bdai" data-map="*"><svg class="ico"><use href="#i-map"/></svg>Xem ${rows.filter(r => r.lat != null).length} phòng này trên bản đồ</button>` : '') + (dau && i === Math.min(7, rows.length - 1) ? baoBox() : '')).join('') + trg
     : `<div class="empty">${ROUTE === 'chon' ? 'Các phòng trong link này không còn trên web.' : ROUTE === 'da-luu' ? (LUU === 'xem' ? 'Bạn chưa mở phòng nào trên máy này.' : 'Bạn chưa lưu phòng nào. Bấm ♥ trên ảnh để lưu.') : LOC.size > 1 ? `Chưa có phòng nào đủ cả: <b>${esc(tenLoc().join(' + '))}</b>.<br>Bấm vào một mục ở trên để bỏ bớt, hoặc nhắn Zalo để được tìm giúp.` : 'Chưa có phòng hợp. Thử kéo rộng khoảng giá hoặc bỏ bớt bộ lọc, hoặc nhắn Zalo để được tìm giúp.'}</div>` + (ROUTE === 'phong' ? baoBox() : ''));
   window.__rows = rows.map(r => ({'Mã':r.ma, 'Giá':r.gia, 'Tổng/tháng':r.total, 'Địa chỉ':r.dia_chi, 'Phút đi xe':r.min ?? '', 'Mô tả':r.mo_ta || ''}));
 }
@@ -1688,7 +1702,7 @@ function route() {
   $('barPhong').hidden = ROUTE === 'o-ghep'; $('barGhep').hidden = ROUTE !== 'o-ghep';
   document.querySelectorAll('[data-r]').forEach(a => a.dataset.r === ROUTE ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('src').textContent = DEMO ? 'Dữ liệu mẫu, chưa nối bot Zalo' : $('src').dataset.t || '';
-  drawChrome(); render(); countUp();
+  docTrang(); drawChrome(); render(); countUp();
 }
 function setMode(m) {
   MODE = m; try { sessionStorage.setItem('tq7_mode', m); } catch {}
@@ -1776,7 +1790,7 @@ addEventListener('hashchange', route);
 document.querySelector('.logo').addEventListener('click', () => scrollTo({top:0, behavior:ROUTE === 'phong' && !reduce ? 'smooth' : 'auto'}));
 
 document.body.addEventListener('click', e => {
-  const t = e.target.closest('[data-dong],[data-lon],[data-hen],[data-luu],[data-gui],[data-zl],[data-bao],[data-chia],[data-op],[data-clr],[data-bo],[data-kgx],[data-xoa],[data-het],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-goroom],[data-mode],[data-retry],.zalo,[data-room]');
+  const t = e.target.closest('[data-dong],[data-lon],[data-hen],[data-luu],[data-gui],[data-zl],[data-bao],[data-chia],[data-op],[data-clr],[data-bo],[data-kgx],[data-xoa],[data-het],[data-map],[data-fav],[data-cap],[data-open],[data-close],[data-goroom],[data-trang],[data-mode],[data-retry],.zalo,[data-room]');
   if (!t) return;
   if (t.dataset.dong) chonGhim('');
   else if (t.dataset.lon) moAnh(+t.dataset.lon);
@@ -1796,6 +1810,7 @@ document.body.addEventListener('click', e => {
   else if (t.dataset.het) canhKhung(true);
   else if (t.dataset.map) { $('dRoom').close(); moMap(t.dataset.map === '*' ? '' : t.dataset.map); }
   else if (t.dataset.bo) { LOC.delete(t.dataset.bo); drawChrome(); roomsView(); }
+  else if (t.dataset.trang) sangSo(+t.dataset.trang);
   else if (t.dataset.goroom) { e.preventDefault(); openRoom(t.dataset.goroom); }
   else if (t.dataset.mode) setMode(t.dataset.mode);
   else if (t.hasAttribute('data-retry')) load();
@@ -1807,7 +1822,7 @@ document.body.addEventListener('keydown', e => { if (e.key === 'Enter' && e.targ
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 // Nút lùi của máy đóng hộp đang mở thay vì rời web: mỗi hộp mở ra thêm một mục lịch sử, đóng bằng cách khác thì gỡ mục đó
 const HOP = [], soHop = () => history.state?.hop || 0; let dangLui = false;
-if (soHop()) history.replaceState(null, '');
+if (history.state) history.replaceState(null, '');
 const ghiHop = () => { while (soHop() < HOP.length) history.pushState({hop:soHop() + 1}, ''); };
 document.querySelectorAll('dialog').forEach(d => {
   const mo = d.showModal.bind(d), dong = d.close.bind(d), bo = () => { const i = HOP.indexOf(d); if (i >= 0) HOP.splice(i, 1); };
@@ -1815,7 +1830,7 @@ document.querySelectorAll('dialog').forEach(d => {
   d.close = v => { bo(); dong(v); };
   d.addEventListener('close', () => { if (!d.open) bo(); if (!dangLui && soHop() > HOP.length) { dangLui = true; history.go(HOP.length - soHop()); } });
 });
-addEventListener('popstate', () => { if (dangLui) { dangLui = false; return ghiHop(); } while (HOP.length > soHop()) HOP[HOP.length - 1].close(); });
+addEventListener('popstate', () => { if (dangLui) { dangLui = false; return ghiHop(); } while (HOP.length > soHop()) HOP[HOP.length - 1].close(); const cu = TRANG; docTrang(); if (TRANG !== cu && (location.hash.slice(1) || 'phong') === ROUTE) roomsView(); });
 // Sang trang khác từ trong hộp: dùng luôn mục lịch sử của hộp, để lùi một lần là về chỗ cũ
 function sangTrang(h) { if (soHop() && !dangLui) { history.replaceState(null, '', '#' + h); route(); } else location.hash = h; }
 $('btForm').addEventListener('submit', async e => {
