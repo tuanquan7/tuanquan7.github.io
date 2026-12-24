@@ -41,6 +41,13 @@ main{position:relative;z-index:2;max-width:1040px;margin:auto;padding:0 20px 150
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
 .paper p{margin:8px 0 18px}
 figure{width:min(230px,80%);margin:4px auto 24px;padding:10px 10px 6px;background:#fff;transform:rotate(-3deg);box-shadow:0 6px 0 rgba(58,28,28,.14)}figure img{display:block;width:100%;height:auto}figcaption{font:22px/1.6 Pacifico,cursive;color:var(--deep);text-align:center;padding-top:6px}
+dialog{border:0;border-radius:22px;padding:30px 24px 26px;width:min(88vw,380px);background:var(--cream);color:var(--ink);text-align:center;box-shadow:0 14px 0 rgba(10,20,45,.35)}
+dialog[open]{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+dialog::backdrop{background:rgba(12,22,46,.72)}
+dialog svg{width:92px;animation:beat 1s ease-in-out infinite alternate}
+dialog p{font:26px/1.5 Pacifico,"Brush Script MT",cursive;color:var(--deep);margin:10px 0 22px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes beat{to{transform:scale(1.14)}}
 .from{border-bottom:2px dashed #dcb98f;margin-bottom:20px;padding-bottom:4px}
 label,legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
 textarea{width:100%;min-height:130px;padding:14px;font:17px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid #dcb98f;border-radius:10px;resize:vertical}
@@ -131,6 +138,12 @@ fieldset{border:0;margin:20px 0;padding:0}
   <g id="trees" fill="#1f5a4a"></g>
   <path d="M0 200C260 130 460 210 720 180S1080 160 1200 190V260H0Z" fill="#eef4fc"/>
 </svg>
+<dialog id="love" aria-labelledby="loveText">
+  <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86C8 56 2 36 8 20C15 2 40 2 50 22C60 2 85 2 92 20C98 36 92 56 50 86Z" fill="#c4202f"/><path d="M20 32C20 22 26 17 33 17" fill="none" stroke="#ff9aa2" stroke-width="6" stroke-linecap="round"/></svg>
+  <h2>Chúc mừng bé iu!</h2>
+  <p id="loveText">Anh yêu em nhiều lắm, bé cưng của anh &lt;3</p>
+  <button id="loveOk" type="button">Em cũng yêu anh</button>
+</dialog>
 <canvas id="snow" aria-hidden="true"></canvas>
 <script>
 {
@@ -169,10 +182,12 @@ $('form').onsubmit = e => {
   const text = letter();
   $('out').textContent = text; $('copy').textContent = 'Sao chép điều ước';
   $('form').hidden = true;
+  $('love').showModal();
   scrollTo({top:0,behavior:calm?'auto':'smooth'});
   sock.classList.add('drop');
   setTimeout(()=>{ $('done').hidden = false; $('done').focus({preventScroll:true}); burst(120); $('done').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'}); }, calm?0:1700);
 };
+$('loveOk').onclick = () => { $('love').close(); burst(120); };
 $('copy').onclick = async () => { try{ await navigator.clipboard.writeText(letter()); $('copy').textContent = 'Đã sao chép'; }catch{ getSelection().selectAllChildren($('out')); $('copy').textContent = 'Em giữ vào chữ rồi chọn Sao chép'; } };
 $('again').onclick = () => { sock.classList.remove('drop'); $('done').hidden = true; $('form').hidden = false; $('form').scrollIntoView({block:'start'}); };
 
