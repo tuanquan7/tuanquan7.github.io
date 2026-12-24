@@ -222,8 +222,10 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 .pg b{padding:4px 9px;border-radius:999px;background:#1f6b43;color:#fff;font:700 13px/1.35 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.35)}
 .g1 b,i.g1{background:#15803d;color:#fff}.g2 b,i.g2{background:#a5d152;color:#1c2b06}.g3 b,i.g3{background:#f8c93e;color:#3a2a00}.g4 b,i.g4{background:#f0843a;color:#2e1200}.g5 b,i.g5{background:#c62828;color:#fff}
 .pg.dx:not(.chon) b{opacity:.62}.pg.chon b{padding:7px 14px;font-size:17px;box-shadow:0 0 0 4px var(--ink),0 6px 14px rgba(0,0,0,.5)}
-.thang{position:absolute;z-index:2;left:396px;bottom:14px;padding:8px 10px 10px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-size:13px;font-weight:700}.thang p{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:12px;color:var(--mute);min-height:20px}.thang p button{border:0;background:none;padding:2px 6px;font-weight:700;text-decoration:underline;color:var(--g);cursor:pointer}
-.thang div{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.thang label{cursor:pointer}.thang input{position:absolute;opacity:0;pointer-events:none}.thang i{display:grid;place-items:center;font-style:normal;min-height:38px;padding:0 9px;border-radius:9px;white-space:nowrap;transition:opacity .15s}.thang .co input:not(:checked)+i{opacity:.32}.thang input:checked+i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.thang input:focus-visible+i{outline:3px solid var(--sun);outline-offset:2px}
+.thang{position:absolute;z-index:2;left:396px;top:12px;width:min(560px,calc(100% - 470px));padding:10px 12px 12px;border-radius:18px;background:linear-gradient(120deg,#0f2f1d,#1f5b3a);border:2px solid #d9b04a;box-shadow:0 8px 22px rgba(0,0,0,.32);color:#fff}
+.thang p{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;min-height:30px;font-size:16px;font-weight:800}.thang p button{min-height:30px;padding:0 12px;border:0;border-radius:999px;background:#f5c443;color:#2b1f00;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}.thang p small{font-size:12px;font-weight:600;color:#f5d98a;white-space:nowrap}
+.thang div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.thang label{position:relative;cursor:pointer}.thang input{position:absolute;opacity:0;pointer-events:none}.thang i{display:grid;place-content:center;justify-items:center;gap:1px;font-style:normal;font-size:14px;font-weight:800;line-height:1.25;min-height:54px;border-radius:12px;white-space:nowrap;border:2px solid transparent;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .12s,opacity .15s}.thang i small{font-size:12px;font-weight:600}
+.thang label:hover i{transform:translateY(-2px)}.thang label:active i{transform:translateY(2px);box-shadow:none}.thang .co input:not(:checked)+i{opacity:.5}.thang input:checked+i{border-color:#fff}.thang input:checked+i::after{content:"✓";position:absolute;right:-4px;top:-7px;width:20px;height:20px;border-radius:50%;background:#fff;color:#14532d;font-size:13px;line-height:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}.thang input:focus-visible+i{outline:3px solid var(--sun);outline-offset:2px}
 .pg:not(.chon) b{padding:2px 7px;font-size:12px}.pg.nho{min-width:26px;min-height:26px}.pg.nho b{width:15px;height:15px;padding:0}.pg.nho.nhom b{width:auto;min-width:22px;height:22px;padding:0 5px;font-size:11px;line-height:18px;text-align:center}
 .moc{position:absolute;transform:translate(-13px,-50%);display:inline-flex;align-items:center;gap:5px;cursor:pointer;font:600 12px/1.2 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;color:light-dark(#27466b,#cfe2ff);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
 .moc i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2f6fb5;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);text-shadow:none}.moc .ico{width:14px;height:14px}.moc span{display:none}#map.gan .moc span{display:block}
@@ -239,16 +241,18 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
 .ml .trong{padding:20px 14px;text-align:center;border-radius:16px;background:var(--bg2);display:grid;gap:12px}
 .mnut{position:absolute;z-index:3;right:12px;bottom:28px;display:grid;gap:8px}
 .mnut button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-.mt{position:absolute;z-index:2;left:396px;top:12px;padding:8px 14px;border-radius:14px;background:var(--card);font-size:14px;font-weight:600;box-shadow:var(--sh)}
+.mt{position:absolute;z-index:2;left:396px;top:134px;padding:8px 14px;border-radius:14px;background:var(--card);font-size:14px;font-weight:600;box-shadow:var(--sh)}
 @media(max-width:860px){
  #map{inset:0}#map .leaflet-control-zoom{display:none}#map .leaflet-top.leaflet-right{top:0}
  .mds{inset:auto 0 0 0;width:auto;background:none;border:0;pointer-events:none}.mds>*{pointer-events:auto}
  .mdh{position:static;justify-self:start;align-self:flex-start;margin:0 0 8px 12px;padding:7px 14px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}.mdh b{font-size:14px}.mdh small{display:none}
  .ml{flex:none;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 12px 26px;scroll-padding:0 12px;scrollbar-width:none;overscroll-behavior-x:contain}
  .mk2{flex:0 0 min(84%,330px);scroll-snap-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}.ml .trong{flex:1;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.25)}
- .mnut{bottom:192px}.thang{left:10px;right:10px;top:22px;bottom:auto;padding:5px 8px 8px;font-size:12px}.thang p{margin-bottom:4px}.thang i{padding:0 2px}.mt{left:12px;top:110px}
+ .mnut{bottom:192px}.thang{left:8px;right:8px;top:20px;width:auto;padding:6px 8px 9px}.thang p{margin-bottom:5px;font-size:15px}.thang div{gap:5px}.thang i{font-size:12px;min-height:50px}.thang i small{font-size:11px}.mt{left:12px;top:134px}
+ .thang,.mds,.mnut{transition:opacity .2s}.dangkeo :is(.thang,.mds,.mnut){opacity:.25}
  #map .leaflet-bottom{bottom:auto;top:0}#map .leaflet-bottom.leaflet-right{right:0}
 }
+@media(max-width:350px){.thang div{gap:3px}.thang i{font-size:10.5px}.thang i small{font-size:10px}}
 .grid.keo .card{animation:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
 @media(max-width:600px){.grid.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
@@ -300,7 +304,7 @@ body.bmap main{max-width:none;padding:0}body.bmap main>:not(.mapw),body.bmap foo
  <div class="meta"><h2 id="count">Đang tải phòng…</h2><span class="note" id="src"></span></div>
  <p class="opnote" id="opNote" hidden></p>
  <div class="actf" id="actf"></div>
- <div class="mapw" id="mapW" hidden><div id="map" role="region" aria-label="Bản đồ phòng"></div><div class="mt" id="mapT" role="status" hidden></div><div class="thang" id="thang" role="group" aria-label="Lọc theo giá thuê"><p><span>Rẻ</span><span id="thangT"></span><span>Mắc</span></p><div id="thangD"></div></div>
+ <div class="mapw" id="mapW" hidden><div id="map" role="region" aria-label="Bản đồ phòng"></div><div class="mt" id="mapT" role="status" hidden></div><div class="thang" id="thang" role="group" aria-label="Lọc theo giá thuê"><p id="thangT"></p><div id="thangD"></div></div>
   <div class="mnut"><button type="button" id="mToi" aria-label="Phòng gần chỗ tôi đang đứng" title="Gần tôi"><svg class="ico"><use href="#i-loc"/></svg></button></div>
   <section class="mds" aria-label="Phòng trên bản đồ"><div class="mdh"><b id="mapN" role="status"></b><small>Màu theo giá. Chấm đặt lệch khoảng 100m, địa chỉ rõ thì hỏi Tuấn</small></div><div class="ml" id="mapL"></div></section></div>
  <div class="grid rooms" id="list"></div>
@@ -1052,32 +1056,32 @@ function moMap(ma) { if (KG.size) { KG.clear(); veThang(); } MCHON = ma || ''; M
 function baoMap(t) { t ||= NLOI; $('mapT').hidden = !t; $('mapT').textContent = t; }
 $('mapT').addEventListener('click', thuLaiNen);
 const icon = html => L.divIcon({className:'', iconSize:[0, 0], html});
-const LE = () => HEP.matches ? {paddingTopLeft:[40, 125], paddingBottomRight:[40, 205]} : {padding:[50, 50]};
+const LE = () => HEP.matches ? {paddingTopLeft:[40, 145], paddingBottomRight:[40, 205]} : {paddingTopLeft:[50, 140], paddingBottomRight:[50, 50]};
 async function veMap(rows, pl) {
   veMap.n = (veMap.n || 0) + 1; const n = veMap.n;
   if (!window.L) baoMap('Đang mở bản đồ…');
   try { await taiLeaflet(); } catch { return baoMap('Chưa tải được bản đồ, kiểm tra mạng rồi mở lại nhé'); }
   if (n !== veMap.n || ROUTE !== 'ban-do') return;
   if (!MAP) {
-    MAP = L.map('map', {zoomControl:false, minZoom:10, maxZoom:19, zoomSnap:0, wheelPxPerZoomLevel:110, bounceAtZoomLimits:false});
+    MAP = L.map('map', {zoomControl:false, minZoom:10, maxZoom:19, zoomSnap:0, wheelPxPerZoomLevel:110, bounceAtZoomLimits:false, inertiaMaxSpeed:1600});
     L.control.zoom({position:'topright', zoomInTitle:'Phóng to', zoomOutTitle:'Thu nhỏ'}).addTo(MAP);
     MAP.attributionControl.setPrefix(false);
     MNOI = L.layerGroup().addTo(MAP); MLOP = L.layerGroup().addTo(MAP);
     MAP.setView([10.735, 106.72], 13); veNen();
-    MAP.on('zoomend', xepGhim).on('moveend', () => { if (Date.now() > MDI) dsKhung(); }).on('click', () => chonGhim(''));
+    MAP.on('zoomend', xepGhim).on('moveend', () => { $('mapW').classList.remove('dangkeo'); if (Date.now() > MDI) dsKhung(); }).on('dragstart', () => { MDI = 0; $('mapW').classList.add('dangkeo'); }).on('click', () => chonGhim(''));
   }
-  caoMap(); MPL = pl; if (KG.size) rows = rows.filter(r => KG.has(mauGia(r.gia || 0)));
+  caoMap(); MPL = pl; demThang(rows); if (KG.size) rows = rows.filter(r => KG.has(mauGia(r.gia || 0)));
   GHIM = rows.filter(r => r.lat != null && r.lng != null).map(r => ({r, p:L.latLng(viTri(r))}));
   veNoi(pl);
   const thieu = rows.length - GHIM.length;
-  baoMap(!rows.length ? 'Chưa có phòng hợp, bỏ bớt bộ lọc nhé' : thieu ? `${thieu} phòng chưa có vị trí` : '');
+  baoMap(!rows.length ? 'Chưa có phòng hợp, bỏ bớt bộ lọc nhé' : thieu && !HEP.matches ? `${thieu} phòng chưa có vị trí` : '');
   if (!GHIM.some(x => x.r.ma === MCHON)) MCHON = '';
   const khung = pl.id + (pl.lat || '');
   if (MKHUNG !== khung && GHIM.length) { // chỉ canh khung khi mới mở hoặc đổi chỗ làm, đổi bộ lọc thì giữ nguyên
     const tuPhong = MCHON && !MKHUNG; MKHUNG = khung; if (!tuPhong) MCHON = '';
     if (tuPhong) MAP.setView(GHIM.find(x => x.r.ma === MCHON).p, 16, {animate:false}); else canhKhung();
   }
-  xepGhim(); dsKhung(); if (MCHON) chonGhim(MCHON);
+  xepGhim(); dsKhung(); if (MCHON) chonGhim(MCHON, true, true);
 }
 function locGia() { veThang(); chonGhim(''); roomsView(); }
 function canhKhung(het) {
@@ -1100,9 +1104,16 @@ function veNoi(pl) {
 const MUC = [35e5, 45e5, 55e5, 7e6], mauGia = g => 'g' + (MUC.filter(m => g > m).length + 1);
 const KG = new Set(); // các tầm giá đang chọn trên bản đồ, trống là xem hết
 function veThang() {
-  $('thangD').innerHTML = ['Dưới 3tr5', '3tr5–4tr5', '4tr5–5tr5', '5tr5–7tr', 'Trên 7tr'].map((t, i) => `<label><input type="checkbox" data-kg="g${i + 1}" ${KG.has('g' + (i + 1)) ? 'checked' : ''}><i class="g${i + 1}">${t}</i></label>`).join('');
+  $('thangD').innerHTML = ['Dưới 3tr5', '3tr5–4tr5', '4tr5–5tr5', '5tr5–7tr', 'Trên 7tr'].map((t, i) => `<label><input type="checkbox" data-kg="g${i + 1}" ${KG.has('g' + (i + 1)) ? 'checked' : ''}><i class="g${i + 1}">${t}<small></small></i></label>`).join('');
   $('thangD').classList.toggle('co', KG.size > 0);
-  $('thangT').innerHTML = KG.size ? '<button type="button" data-kgx="1">Xem mọi giá</button>' : 'Bấm màu để lọc giá';
+  demThang();
+}
+// Ghi số phòng lên từng ô giá, theo bộ lọc khách đang chọn
+function demThang(rows) {
+  if (rows) { demThang.so = [0, 0, 0, 0, 0]; rows.forEach(r => demThang.so[mauGia(r.gia || 0)[1] - 1]++); }
+  const so = demThang.so; if (so) $('thangD').querySelectorAll('small').forEach((e, i) => { e.textContent = so[i] + ' phòng'; });
+  const tong = so ? so.reduce((a, n, i) => a + (KG.has('g' + (i + 1)) ? n : 0), 0) : 0;
+  $('thangT').innerHTML = KG.size ? `<span>Đang xem ${tong} phòng</span><button type="button" data-kgx="1">Xem mọi giá</button>` : '<span>Bạn thuê tầm giá nào?</span><small>Chọn được nhiều ô</small>';
 }
 // Mỗi phòng một nhãn giá; chật thì thu thành chấm tròn nhỏ, gần như trùng nhau mới gộp; phóng gần thì tách hết
 function xepGhim() {
@@ -1127,7 +1138,7 @@ function donNhan(o) {
   const de = b => o.some(c => Math.abs(b[0] - c[0]) < b[2] + c[2] && Math.abs(b[1] - c[1]) < b[3] + c[3]), diem = (a, b) => MAP.latLngToLayerPoint([a, b]), ds = MNOI.getLayers().filter(l => l.getElement?.()?.firstElementChild);
   if (MPL.lat) { const q = diem(MPL.lat, MPL.lng); o.push([q.x, q.y - 22, 62, 20]); }
   ds.filter(l => l.km).forEach(l => {
-    const g = [90, 270, 60, 120, 240, 300, 30, 150, 210, 330, 0, 180, 15, 165, 195, 345].find(g => { const a = g * Math.PI / 180, x = MPL.lat - l.km / 111 * Math.sin(a), y = MPL.lng + l.km / 109 * Math.cos(a), q = diem(x, y), b = [q.x, q.y, 50, 13], v = MAP.layerPointToContainerPoint(q), k = MAP.getSize(), h = HEP.matches; if (de(b) || v.x < 52 || v.x > k.x - 52 || v.y < (h ? 115 : 20) || v.y > k.y - (h ? 200 : 20)) return false; o.push(b); l.setLatLng([x, y]); return true; });
+    const g = [90, 270, 60, 120, 240, 300, 30, 150, 210, 330, 0, 180, 15, 165, 195, 345].find(g => { const a = g * Math.PI / 180, x = MPL.lat - l.km / 111 * Math.sin(a), y = MPL.lng + l.km / 109 * Math.cos(a), q = diem(x, y), b = [q.x, q.y, 50, 13], v = MAP.layerPointToContainerPoint(q), k = MAP.getSize(), h = HEP.matches; if (de(b) || v.x < 52 || v.x > k.x - 52 || v.y < (h ? 138 : 135) || v.y > k.y - (h ? 200 : 20)) return false; o.push(b); l.setLatLng([x, y]); return true; });
     l.getElement().hidden = g == null;
   });
   const rong = MAP.getZoom() >= 14;
@@ -1142,7 +1153,7 @@ function dsKhung() {
   const b = MAP.getBounds(), trong = GHIM.filter(x => x.r.ma === MCHON || b.contains(x.p));
   $('mapN').textContent = trong.length ? `${trong.length} phòng ở khu này` : 'Khu này chưa có phòng';
   $('mapL').innerHTML = trong.slice(0, 60).map(x => mCard(x.r)).join('') || `<div class="trong">${GHIM.length ? '<span>Kéo bản đồ sang chỗ khác, hoặc</span><button type="button" class="btn pri" data-het="1">Xem hết phòng</button>' : '<span>Chưa có phòng hợp bộ lọc.</span><button type="button" class="btn pri" data-xoa="1">Xoá lọc</button>'}</div>`;
-  toCard.ban = Date.now() + 500; $('mapL').scrollTo(0, 0); toCard();
+  toCard.ban = Date.now() + 500; toCard.vuot = false; $('mapL').scrollTo(0, 0); toCard();
 }
 function toCard(cuon) {
   document.querySelectorAll('.mk2').forEach(e => e.classList.toggle('chon', e.dataset.room === MCHON));
@@ -1150,13 +1161,14 @@ function toCard(cuon) {
   toCard.ban = Date.now() + 700; const l = $('mapL'), k = reduce ? 'auto' : 'smooth';
   l.scrollTo(HEP.matches ? {left:e.offsetLeft - (l.clientWidth - e.offsetWidth) / 2, behavior:k} : {top:e.offsetTop - l.offsetTop - 60, behavior:k});
 }
-function chonGhim(ma, tuThe) {
+// giuKhung: chỉ làm sáng chấm, để yên chỗ khách vừa kéo bản đồ tới
+function chonGhim(ma, tuThe, giuKhung) {
   MCHON = ma; const x = GHIM.find(g => g.r.ma === ma); xepGhim();
   if (!x) return toCard();
   if (!$('mapL').querySelector(`[data-room="${CSS.escape(ma)}"]`)) $('mapL').insertAdjacentHTML('afterbegin', mCard(x.r));
-  toCard(!tuThe);
+  toCard(!tuThe); if (giuKhung) return;
   const q = MAP.latLngToContainerPoint(x.p), s = MAP.getSize(), day = HEP.matches ? 205 : 40; // đừng để thẻ che mất chấm đang chọn
-  if (q.x < 50 || q.x > s.x - 50 || q.y < (HEP.matches ? 135 : 50) || q.y > s.y - day) { MDI = Date.now() + 700; MAP.panTo(MAP.containerPointToLatLng([q.x, q.y + (HEP.matches ? 70 : 0)])); }
+  if (q.x < 50 || q.x > s.x - 50 || q.y < (HEP.matches ? 150 : 145) || q.y > s.y - day) { MDI = Date.now() + 700; MAP.panTo(MAP.containerPointToLatLng([q.x, q.y + (HEP.matches ? 70 : 0)])); }
 }
 // ---------- Địa chỉ riêng của khách: tìm miễn phí bằng dữ liệu OpenStreetMap, kéo bản đồ để chỉnh cho đúng ----------
 const ngan = (t, n) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t, Q7 = {lat:10.735, lng:106.72};
@@ -1682,11 +1694,12 @@ $('cats').addEventListener('change', e => { const k = e.target.dataset.loc; if (
 const choQ = () => { const h = HEP.matches; $('qCho').hidden = !h; h ? $('qCho').append($('qBox')) : $('locBtn').before($('qBox')); }; choQ();
 HEP.addEventListener('change', () => { choQ(); caoMap(); });
 $('mToi').addEventListener('click', ganToi);
+['touchstart', 'pointerdown', 'wheel'].forEach(k => $('mapL').addEventListener(k, () => { toCard.vuot = true; }, {passive:true}));
 $('mapL').addEventListener('scroll', () => { // vuốt thẻ trên điện thoại: chấm tương ứng sáng lên
-  clearTimeout(toCard.t); if (!HEP.matches || Date.now() < (toCard.ban || 0)) return;
+  clearTimeout(toCard.t); if (!HEP.matches || !toCard.vuot || Date.now() < (toCard.ban || 0)) return;
   toCard.t = setTimeout(() => { const l = $('mapL'), g = l.scrollLeft + l.clientWidth / 2, e = [...l.querySelectorAll('.mk2')].sort((a, b) => Math.abs(a.offsetLeft + a.offsetWidth / 2 - g) - Math.abs(b.offsetLeft + b.offsetWidth / 2 - g))[0]; if (e && e.dataset.room !== MCHON) chonGhim(e.dataset.room, true); }, 140);
 }, {passive:true});
-$('mapL').addEventListener('mouseover', e => { const t = e.target.closest('.mk2'); if (HEP.matches || !t || t.dataset.room === MCHON) return; clearTimeout(toCard.h); toCard.h = setTimeout(() => chonGhim(t.dataset.room, true), 120); });
+$('mapL').addEventListener('mouseover', e => { const t = e.target.closest('.mk2'); if (HEP.matches || !t || t.dataset.room === MCHON) return; clearTimeout(toCard.h); toCard.h = setTimeout(() => chonGhim(t.dataset.room, true, true), 120); });
 $('mapL').addEventListener('mouseleave', () => clearTimeout(toCard.h));
 addEventListener('resize', () => { caoMap(); if (GB[1]) nhanGia(); });
 $('giaTu').addEventListener('input', e => keoGia(false, +e.target.value));
