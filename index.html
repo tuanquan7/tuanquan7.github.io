@@ -369,11 +369,10 @@ dialog::backdrop{background:rgba(10,25,16,.55);backdrop-filter:blur(3px)}
 @keyframes ghn{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-38%)}}
 .db{padding:16px;display:grid;gap:12px}
 .db .pr{font-size:28px}
-.split{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--bg2)}
-.split i{display:block;height:100%}
-.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px 12px;font-size:14px}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;font-size:14px}
 .leg span{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
-.leg span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);align-self:center;flex:none}
+.tinh{border:1px solid var(--line);border-radius:16px;padding:0 14px}.tinh summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:700;color:var(--g);cursor:pointer;list-style:none}.tinh summary::-webkit-details-marker{display:none}.tinh summary::after{content:"+";font-size:22px}.tinh[open] summary::after{content:"–"}
+.tinh form{display:grid;gap:12px;padding:4px 0 14px}.tinh .so{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}.tinh .so input{width:96px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;text-align:center}.tinh output{display:block;padding:12px 14px;border-radius:14px;background:var(--bg2);font-size:14px;line-height:1.5}.tinh output b{font-size:18px;color:var(--price)}
 .leg span b{margin-left:auto}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .fb{padding:16px;display:grid;gap:14px}
@@ -659,7 +658,7 @@ const placeOpts = (label, skip) => {
   if (g) out.push('</optgroup>');
   return out.join('');
 };
-const FEE_C = {gia:'#1f6b43', dien:'#f6c343', nuoc:'#2f8fd6', xe:'#9b6bff', wifi:'#18b38a', khac:'#ee7aa0'};
+
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -758,6 +757,35 @@ function fees(r) {
   if (r.phi_khac != null) p.push({k:'khac', l:'Khác', v:r.phi_khac});
   return {parts:p, sum:p.reduce((a, b) => a + b.v, 0)};
 }
+// Giá phí để nguyên như chủ báo, không cộng sẵn: 4000 là 4k, 3800 là 3k8
+const gon = v => !v ? 'miễn phí' : v < 1e4 ? (v % 100 ? v.toLocaleString('vi-VN') + 'đ' : Math.floor(v / 1e3) + 'k' + (v % 1e3 / 100 || '')) : v % 1e3 ? v.toLocaleString('vi-VN') + 'đ' : v / 1e3 + 'k';
+function giaPhi(r) {
+  return [['Điện', r.dien, r.dien < 1e4 ? '/số' : '/tháng'], ['Nước', r.nuoc, r.nuoc < 45e3 ? '/khối' : '/người'], ['Xe', r.xe, '/chiếc'], ['Wifi', r.wifi, '/tháng'], ['Dịch vụ', r.phi_khac, '/tháng']]
+    .filter(x => x[1] != null).map(([l, v, d]) => ({l, t:gon(v) + (v ? d : '')}));
+}
+// Khách bấm mới tính: số người, số điện, số khối nước, số xe do khách chọn
+function tinhPhi(r, o) {
+  const khoi = r.nuoc != null && r.nuoc < 45e3, l = [['Tiền phòng', r.gia || 0]];
+  if (r.dien != null) l.push(['Điện', r.dien < 1e4 ? r.dien * o.dien : r.dien]);
+  if (r.nuoc != null) l.push(['Nước', khoi ? r.nuoc * o.nuoc : r.nuoc * o.nguoi]);
+  if (r.xe != null) l.push(['Xe', r.xe * o.xe]);
+  if (r.wifi != null) l.push(['Wifi', r.wifi]);
+  if (r.phi_khac != null) l.push(['Dịch vụ', r.phi_khac]);
+  return {l, tong:l.reduce((a, b) => a + b[1], 0), thieu:[r.dien == null && 'điện', r.nuoc == null && 'nước', r.xe == null && 'xe'].filter(Boolean)};
+}
+function oTinh(r) {
+  if (!fees(r).parts.length) return '';
+  const cap = opOf(r).cap, so = (id, ten, v, max) => `<label class="so">${ten}<input type="number" inputmode="numeric" name="${id}" min="0" max="${max}" value="${v}"></label>`;
+  return `<details class="tinh"><summary>Tính thử tiền mỗi tháng</summary><form data-tinh="${esc(r.ma)}">${so('nguoi', 'Số người ở', 1, Math.max(cap, 4)).replace('min="0"', 'min="1"')}${r.dien != null && r.dien < 1e4 ? so('dien', 'Số điện dùng (số)', 80, 2000) : ''}${r.nuoc != null && r.nuoc < 45e3 ? so('nuoc', 'Nước dùng (khối)', 4, 200) : ''}${r.xe ? so('xe', 'Số xe', 1, 6) : ''}<output></output></form></details>`;
+}
+function veTinh(f) {
+  const r = ROOMS.find(x => x.ma === f.dataset.tinh), n = (k, d) => f.elements[k] ? Math.max(0, Math.min(+f.elements[k].max, +f.elements[k].value || 0)) : d; if (!r) return;
+  const nguoi = Math.max(1, n('nguoi', 1)), x = tinhPhi(r, {nguoi, dien:n('dien', 0), nuoc:n('nuoc', 0), xe:n('xe', 0)}), d = v => Math.round(v).toLocaleString('vi-VN') + 'đ';
+  f.querySelector('output').innerHTML = `Khoảng <b>${d(x.tong)}</b>/tháng${nguoi > 1 ? `, mỗi người ${d(x.tong / nguoi)}` : ''}<br>${x.l.map(([t, v]) => t + ' ' + (v ? d(v) : 'miễn phí')).join(' · ')}${x.thieu.length ? `<br>Chưa có tiền ${x.thieu.join(', ')}, nhắn Zalo để hỏi.` : ''}`;
+}
+$('dRoomB').addEventListener('input', e => { const f = e.target.closest('[data-tinh]'); if (f) veTinh(f); });
+$('dRoomB').addEventListener('submit', e => e.preventDefault());
+$('dRoomB').addEventListener('toggle', e => { if (e.target.open && e.target.matches('.tinh')) { veTinh(e.target.querySelector('form')); DEM('tinh:' + openRoom.ma); } }, true);
 // Tiêu đề: dùng cột tieu_de, chưa có thì tự ghép từ mô tả
 function titleOf(r) {
   if (r.tieu_de) return r.tieu_de;
@@ -769,16 +797,10 @@ function titleOf(r) {
 const cardImg = (u, w) => String(u).replace(/=w\d+$/, '=w' + w);
 // ---------- Ở ghép theo phòng: ≤ 4tr 2 người, trên 4tr 3 người (2/3 là đi được), cùng giới ----------
 function opOf(r) { const cap = r.suc_chua || ((r.gia || 0) > 4e6 ? 3 : 2), g = r.ghep || []; return {cap, g, can: Math.min(r.can || 2, cap), full: g.length >= cap, sex: g[0] && g[0].gioi}; }
-// tiền mỗi người khi ở n người: nước tính theo đầu người và xe thì mỗi người tự trả, còn lại chia đều
-function perOf(r, n) {
-  const v = {}; fees(r).parts.forEach(x => v[x.k] = x.v);
-  const dauNguoi = r.nuoc != null && r.nuoc >= 45000;
-  const rieng = (dauNguoi ? v.nuoc : 0) + (v.xe || 0), chung = (r.gia || 0) + (v.dien || 0) + (v.wifi || 0) + (v.khac || 0) + (dauNguoi ? 0 : v.nuoc || 0);
-  return Math.round((chung / n + rieng) / 1e4) * 1e4;
-}
+const perOf = (r, n) => Math.round((r.gia || 0) / n / 1e4) * 1e4; // chỉ chia tiền phòng, chưa tính điện nước
 function opBadge(r) { const o = opOf(r); return o.g.length ? `<b class="g">${o.full ? 'Đủ người ở ghép' : 'Ở ghép ' + o.g.length + '/' + o.cap}</b>` : ''; }
 function opBlock(r) {
-  const o = opOf(r), phi = fees(r).parts.length ? ' (đã tính các phí)' : ' (chưa tính điện nước)';
+  const o = opOf(r), phi = ', chưa tính điện nước';
   const slot = i => { const p = o.g[i]; return p ? `<div class="slot on"><i>${esc(String(p.ten || '?').slice(0, 1).toUpperCase())}</i><span><b>${esc(p.ten)}</b>${p.gioi === 'nu' ? 'Nữ' : 'Nam'} · ${esc(p.tuoi)} tuổi · ${esc(p.nghe)}</span></div>`
     : `<div class="slot"><i>+</i><span>Còn trống</span></div>`; };
   return `<section class="op" aria-label="Ở ghép phòng này">
@@ -842,7 +864,7 @@ function dtOf(r) {
   return !l.length ? '' : l[0] === l.at(-1) ? l[0] + 'm²' : `${l[0]}–${l.at(-1)}m²`;
 }
 const kiemOf = r => { const n = r.kiem_luc ? Math.round((dauNgay(Date.now()) - dauNgay(r.kiem_luc)) / 864e5) : 99; return n <= 0 ? 'Kiểm tra hôm nay' : n === 1 ? 'Kiểm tra hôm qua' : n <= 7 ? `Kiểm tra ${n} ngày trước` : ''; };
-const phiOf = r => fees(r).parts.length ? `Cả phí khoảng <b>${esc(vnd(totalOf(r)))}</b>` : 'Phí điện nước hỏi Zalo';
+const phiOf = r => $('total').checked && fees(r).parts.length ? `Cả phí khoảng <b>${esc(vnd(totalOf(r)))}</b>` : giaPhi(r).filter(x => x.l === 'Điện' || x.l === 'Nước').map(x => `<span style="white-space:nowrap">${x.l} <b>${x.t}</b></span>`).join(' · ') || 'Phí điện nước hỏi Zalo'; // bật “Tính luôn tiền điện nước” trong Bộ lọc thì mới hiện tổng
 const dongPhu = r => `<div class="tm">${phiOf(r)}${dtOf(r) ? ' · ' + dtOf(r) : ''}</div>`;
 const chipTrong = r => { const x = trongOf(r); return x.t ? `<span class="tr ${x.k}">${x.t}</span>` : ''; };
 const isNew = r => Date.now() - new Date(r.ngay_dang).getTime() < 3 * 864e5;
@@ -1259,9 +1281,9 @@ function dauLuu(rows, pl) {
   const con = s => ROOMS.filter(r => s.has(r.ma)).length;
   const chon = ROUTE === 'chon' ? '' : `<div class="seg" role="group" aria-label="Danh sách"><button type="button" data-luu="luu" aria-pressed="${LUU === 'luu'}">Đã lưu ${con(FAVS)}</button><button type="button" data-luu="xem" aria-pressed="${LUU === 'xem'}">Đã xem ${con(DX)}</button></div>`;
   if (LUU === 'xem' && ROUTE === 'da-luu' || !rows.length) return chon && `<div class="luh">${chon}</div>`;
-  const ds = rows.slice(0, 10), nho = f => { const v = ds.map(f).filter(x => x != null); return v.length > 1 ? Math.min(...v) : null; }, g = nho(r => r.gia), t = nho(r => r.f.parts.length ? r.total : null), p = nho(r => r.min);
+  const ds = rows.slice(0, 10), nho = f => { const v = ds.map(f).filter(x => x != null); return v.length > 1 ? Math.min(...v) : null; }, g = nho(r => r.gia), p = nho(r => r.min);
   const hang = (ten, f) => `<tr><th scope="row">${ten}</th>${ds.map(f).join('')}</tr>`, o = (chu, hon) => `<td${hon ? ' class="hon"' : ''}>${chu || '<span style="color:var(--mute)">chưa rõ</span>'}</td>`;
-  const bang = ds.length < 2 ? '' : `<div class="ssc" tabindex="0" role="region" aria-label="Bảng so sánh phòng"><table><tbody>${hang('Phòng', r => `<td><button type="button" data-goroom="${esc(r.ma)}"><img loading="lazy" src="${esc(r.anh?.[0] ? cardImg(r.anh[0], 300) : roomArt(140, 0))}" alt=""><b>${esc(r.ma)}</b><br>${esc(ngan(titleOf(r), 46))}</button></td>`)}${hang('Giá thuê', r => o(esc(vnd(r.gia || 0)), r.gia === g))}${hang('Cả phí', r => o(r.f.parts.length ? '~' + esc(vnd(r.total)) : '', r.f.parts.length && r.total === t))}${hang('Diện tích', r => o(dtOf(r)))}${hang('Còn trống', r => o(trongOf(r).t))}${pl.lat ? hang('Đi xe', r => o(r.min != null ? `~${r.min} phút tới ${esc(ngan(pl.n, 22))}` : '', r.min != null && r.min === p)) : ''}${hang('Khu', r => o(esc(area(r.dia_chi))))}</tbody></table></div>`;
+  const bang = ds.length < 2 ? '' : `<div class="ssc" tabindex="0" role="region" aria-label="Bảng so sánh phòng"><table><tbody>${hang('Phòng', r => `<td><button type="button" data-goroom="${esc(r.ma)}"><img loading="lazy" src="${esc(r.anh?.[0] ? cardImg(r.anh[0], 300) : roomArt(140, 0))}" alt=""><b>${esc(r.ma)}</b><br>${esc(ngan(titleOf(r), 46))}</button></td>`)}${hang('Giá thuê', r => o(esc(vnd(r.gia || 0)), r.gia === g))}${['Điện', 'Nước', 'Dịch vụ'].map(k => hang(k, r => o(giaPhi(r).find(x => x.l === k)?.t))).join('')}${hang('Diện tích', r => o(dtOf(r)))}${hang('Còn trống', r => o(trongOf(r).t))}${pl.lat ? hang('Đi xe', r => o(r.min != null ? `~${r.min} phút tới ${esc(ngan(pl.n, 22))}` : '', r.min != null && r.min === p)) : ''}${hang('Khu', r => o(esc(area(r.dia_chi))))}</tbody></table></div>`;
   return `<div class="luh">${chon}<section class="ss"><div class="hd"><h3>${ds.length > 1 ? 'So sánh ' + ds.length + ' phòng' : 'Rủ bạn cùng chọn'}</h3><button type="button" class="btn sec" data-gui="${ds.map(r => esc(r.ma)).join(',')}"><svg class="ico"><use href="#i-share"/></svg>Gửi bạn cùng chọn</button></div>${bang}</section></div>`;
 }
 async function guiDs(mas) {
@@ -1322,8 +1344,7 @@ function roomCard(r, pl, i) {
 
 function openRoom(ma) {
   const r = ROOMS.find(x => x.ma === ma); if (!r) return;
-  const f = fees(r), tot = totalOf(r), pics = r.anh && r.anh.length ? r.anh : [roomArt(140, 0)];
-  const seg = [{k:'gia', l:'Tiền phòng', v:r.gia || 0}, ...f.parts];
+  const phi = giaPhi(r), pics = r.anh && r.anh.length ? r.anh : [roomArt(140, 0)];
   $('dRoomT').textContent = titleOf(r);
   const many = pics.length > 1, op = opOf(r);
   $('dRoomB').innerHTML = `<div class="gw"><div class="gal" id="gal">${pics.map((u, i) => `<img src="${esc(u)}" alt="Ảnh ${i + 1} phòng ${esc(r.ma)}" data-lon="${i}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
@@ -1334,17 +1355,14 @@ function openRoom(ma) {
    <span class="gh" id="gh">Lướt xem thêm ${pics.length - 1} ảnh →</span>` : ''}</div>
    <div class="db">
     <div class="prs"><div class="pr">${esc(vnd(r.gia || 0))}<small>/tháng</small></div><button type="button" class="chia" data-chia="${esc(r.ma)}"><svg class="ico"><use href="#i-share"/></svg>Chia sẻ</button></div>
-    ${dongPhu(r).replace('</b>', '</b> mỗi tháng')}
+    ${dtOf(r) ? `<div class="tm">Diện tích ${dtOf(r)}</div>` : ''}
     ${chipTrong(r) || kiemOf(r) ? `<div class="chs">${chipTrong(r)}${kiemOf(r) ? `<span class="tr kt">✓ ${kiemOf(r)}</span>` : ''}</div>` : ''}
     <div style="font-weight:600">${esc(r.dia_chi)}</div>
     <div class="loc"><svg class="ico"><use href="#i-pin"/></svg>Đăng ${esc(ago(r.ngay_dang))} · Mã ${esc(r.ma)}</div>
     ${MODE === 'ghep' ? opBlock(r) : ''}
     ${r.mo_ta ? `<p style="margin:0">${esc(r.mo_ta)}</p>` : ''}
     ${CONFIG.ZALO ? `<a class="nt zalo" href="#" data-msg="Chào Tuấn, cho mình hỏi nội thất phòng ${esc(r.ma)}"><svg class="ico"><use href="#i-sofa"/></svg><span><b>Tình trạng nội thất</b>Liên hệ admin để có thông tin, Zalo <u>${esc(CONFIG.ZALO.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1.$2.$3'))}</u></span></a>` : ''}
-    ${!f.parts.length ? `<div class="hint" style="margin:0"><b>Phí điện, nước, xe: nhắn Zalo để hỏi</b></div>` : ''}
-    <div${f.parts.length ? '' : ' hidden'}><b>Tổng khoảng ${esc(vnd(tot))}/tháng</b><div class="split" style="margin-top:8px">${seg.map(x => `<i style="width:${(x.v / tot * 100).toFixed(1)}%;background:${FEE_C[x.k]}"></i>`).join('')}</div></div>
-    <div class="leg"${f.parts.length ? '' : ' hidden'}>${seg.map(x => `<span style="--c:${FEE_C[x.k]}">${esc(x.l)}<b>${x.v ? esc(vnd(x.v)) : 'free'}</b></span>`).join('')}</div>
-    <p class="hint" style="margin:0"${f.parts.length ? '' : ' hidden'}>Điện tính 80 số, nước 4 khối mỗi tháng nếu tính theo đồng hồ.</p>
+    ${phi.length ? `<div class="leg">${phi.map(x => `<span>${x.l}<b>${x.t}</b></span>`).join('')}</div>${oTinh(r)}` : '<div class="hint" style="margin:0"><b>Phí điện, nước, xe: nhắn Zalo để hỏi</b></div>'}
     ${r.lat != null ? `<button type="button" class="btn sec" data-map="${esc(r.ma)}">Xem khu vực trên bản đồ</button>` : ''}
     ${r.tiktok ? `<a class="btn sec" href="${esc(r.tiktok)}" target="_blank" rel="noopener">Xem video TikTok</a>` : ''}
     ${MODE === 'ghep' ? '' : opBlock(r)}
@@ -1518,7 +1536,7 @@ function personCard(p, i) {
    <div class="bd" style="gap:10px">
     <div class="facts">${facts.map(([t, ok]) => `<span class="${ok ? 'ok' : ''}">${esc(t)}</span>`).join('')}</div>
     ${p.loi ? `<p class="quote"><small>Mình mong bạn cùng phòng</small>${esc(p.loi)}</p>` : ''}
-    ${rooms.length ? `<div class="rooms2">Phòng hợp cho 2 người: ${rooms.map(r => `<a href="#" data-goroom="${esc(r.ma)}">${esc(r.ma)} · ${esc(vnd(totalOf(r)))}</a>`).join('')}</div>` : ''}
+    ${rooms.length ? `<div class="rooms2">Phòng hợp cho 2 người: ${rooms.map(r => `<a href="#" data-goroom="${esc(r.ma)}">${esc(r.ma)} · ${esc(vnd(r.gia || 0))}</a>`).join('')}</div>` : ''}
     <button type="button" class="btn pri ${sent ? 'sent' : ''}" data-cap="${esc(p.ma)}" ${sent ? 'disabled' : ''}>${sent ? '✓ Đã gửi' : 'Muốn ở cùng ' + esc(p.ten)}</button>
    </div></article>`;
 }
