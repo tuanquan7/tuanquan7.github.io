@@ -191,7 +191,7 @@ function dtOf(r) {
 const TTP = { '':'Theo mô tả', trong:'Trống', sap:'Sắp trống', coc:'Đang giữ cọc', thue:'Đã thuê' };
 const nhanTT = r => r.tinh_trang === 'thue' ? { k:'thue', t:'Đã thuê' } : trongOf(r), trenWeb = r => r.trang_thai === 'hien' && r.tinh_trang !== 'thue' && conHan(r);
 const lucKiem = r => Math.max(new Date(r.ngay_dang) || 0, r.kiem_luc ? new Date(r.kiem_luc) : 0);
-const o = d => d ? new Date(d).toLocaleDateString('en-CA', { timeZone:'Asia/Ho_Chi_Minh' }) : ''; // cho ô chọn ngày
+const o = d => { const t = d ? +new Date(d) : NaN; return t ? new Date(t + 252e5).toISOString().slice(0, 10) : ''; }; // cho ô chọn ngày
 // Tin ở trên web 1 tháng kể từ ngày chủ đăng, cùng cách tính với máy chủ (hetHan_)
 const ngayGoc = r => o(r.ngay_chu_dang || r.ngay_dang), them1T = s => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m, Math.min(d, new Date(Date.UTC(y, m + 1, 0)).getUTCDate()))).toISOString().slice(0, 10); };
 const hetHan = r => them1T(ngayGoc(r)), conHan = r => !hetHan(r) || o(Date.now()) < hetHan(r), conNgay = r => Math.round((new Date(hetHan(r)) - new Date(o(Date.now()))) / 864e5), ngayGon = s => s ? +s.slice(8) + '/' + +s.slice(5, 7) + '/' + s.slice(0, 4) : '';
